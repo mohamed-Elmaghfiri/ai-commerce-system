@@ -48,7 +48,7 @@ export class SignupComponent {
 
     this.http
       .post(
-        'http://localhost:8000/api/auth/registration/',
+        'http://127.0.0.1:8000/api/auth/registration/',
         this.signupForm.value,
       )
       .subscribe({
