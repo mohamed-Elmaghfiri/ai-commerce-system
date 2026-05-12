@@ -1,0 +1,59 @@
+<div class="flex flex-col md:flex-row items-center min-h-screen">
+  <!-- Left Side Image -->
+  <div
+    class="w-full md:w-7/12 bg-[#CBE4E8] flex justify-center items-center py-10 md:py-0"
+  >
+    <img
+      src="/images/auth-side.jpg"
+      alt="Shopping"
+      class="max-w-full h-auto object-contain"
+    />
+  </div>
+
+  <!-- Right Side Form -->
+  <div class="w-full md:w-5/12 flex justify-center items-center py-10">
+    <div class="w-full max-w-md px-6">
+      <h2
+        class="font-[Inter] font-medium text-[36px] leading-[40px] tracking-[4%] mb-4"
+      >
+        Log in to Exclusive
+      </h2>
+
+      <p class="font-[Poppins] text-[16px] leading-[24px] text-gray-600 mb-10">
+        Enter your details below
+      </p>
+
+      <form class="space-y-8" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <input
+          type="text"
+          placeholder="Username"
+          class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
+          formControlName="username"
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
+          formControlName="password"
+        />
+
+        <div class="flex items-center justify-between gap-4 pt-4">
+          <button
+            type="submit"
+            class="h-[56px] rounded-[4px] px-[48px] bg-[#DB4444] text-white cursor-pointer transition-all duration-300 hover:bg-[#c93a3a] hover:scale-105 hover:shadow-lg active:scale-95"
+          >
+            Log In
+          </button>
+
+          <a
+            href="#"
+            class="font-[Poppins] text-[16px] leading-[24px] text-[#DB4444] hover:underline"
+          >
+            Forgot Password?
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
