@@ -39,8 +39,8 @@ export class LoginComponent {
           console.log('Login success:', res);
 
           // save token if JWT
-          if (res.access) {
-            localStorage.setItem('token', res.access);
+          if (res.key) {
+            sessionStorage.setItem('token', res.key);
           }
 
           // redirect to home

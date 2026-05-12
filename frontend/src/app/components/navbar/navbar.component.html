@@ -89,7 +89,10 @@
       </div>
 
       <!--  ONLY ICONS (hidden on login/signup) -->
-      <div class="flex items-center gap-4" *ngIf="!hideAuthUI()">
+      <div
+        class="flex items-center gap-4"
+        *ngIf="!hideAuthUI() && isLoggedIn()"
+      >
         <button class="hover:scale-110 transition-transform">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -123,6 +126,7 @@
             />
           </svg>
         </button>
+        <app-user-menu></app-user-menu>
       </div>
     </div>
   </div>
