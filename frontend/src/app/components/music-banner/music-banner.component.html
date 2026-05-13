@@ -1,0 +1,74 @@
+<section class="max-w-7xl mx-auto px-4 mt-20">
+  <div
+    class="bg-black w-full min-h-[500px] flex flex-col md:flex-row items-center px-10 md:px-14 py-12 relative overflow-hidden"
+  >
+    <!-- Text Content -->
+    <div class="w-full md:w-1/2 z-10 flex flex-col gap-8">
+      <span class="text-[#00FF66] font-semibold text-base">Categories</span>
+
+      <h2
+        class="text-white text-5xl md:text-6xl font-semibold leading-tight tracking-wider"
+      >
+        Enhance Your <br />
+        Music Experience
+      </h2>
+
+      <!-- Countdown Circles -->
+      <div class="flex gap-6">
+        <div
+          class="w-16 h-16 bg-white rounded-full flex flex-col items-center justify-center"
+        >
+          <span class="text-black font-bold text-base leading-none">{{
+            hours
+          }}</span>
+          <span class="text-black text-[11px] leading-none">Hours</span>
+        </div>
+        <div
+          class="w-16 h-16 bg-white rounded-full flex flex-col items-center justify-center"
+        >
+          <span class="text-black font-bold text-base leading-none">{{
+            days
+          }}</span>
+          <span class="text-black text-[11px] leading-none">Days</span>
+        </div>
+        <div
+          class="w-16 h-16 bg-white rounded-full flex flex-col items-center justify-center"
+        >
+          <span class="text-black font-bold text-base leading-none">{{
+            minutes
+          }}</span>
+          <span class="text-black text-[11px] leading-none">Minutes</span>
+        </div>
+        <div
+          class="w-16 h-16 bg-white rounded-full flex flex-col items-center justify-center"
+        >
+          <span class="text-black font-bold text-base leading-none">{{
+            seconds
+          }}</span>
+          <span class="text-black text-[11px] leading-none">Seconds</span>
+        </div>
+      </div>
+
+      <button
+        [routerLink]="['/checkout']"
+        class="bg-[#00FF66] text-white px-12 py-4 rounded font-semibold w-fit hover:bg-[#00e65c] transition-colors cursor-pointer"
+      >
+        Buy Now!
+      </button>
+    </div>
+
+    <!-- Product Image with Glow Effect -->
+    <div class="w-full md:w-1/2 relative flex justify-center mt-10 md:mt-0">
+      <!-- Radial Gradient Background for the Glow -->
+      <div
+        class="absolute inset-0 bg-white/10 blur-[100px] rounded-full scale-75"
+      ></div>
+
+      <img
+        src="images/jbl-speaker.png"
+        alt="JBL Speaker"
+        class="relative z-10 w-full max-w-[500px] object-contain drop-shadow-[0_20px_50px_rgba(255,255,255,0.2)]"
+      />
+    </div>
+  </div>
+</section>

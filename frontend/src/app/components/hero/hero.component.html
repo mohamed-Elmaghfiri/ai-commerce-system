@@ -1,0 +1,93 @@
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-0 md:gap-11 px-4">
+  <!-- Left Sidebar (API Driven) -->
+  <aside class="w-full md:w-1/4 border-r border-gray-200 pt-10 pr-4">
+    <ul class="space-y-4">
+      <li
+        *ngFor="let cat of categories | slice: 0 : 5"
+        class="flex justify-between items-center group cursor-pointer"
+      >
+        <span
+          class="text-black text-base font-normal group-hover:text-gray-500 transition-colors"
+        >
+          {{ cat.name }}
+        </span>
+        <!-- Show arrow for specific categories if needed, or all -->
+        <svg
+          *ngIf="cat.name.includes('Fashion') || cat.id < 5"
+          width="8"
+          height="13"
+          viewBox="0 0 8 13"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M4.95 6.63597L0 1.68597L1.414 0.271973L7.778 6.63597L1.414 13L0 11.586L4.95 6.63597Z"
+            fill="black"
+          />
+        </svg>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- Right Banner (iPhone) -->
+  <div class="w-full md:w-3/4 pt-10">
+    <div
+      class="bg-black text-white relative h-[344px] flex items-center px-16 overflow-hidden"
+    >
+      <div class="z-10 flex flex-col gap-5">
+        <div class="flex items-center gap-6">
+          <img src="/images/apple.png" alt="Apple" class="w-30 h-30" />
+          <span
+            class="font-poppins font-normal text-[16px] leading-[24px] tracking-normal text-center"
+            >iPhone 14 Series</span
+          >
+        </div>
+
+        <h1
+          class="font-inter font-semibold text-[48px] leading-[60px] tracking-[0.04em]"
+        >
+          Up to 10%<br />off Voucher
+        </h1>
+
+        <div
+          class="flex items-center gap-2 border-b border-white w-fit pb-1 cursor-pointer hover:gap-4 transition-all"
+        >
+          <span class="font-medium">Shop Now</span>
+          <svg
+            width="19"
+            height="16"
+            viewBox="0 0 19 16"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M1.5 8H17.5M17.5 8L11 1.5M17.5 8L11 14.5"
+              stroke="white"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Image from image_1fefba.png -->
+      <img
+        src="/images/iphone.jpg"
+        alt="iPhone"
+        class="absolute right-0 bottom-0 h-full object-contain pt-10"
+      />
+
+      <!-- Carousel Dots -->
+      <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3">
+        <div class="w-3 h-3 rounded-full bg-gray-500"></div>
+        <div class="w-3 h-3 rounded-full bg-gray-500"></div>
+        <div
+          class="w-3 h-3 rounded-full bg-exclusive-red border-2 border-white"
+        ></div>
+        <div class="w-3 h-3 rounded-full bg-gray-500"></div>
+        <div class="w-3 h-3 rounded-full bg-gray-500"></div>
+      </div>
+    </div>
+  </div>
+</div>

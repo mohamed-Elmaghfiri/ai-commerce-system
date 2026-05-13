@@ -1,0 +1,101 @@
+<section class="max-w-7xl mx-auto px-4 mt-20 pb-20">
+  <!-- Section Header -->
+  <div class="flex items-center gap-4 mb-5">
+    <div class="w-[20px] h-[40px] bg-[#DB4444] rounded-[4px]"></div>
+    <span
+      class="font-poppins font-semibold text-[16px] leading-[20px] tracking-normal text-[#DB4444]"
+      >Our Products</span
+    >
+  </div>
+
+  <div class="flex justify-between items-center mb-10">
+    <h2
+      class="font-inter font-semibold text-[36px] leading-[48px] tracking-[0.04em]"
+    >
+      Explore Our Products
+    </h2>
+  </div>
+
+  <!-- 8 Product Grid (2 Rows) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
+    <div
+      *ngFor="let prod of isExpanded ? products : (products | slice: 0 : 8)"
+      class="group"
+    >
+      <!-- Image Container -->
+      <div
+        class="relative bg-[#F5F5F5] rounded p-10 flex items-center justify-center h-[250px] overflow-hidden"
+      >
+        <!-- "New" Badge - logic based on your API or hardcoded for now -->
+        <span
+          *ngIf="prod.id > 3"
+          class="absolute top-3 left-3 bg-[#00FF66] text-white text-[12px] px-3 py-1 rounded"
+          >NEW</span
+        >
+
+        <img
+          [src]="getImageUrl(prod.image)"
+          class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300"
+        />
+
+        <!-- Action Buttons -->
+        <div class="absolute top-3 right-3 flex flex-col gap-2">
+          <button
+            [routerLink]="['/wishlist']"
+            class="bg-white p-2 rounded-full shadow-sm hover:bg-exclusive-red transition-colors cursor-pointer"
+          >
+            <i class="bi bi-heart"></i>
+          </button>
+          <button
+            [routerLink]="['/product', prod.id]"
+            class="bg-white p-2 rounded-full shadow-sm hover:bg-exclusive-red transition-colors cursor-pointer"
+          >
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <!-- Add to Cart (Appears on hover) -->
+        <button
+          class="absolute bottom-0 left-0 w-full bg-black text-white py-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300 cursor-pointer"
+        >
+          Add To Cart
+        </button>
+      </div>
+
+      <!-- Content -->
+      <div class="mt-4 space-y-2">
+        <h3 class="font-medium text-base">{{ prod.name }}</h3>
+        <div class="flex gap-3 items-center">
+          <span class="text-exclusive-red font-medium">{{ prod.price }}DH</span>
+          <!-- Rating -->
+          <div class="flex items-center gap-1 text-[#FFAD33] text-sm">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+            ><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+            ><i class="bi bi-star-half"></i>
+            <span class="text-gray-400 font-semibold ml-1">(35)</span>
+          </div>
+        </div>
+
+        <!-- Color Swatches (As seen in image_1d9f71.png) -->
+        <div class="flex gap-2 mt-2">
+          <div
+            class="w-5 h-5 rounded-full bg-black border-2 border-white ring-1 ring-black cursor-pointer"
+          ></div>
+          <div
+            class="w-5 h-5 rounded-full bg-exclusive-red cursor-pointer"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Button -->
+  <div class="flex justify-center mt-16">
+    <button
+      class="bg-red-600 text-white px-10 py-4 rounded cursor-pointer hover:bg-red-700 hover:scale-105 transition-all duration-300"
+      (click)="toggleProducts()"
+    >
+      {{ isExpanded ? "Show Less" : "View All Products" }}
+    </button>
+  </div>
+</section>

@@ -1,0 +1,109 @@
+<footer class="bg-black text-white pt-20 pb-6 mt-20">
+  <div
+    class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10 border-b border-gray-800 pb-16"
+  >
+    <!-- Exclusive / Subscribe -->
+    <div class="flex flex-col gap-4">
+      <h2 class="text-2xl font-bold tracking-wider">Exclusive</h2>
+      <h3 class="text-xl font-medium">Subscribe</h3>
+      <p class="text-sm">Get 10% off your first order</p>
+      <div class="relative mt-2">
+        <input
+          type="email"
+          placeholder="Enter your email"
+          class="bg-transparent border border-white rounded px-4 py-3 w-full pr-12 focus:outline-none focus:border-gray-400"
+        />
+        <button class="absolute right-4 top-1/2 -translate-y-1/2 text-2xl">
+          <i class="bi bi-send"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Support -->
+    <div class="flex flex-col gap-4">
+      <h3 class="text-xl font-medium">Support</h3>
+      <address class="not-italic text-sm leading-relaxed">
+        111 Bijoy sarani, Dhaka,<br />
+        DH 1515, Bangladesh.
+      </address>
+      <p class="text-sm">exclusive&#64;gmail.com</p>
+      <p class="text-sm">+88015-88888-9999</p>
+    </div>
+
+    <!-- Account -->
+    <div class="flex flex-col gap-4">
+      <h3 class="text-xl font-medium">Account</h3>
+      <ul class="flex flex-col gap-3 text-sm">
+        <li><a routerLink="/account" class="hover:underline">My Account</a></li>
+        <li>
+          <a routerLink="/login" class="hover:underline">Login / Register</a>
+        </li>
+        <li><a routerLink="/cart" class="hover:underline">Cart</a></li>
+        <li><a routerLink="/wishlist" class="hover:underline">Wishlist</a></li>
+        <li><a routerLink="/shop" class="hover:underline">Shop</a></li>
+      </ul>
+    </div>
+
+    <!-- Quick Link -->
+    <div class="flex flex-col gap-4">
+      <h3 class="text-xl font-medium">Quick Link</h3>
+      <ul class="flex flex-col gap-3 text-sm">
+        <li><a href="#" class="hover:underline">Privacy Policy</a></li>
+        <li><a href="#" class="hover:underline">Terms Of Use</a></li>
+        <li><a href="#" class="hover:underline">FAQ</a></li>
+        <li><a href="#" class="hover:underline">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Download App -->
+    <div class="flex flex-col gap-4">
+      <h3 class="text-xl font-medium">Download App</h3>
+      <p class="text-[12px] text-gray-400">Save 3DH with App New User Only</p>
+
+      <div class="flex gap-3">
+        <!-- QR Code Placeholder -->
+        <div class="bg-white p-1 w-20 h-20">
+          <img src="images/qr-code.jpg" alt="QR Code" class="w-full h-full" />
+        </div>
+        <!-- Store Links -->
+        <div class="flex flex-col justify-between">
+          <img
+            width="110px"
+            height="40px"
+            src="images/google-play.png"
+            alt="Google Play"
+            class="h-9 cursor-pointer"
+          />
+          <img
+            width="110px"
+            height="40px"
+            src="images/app-store.png"
+            alt="App Store"
+            class="h-9 cursor-pointer"
+          />
+        </div>
+      </div>
+
+      <!-- Social Icons -->
+      <div class="flex gap-6 mt-4 text-xl">
+        <a href="#" class="hover:text-gray-400 transition-colors"
+          ><i class="bi bi-facebook"></i
+        ></a>
+        <a href="#" class="hover:text-gray-400 transition-colors"
+          ><i class="bi bi-twitter-x"></i
+        ></a>
+        <a href="#" class="hover:text-gray-400 transition-colors"
+          ><i class="bi bi-instagram"></i
+        ></a>
+        <a href="#" class="hover:text-gray-400 transition-colors"
+          ><i class="bi bi-linkedin"></i
+        ></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="text-center mt-6 text-gray-600 text-sm">
+    <p>&copy; Copyright Rimel {{ currentYear }}. All right reserved</p>
+  </div>
+</footer>
