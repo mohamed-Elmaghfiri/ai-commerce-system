@@ -1,0 +1,146 @@
+<div class="max-w-7xl mx-auto px-4 py-20" *ngIf="product">
+  <!-- Breadcrumb -->
+  <nav class="text-sm text-gray-500 mb-20">
+    Account / {{ product.category_name }} /
+    <span class="text-black font-medium">{{ product.name }}</span>
+  </nav>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Left: Small Images Gallery (Simulated) -->
+    <div class="lg:col-span-2 flex flex-col gap-4">
+      <div
+        *ngFor="let i of [1, 2, 3, 4]"
+        class="bg-[#F5F5F5] rounded p-4 h-[138px] flex items-center justify-center cursor-pointer"
+      >
+        <img
+          [src]="getImageUrl(product.image)"
+          class="max-h-full object-contain opacity-50 hover:opacity-100"
+        />
+      </div>
+    </div>
+
+    <!-- Center: Main Image -->
+    <div
+      class="lg:col-span-5 bg-[#F5F5F5] rounded flex items-center justify-center p-10 h-[600px] border-2 border-blue-400"
+    >
+      <img
+        [src]="getImageUrl(product.image)"
+        class="max-h-full object-contain"
+      />
+    </div>
+
+    <!-- Right: Product Info -->
+    <div class="lg:col-span-5 flex flex-col gap-6 pl-0 lg:pl-10">
+      <h1 class="text-2xl font-semibold tracking-wide">{{ product.name }}</h1>
+
+      <div class="flex items-center gap-4 text-sm">
+        <div class="flex text-[#FFAD33]">
+          <i class="bi bi-star-fill" *ngFor="let s of [1, 2, 3, 4]"></i
+          ><i class="bi bi-star text-gray-300"></i>
+        </div>
+        <span class="text-gray-400">(150 Reviews)</span>
+        <span class="text-gray-300">|</span>
+        <span class="text-[#00FF66]">In Stock</span>
+      </div>
+
+      <p class="text-2xl font-normal">{{ product.price }} DH</p>
+      <p class="text-sm leading-relaxed border-b border-gray-300 pb-6">
+        {{ product.description }}
+      </p>
+
+      <!-- Options -->
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center gap-6">
+          <span class="text-xl">Colours:</span>
+          <div class="flex gap-2">
+            <div
+              class="w-5 h-5 rounded-full bg-[#A0BCE0] border-2 border-black ring-1 ring-white"
+            ></div>
+            <div class="w-5 h-5 rounded-full bg-[#E07575]"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <span class="text-xl">Size:</span>
+          <div class="flex gap-4">
+            <button
+              *ngFor="let s of ['XS', 'S', 'M', 'L', 'XL']"
+              (click)="selectedSize = s"
+              [ngClass]="
+                selectedSize === s
+                  ? 'bg-[#DB4444] text-white border-none'
+                  : 'border border-gray-300 text-black'
+              "
+              class="w-10 h-8 rounded text-sm font-medium flex items-center justify-center transition-all duration-200 cursor-pointer"
+            >
+              {{ s }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Row -->
+      <div class="flex gap-4 items-center mt-4">
+        <div class="flex border border-gray-300 rounded h-11 overflow-hidden">
+          <button
+            (click)="updateQty(-1)"
+            class="px-4 border-r border-gray-300 hover:bg-exclusive-red hover:text-black transition-colors cursor-pointer"
+          >
+            -
+          </button>
+          <span class="px-8 flex items-center font-bold text-xl">{{
+            quantity
+          }}</span>
+          <button
+            (click)="updateQty(1)"
+            class="px-4 border-r border-gray-300 hover:bg-exclusive-red hover:text-black transition-colors cursor-pointer"
+          >
+            +
+          </button>
+        </div>
+        <button
+          class="bg-red-600 text-white px-10 py-4 rounded cursor-pointer hover:bg-red-700 hover:scale-105 transition-all duration-300"
+        >
+          Buy Now
+        </button>
+        <button
+          class="w-11 h-11 border border-gray-300 rounded flex items-center justify-center hover:bg-exclusive-red hover:text-white transition-colors"
+        >
+          <i class="bi bi-heart"></i>
+        </button>
+      </div>
+
+      <!-- Service Box -->
+      <div class="border border-gray-300 rounded mt-4">
+        <div class="flex items-center gap-4 p-4 border-b border-gray-300">
+          <i class="bi bi-truck text-3xl"></i>
+          <div>
+            <p class="font-medium">Free Delivery</p>
+            <p class="text-[12px] underline cursor-pointer">
+              Enter your postal code for Delivery Availability
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-4">
+          <i class="bi bi-arrow-repeat text-3xl"></i>
+          <div>
+            <p class="font-medium">Return Delivery</p>
+            <p class="text-[12px]">
+              Free 30 Days Delivery Returns.
+              <span class="underline cursor-pointer">Details</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Related Items (Reuse your ExploreProducts logic here) -->
+  <div class="mt-32">
+    <app-related-items
+      [categoryName]="product.category_name"
+      [currentProductSlug]="product.slug"
+    >
+    </app-related-items>
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<section class="mt-20 pb-20">
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-5 h-10 bg-[#DB4444] rounded-sm"></div>
+    <span class="text-[#DB4444] font-semibold">Related Item</span>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+    <div *ngFor="let prod of relatedProducts | slice: 0 : 4" class="group">
+      <div
+        class="relative bg-[#F5F5F5] rounded p-10 flex items-center justify-center h-[250px] overflow-hidden"
+      >
+        <!-- Badge logic -->
+        <span
+          *ngIf="prod.discount_price"
+          class="absolute top-3 left-3 bg-[#DB4444] text-white text-[12px] px-3 py-1 rounded"
+          >-40%</span
+        >
+
+        <!-- Clickable Image using Slug -->
+        <img
+          [routerLink]="['/product', prod.slug]"
+          [src]="getImageUrl(prod.image)"
+          class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300 cursor-pointer"
+        />
+
+        <div class="absolute top-3 right-3 flex flex-col gap-2">
+          <button
+            class="bg-white p-2 rounded-full shadow-sm hover:bg-[#DB4444] hover:text-white transition-colors"
+          >
+            <i class="bi bi-heart"></i>
+          </button>
+          <!-- Eye Icon using Slug -->
+          <button
+            [routerLink]="['/product', prod.slug]"
+            class="bg-white p-2 rounded-full shadow-sm hover:bg-[#DB4444] hover:text-white transition-colors"
+          >
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <button
+          class="absolute bottom-0 left-0 w-full bg-black text-white py-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+        >
+          Add To Cart
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-1">
+        <h3
+          [routerLink]="['/product', prod.slug]"
+          class="font-medium text-base truncate cursor-pointer hover:underline"
+        >
+          {{ prod.name }}
+        </h3>
+        <div class="flex gap-3 items-center">
+          <span class="text-[#DB4444] font-medium">{{ prod.price }} DH</span>
+          <span
+            *ngIf="prod.old_price"
+            class="text-gray-400 line-through text-sm"
+            >{{ prod.old_price }} DH</span
+          >
+        </div>
+        <div class="flex items-center gap-1 text-[#FFAD33] text-sm">
+          <i class="bi bi-star-fill" *ngFor="let s of [1, 2, 3, 4, 5]"></i>
+          <span class="text-gray-400 font-semibold ml-2">(88)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

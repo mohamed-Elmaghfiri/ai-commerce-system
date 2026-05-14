@@ -13,4 +13,9 @@ export class ProductService {
   getProducts(): Observable<any[]> {
     return this.http.get<any[]>(this.apiUrl);
   }
+  // Change from id: number to slug: string
+  getProductBySlug(slug: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/${slug}/`);
+    // Ensure your Django URL ends with a slash if using DefaultRouter
+  }
 }

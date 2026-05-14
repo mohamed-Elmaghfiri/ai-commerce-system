@@ -55,10 +55,12 @@ export class CategoryBrowseComponent implements OnInit {
       : `${this.baseUrl}${imagePath}`;
   }
 
-  selectCategory(id: number): void {
-    this.selectedCategory = id;
+  // selectCategory(id: number): void {
+  //   this.selectedCategory = id;
+  // }
+  selectCategory(id: number) {
+    this.selectedCategory = this.selectedCategory === id ? null : id;
   }
-
   getIcon(name: string): string {
     const iconMap: Record<string, string> = {
       Electronics: 'bi-cpu',
