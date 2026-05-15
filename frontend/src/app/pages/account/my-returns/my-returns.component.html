@@ -1,0 +1,61 @@
+<div class="flex flex-col md:flex-row gap-20 w-full">
+  <main class="flex-1 w-full">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-xl font-medium">My Returns</h2>
+      <button
+        class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-all text-sm font-medium"
+      >
+        Request New Return
+      </button>
+    </div>
+
+    <div class="space-y-6">
+      <div
+        *ngFor="let ret of returns"
+        class="border border-gray-200 p-6 rounded-md flex flex-col sm:flex-row items-center justify-between gap-6 hover:shadow-sm transition-all"
+      >
+        <div class="flex items-center gap-6 w-full sm:w-auto">
+          <div
+            class="w-20 h-20 bg-[#F5F5F5] rounded flex items-center justify-center p-2"
+          >
+            <img
+              [src]="ret.image"
+              class="max-h-full object-contain mix-blend-multiply"
+            />
+          </div>
+
+          <div>
+            <h3 class="font-bold text-lg mb-1">{{ ret.item }}</h3>
+            <p class="text-sm text-gray-500">Order ID: #{{ ret.orderId }}</p>
+            <p class="text-xs text-gray-400">Returned on: {{ ret.date }}</p>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center justify-between sm:justify-end gap-10 w-full sm:w-auto"
+        >
+          <div class="text-lg font-medium">${{ ret.amount }}</div>
+
+          <span
+            [ngClass]="getStatusClass(ret.status)"
+            class="px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
+          >
+            {{ ret.status }}
+          </span>
+
+          <button class="text-gray-400 hover:text-black">
+            <i class="bi bi-chevron-right text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <div
+        *ngIf="returns.length === 0"
+        class="text-center py-16 border-2 border-dashed border-gray-100 rounded-md"
+      >
+        <i class="bi bi-arrow-counterclockwise text-4xl text-gray-200"></i>
+        <p class="text-gray-500 mt-4">You have no active returns.</p>
+      </div>
+    </div>
+  </main>
+</div>

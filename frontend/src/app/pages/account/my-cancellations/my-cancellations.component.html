@@ -1,0 +1,60 @@
+<div class="flex flex-col md:flex-row gap-20 w-full">
+  <main class="flex-1 w-full">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-xl font-medium">My Cancellations</h2>
+      <span class="text-sm text-gray-500"
+        >{{ cancellations.length }} Items Cancelled</span
+      >
+    </div>
+
+    <div class="space-y-6">
+      <div
+        *ngFor="let item of cancellations"
+        class="border border-gray-200 p-6 rounded-md flex flex-col sm:flex-row items-center justify-between gap-6 opacity-80 hover:opacity-100 transition-opacity"
+      >
+        <div class="flex items-center gap-6 w-full sm:w-auto">
+          <div
+            class="w-20 h-20 bg-[#F5F5F5] rounded flex items-center justify-center p-2 grayscale"
+          >
+            <img
+              [src]="item.image"
+              class="max-h-full object-contain mix-blend-multiply"
+            />
+          </div>
+
+          <div>
+            <h3 class="font-bold text-lg mb-1">{{ item.item }}</h3>
+            <p class="text-sm text-gray-500">Order ID: #{{ item.orderId }}</p>
+            <p class="text-xs text-red-500 font-medium">
+              Cancelled on: {{ item.cancelDate }}
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center justify-between sm:justify-end gap-10 w-full sm:w-auto"
+        >
+          <div class="text-right">
+            <div class="text-lg font-medium text-gray-400 line-through">
+              {{ item.amount }}DH
+            </div>
+            <p class="text-xs text-gray-500 italic">
+              Reason: {{ item.reason }}
+            </p>
+          </div>
+
+          <div class="bg-gray-100 p-2 rounded-full">
+            <i class="bi bi-x-circle text-gray-400 text-xl"></i>
+          </div>
+        </div>
+      </div>
+
+      <div
+        *ngIf="cancellations.length === 0"
+        class="text-center py-20 bg-gray-50 rounded-md border-2 border-dashed border-gray-200"
+      >
+        <p class="text-gray-500">No cancelled orders found.</p>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,41 @@
+<div class="flex flex-col md:flex-row gap-20 w-full">
+  <main class="flex-1 w-full">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-xl font-medium">Manage Addresses</h2>
+      <button
+        class="border border-black px-6 py-2 rounded hover:bg-black hover:text-white transition-all text-sm font-medium"
+      >
+        Add New Address
+      </button>
+    </div>
+
+    <div class="space-y-6">
+      <div
+        *ngFor="let addr of addresses"
+        class="border border-gray-200 p-6 rounded-md relative hover:border-exclusive-red transition-colors"
+      >
+        <div class="flex items-center gap-3 mb-2">
+          <span class="font-bold text-lg">{{ addr.name }}</span>
+          <span
+            *ngIf="addr.isDefault"
+            class="bg-gray-100 text-[10px] px-2 py-1 rounded uppercase font-bold text-gray-500"
+            >Default</span
+          >
+        </div>
+
+        <p class="text-sm text-gray-600 mb-1">{{ addr.address }}</p>
+        <p class="text-sm text-gray-600">Phone: {{ addr.phone }}</p>
+
+        <div class="mt-4 flex gap-4 text-sm font-medium">
+          <button class="text-blue-600 hover:underline">Edit</button>
+          <button
+            (click)="deleteAddress(addr.id)"
+            class="text-exclusive-red hover:underline"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

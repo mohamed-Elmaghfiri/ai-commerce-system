@@ -2,14 +2,17 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProductService } from '../../services/product.service';
 import { RouterLink } from '@angular/router';
+import { LoadingComponent } from '../../shared/loading/loading.component';
 
 @Component({
   selector: 'app-explore-products',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, LoadingComponent],
   templateUrl: './explore-products.component.html',
 })
 export class ExploreProductsComponent implements OnInit {
+  loading = true;
+  error = false;
   products: any[] = [];
   private baseUrl = 'http://127.0.0.1:8000';
 
@@ -17,8 +20,15 @@ export class ExploreProductsComponent implements OnInit {
 
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
-      next: (data) => (this.products = data),
-      error: (err) => console.error('Failed to load explore products', err),
+      next: (data) => {
+        this.products = data;
+        this.loading = false;
+      },
+      error: (err) => {
+        console.error(err);
+        this.loading = false;
+        this.error = true;
+      },
     });
   }
 

@@ -6,14 +6,36 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { ProductDetailComponent } from './components/product-detail/product-detail.component';
 import { AdminProductsComponent } from './pages/admin-products/admin-products.component';
 import { AdminCategoriesComponent } from './pages/admin-categories/admin-categories.component';
+import { MyProfileComponent } from './pages/account/my-profile/my-profile.component';
+import { AddressBookComponent } from './pages/account/address-book/address-book.component';
+import { PaymentOptionsComponent } from './pages/account/payment-options/payment-options.component';
+import { AccountDashboardComponent } from './pages/account/account-dashboard/account-dashboard.component';
+import { MyCancellationsComponent } from './pages/account/my-cancellations/my-cancellations.component';
+import { MyReturnsComponent } from './pages/account/my-returns/my-returns.component';
+import { MyOrdersComponent } from './pages/account/my-orders/my-orders.component';
+import { WishlistComponent } from './pages/account/wishlist/wishlist.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },
+  {
+    path: 'account',
+    component: AccountDashboardComponent, // The parent with the sidebar
+    children: [
+      { path: 'profile', component: MyProfileComponent },
+      { path: 'address', component: AddressBookComponent },
+      { path: 'payment', component: PaymentOptionsComponent },
+      { path: 'orders', component: MyOrdersComponent },
+      { path: 'wishlist', component: WishlistComponent }, // Placeholder for wishlist
+      { path: 'returns', component: MyReturnsComponent },
+      { path: 'cancellations', component: MyCancellationsComponent },
+      { path: '', redirectTo: 'profile', pathMatch: 'full' },
+    ],
+  },
   { path: 'home', component: HomeComponent },
   { path: 'product/:slug', component: ProductDetailComponent },
   { path: 'admin/products', component: AdminProductsComponent },
-  {path: 'admin/categories', component: AdminCategoriesComponent },
+  { path: 'admin/categories', component: AdminCategoriesComponent },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '404', component: NotFoundComponent },
   { path: '**', redirectTo: '404' },

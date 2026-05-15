@@ -15,9 +15,29 @@
       Explore Our Products
     </h2>
   </div>
+  <!-- Loading -->
+  <app-loading *ngIf="loading"></app-loading>
 
+  <!-- Error -->
+  <div
+    *ngIf="!loading && error"
+    class="text-center py-20 text-red-500 text-2xl font-semibold"
+  >
+    Server unavailable
+  </div>
+
+  <!-- Empty Products -->
+  <div
+    *ngIf="!loading && !error && products.length === 0"
+    class="text-center py-20 text-gray-500 text-2xl"
+  >
+    No products available
+  </div>
   <!-- 8 Product Grid (2 Rows) -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
+  <div
+    *ngIf="!loading && !error && products.length > 0"
+    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12"
+  >
     <div
       *ngFor="let prod of isExpanded ? products : (products | slice: 0 : 8)"
       class="group"
