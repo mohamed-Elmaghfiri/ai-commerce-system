@@ -6,7 +6,7 @@ import { AsideComponent } from '../../components/aside/aside.component';
 
 @Component({
   selector: 'app-admin-products',
-  imports: [AsideComponent, CommonModule,FormsModule],
+  imports: [AsideComponent, CommonModule, FormsModule],
   templateUrl: './admin-products.component.html',
   styleUrl: './admin-products.component.css',
 })
@@ -120,9 +120,78 @@ export class AdminProductsComponent {
     });
   }
 
+  isEditModalOpen = false;
+  editingProduct: any = null;
+
   editProduct(product: any) {
-    this.product = { ...product };
+    this.http.get(`${this.api}/products/${product.slug}/`).subscribe({
+      next: (data) => {
+        this.editingProduct = data;
+        this.isEditModalOpen = true;
+        console.log(data);
+      },
+      error: (err) => console.error(err),
+    });
   }
+
+  closeEditModal() {
+    this.isEditModalOpen = false;
+    this.editingProduct = null;
+  }
+
+  onUpdateProduct() {
+  if (
+    !this.editingProduct.name ||
+    !this.editingProduct.slug ||
+    !this.editingProduct.price ||
+    !this.editingProduct.stock ||
+    !this.editingProduct.category
+  ) {
+    console.error('Please fill in all required fields');
+    return;
+  }
+
+  const formData = new FormData();
+
+  formData.append('name', this.editingProduct.name.trim());
+  formData.append('slug', this.editingProduct.slug.trim());
+  formData.append('price', parseFloat(this.editingProduct.price).toString());
+  formData.append(
+    'discount_price',
+    this.editingProduct.discount_price
+      ? parseFloat(this.editingProduct.discount_price).toString()
+      : '',
+  );
+  formData.append('stock', parseInt(this.editingProduct.stock).toString());
+  formData.append('category', this.editingProduct.category.toString());
+  formData.append('description', this.editingProduct.description.trim());
+  formData.append('is_active', this.editingProduct.is_active ? 'true' : 'false');
+
+  if (this.selectedFile) {
+    formData.append('image', this.selectedFile);
+  }
+
+  const token = sessionStorage.getItem('token');
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`,
+  });
+
+  this.http
+    .patch(`${this.api}/products/${this.editingProduct.slug}/`, formData, {
+      headers,
+    })
+    .subscribe({
+      next: (res: any) => {
+        console.log('Product updated', res);
+        this.selectedFile = null;
+        this.loadProducts();
+        this.closeEditModal();
+      },
+      error: (err: any) => {
+        console.error('Update error:', err.error);
+      },
+    });
+}
 
   deleteProduct(slug: number) {
     const token = sessionStorage.getItem('token');
@@ -145,7 +214,7 @@ export class AdminProductsComponent {
     this.product = {
       name: '',
       slug: '',
-      
+
       price: null,
       discount_price: null,
       stock: null,
