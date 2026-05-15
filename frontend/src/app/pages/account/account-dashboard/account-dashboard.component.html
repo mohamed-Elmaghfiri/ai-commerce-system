@@ -1,0 +1,93 @@
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <!-- TOP HEADER -->
+  <div class="flex justify-between items-center mb-16">
+    <nav class="text-sm">
+      <a
+        routerLink="/home"
+        class="text-gray-400 hover:text-[#DB4444] transition-colors cursor-pointer"
+      >
+        Home /
+      </a>
+
+      <span class="ml-1">My Account</span>
+    </nav>
+
+    <div class="text-sm">
+      Welcome!
+      <span class="text-red-600 text-[16px] leading-[24px]"> Md Rimel </span>
+    </div>
+  </div>
+
+  <!-- DASHBOARD CONTENT -->
+  <div class="flex flex-col md:flex-row gap-20">
+    <aside class="w-full md:w-1/4 flex flex-col gap-6">
+      <div>
+        <h3 class="font-bold mb-4 cursor-pointer">Manage My Account</h3>
+
+        <ul class="pl-8 flex flex-col gap-2 text-sm">
+          <li
+            routerLink="/account/profile"
+            routerLinkActive="text-red-600 font-bold"
+            class="cursor-pointer"
+          >
+            My Profile
+          </li>
+
+          <li
+            routerLink="/account/address"
+            routerLinkActive="text-red-600 font-bold"
+            class="text-gray-500 cursor-pointer"
+          >
+            Address Book
+          </li>
+
+          <li
+            routerLink="/account/payment"
+            routerLinkActive="text-red-600 font-bold"
+            class="text-gray-500 cursor-pointer"
+          >
+            Payment Options
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-bold mb-4 cursor-pointer">My Orders</h3>
+
+        <ul class="pl-8 flex flex-col gap-2 text-sm">
+          <li
+            routerLink="/account/returns"
+            routerLinkActive="text-red-600 font-bold"
+            class="cursor-pointer"
+          >
+            My Returns
+          </li>
+
+          <li
+            routerLink="/account/cancellations"
+            routerLinkActive="text-red-600 font-bold"
+            class="cursor-pointer"
+          >
+            My Cancellations
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3
+          routerLink="/account/wishlist"
+          routerLinkActive="text-red-600 font-bold"
+          class="font-bold mb-4 cursor-pointer"
+        >
+          My WishList
+        </h3>
+      </div>
+    </aside>
+
+    <main
+      class="w-full md:w-3/4 shadow-sm border border-gray-50 p-8 md:p-16 rounded"
+    >
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

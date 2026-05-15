@@ -1,0 +1,65 @@
+<div class="flex flex-col md:flex-row gap-20 w-full">
+  <main class="flex-1 w-full">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-xl font-medium">My Payment Options</h2>
+      <div class="flex gap-4">
+        <button
+          class="border border-black px-6 py-2 rounded hover:bg-blue-600 hover:text-white hover:border-blue-600 transition-all text-sm font-medium"
+        >
+          Add PayPal
+        </button>
+        <button
+          class="bg-black text-white px-6 py-2 rounded hover:bg-gray-800 transition-all text-sm font-medium"
+        >
+          Add New Card
+        </button>
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <div
+        *ngFor="let method of paymentMethods"
+        class="border border-gray-200 p-6 rounded-md relative hover:border-exclusive-red transition-colors flex items-center justify-between"
+      >
+        <div class="flex items-center gap-6">
+          <div
+            class="text-3xl"
+            [ngClass]="
+              method.type === 'PayPal' ? 'text-blue-600' : 'text-gray-700'
+            "
+          >
+            <i [class]="'bi ' + method.icon"></i>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-3 mb-1">
+              <span class="font-bold text-lg">{{ method.type }}</span>
+              <span class="text-gray-600">{{ method.detail }}</span>
+              <span
+                *ngIf="method.isDefault"
+                class="bg-gray-100 text-[10px] px-2 py-1 rounded uppercase font-bold text-gray-500"
+                >Default</span
+              >
+            </div>
+            <p *ngIf="method.expiry" class="text-sm text-gray-500">
+              Expires {{ method.expiry }}
+            </p>
+            <p *ngIf="!method.expiry" class="text-sm text-blue-500 font-medium">
+              Verified Account
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 text-sm font-medium">
+          <button class="text-blue-600 hover:underline">Edit</button>
+          <button
+            (click)="deletePayment(method.id)"
+            class="text-exclusive-red hover:underline"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

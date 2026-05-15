@@ -1,0 +1,95 @@
+<div class="max-w-7xl mx-auto px-4 py-20">
+  <div class="flex justify-between items-center mb-10">
+    <h2 class="text-xl font-medium">Wishlist ({{ wishlistItems.length }})</h2>
+    <button
+      (click)="moveAllToBag()"
+      class="border border-black px-12 py-4 rounded hover:bg-black hover:text-white transition-all font-medium"
+    >
+      Move All To Bag
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 mb-20">
+    <div *ngFor="let item of wishlistItems" class="group">
+      <div
+        class="relative bg-[#F5F5F5] rounded p-10 flex items-center justify-center h-[250px] overflow-hidden"
+      >
+        <span
+          *ngIf="item.discount"
+          class="absolute top-3 left-3 bg-exclusive-red text-white text-[12px] px-3 py-1 rounded"
+        >
+          {{ item.discount }}
+        </span>
+
+        <button
+          (click)="removeItem(item.id)"
+          class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-sm hover:bg-exclusive-red hover:text-white transition-colors"
+        >
+          <i class="bi bi-trash"></i>
+        </button>
+
+        <img
+          [src]="item.image"
+          class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300"
+        />
+
+        <button
+          class="absolute bottom-0 left-0 w-full bg-black text-white py-2 flex items-center justify-center gap-2"
+        >
+          <i class="bi bi-cart3"></i> Add To Cart
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-1">
+        <h3 class="font-medium truncate">{{ item.name }}</h3>
+        <div class="flex gap-3 items-center">
+          <span class="text-exclusive-red font-medium">${{ item.price }}</span>
+          <span *ngIf="item.oldPrice" class="text-gray-400 line-through text-sm"
+            >${{ item.oldPrice }}</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-between items-center mb-10">
+    <div class="flex items-center gap-4">
+      <div class="w-5 h-10 bg-exclusive-red rounded-sm"></div>
+      <h2 class="text-xl font-medium">Just For You</h2>
+    </div>
+    <button
+      class="border border-black px-12 py-4 rounded hover:bg-black hover:text-white transition-all font-medium"
+    >
+      See All
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+    <div *ngFor="let item of recommendedItems" class="group">
+      <div
+        class="relative bg-[#F5F5F5] rounded p-10 flex items-center justify-center h-[250px] overflow-hidden"
+      >
+        <button
+          class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-sm hover:bg-exclusive-red hover:text-white transition-colors"
+        >
+          <i class="bi bi-eye"></i>
+        </button>
+        <img
+          [src]="item.image"
+          class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300"
+        />
+        <button
+          class="absolute bottom-0 left-0 w-full bg-black text-white py-2 flex items-center justify-center gap-2"
+        >
+          <i class="bi bi-cart3"></i> Add To Cart
+        </button>
+      </div>
+      <div class="mt-4 space-y-1">
+        <h3 class="font-medium truncate">{{ item.name }}</h3>
+        <div class="flex gap-3 items-center">
+          <span class="text-exclusive-red font-medium">${{ item.price }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
