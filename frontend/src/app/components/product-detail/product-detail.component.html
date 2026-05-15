@@ -1,7 +1,7 @@
 <div class="max-w-7xl mx-auto px-4 py-20" *ngIf="product">
   <!-- Breadcrumb -->
   <nav class="text-sm text-gray-500 mb-20">
-    Account / {{ product.category_name }} /
+    Account / {{ product.category_name ?? 'Unknown Category' }} /
     <span class="text-black font-medium">{{ product.name }}</span>
   </nav>
 
@@ -13,7 +13,7 @@
         class="bg-[#F5F5F5] rounded p-4 h-[138px] flex items-center justify-center cursor-pointer"
       >
         <img
-          [src]="getImageUrl(product.image)"
+          [src]="product.image"
           class="max-h-full object-contain opacity-50 hover:opacity-100"
         />
       </div>
@@ -24,7 +24,7 @@
       class="lg:col-span-5 bg-[#F5F5F5] rounded flex items-center justify-center p-10 h-[600px] border-2 border-blue-400"
     >
       <img
-        [src]="getImageUrl(product.image)"
+        [src]="product.image"
         class="max-h-full object-contain"
       />
     </div>

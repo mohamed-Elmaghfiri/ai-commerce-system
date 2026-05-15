@@ -39,12 +39,13 @@ export class LoginComponent {
           console.log('Login success:', res);
 
           // save token if JWT
-          if (res.key) {
-            sessionStorage.setItem('token', res.key);
-          }
+          sessionStorage.setItem('token', res.access);
 
-          // redirect to home
-          this.router.navigate(['/home']);
+          if(res.user.is_superuser) {
+            this.router.navigate(['/admin/products']);
+          }else{
+            this.router.navigate(['/home']);
+          }
         },
         error: (err) => {
           console.log('Login error:', err);
