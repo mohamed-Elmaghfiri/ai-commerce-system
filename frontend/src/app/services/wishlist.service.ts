@@ -45,12 +45,15 @@ export class WishlistService {
     });
   }
 
+
+
   // add product to wishlist
   addToWishlist(productId: number) {
     return this.http.post(
       this.apiUrl,
       {
         product: productId,
+        user: sessionStorage.getItem('userId'),
       },
       this.getAuthHeaders(),
     );
