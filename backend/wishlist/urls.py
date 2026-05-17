@@ -6,5 +6,5 @@ router = DefaultRouter()
 router.register('', WishlistViewSet, basename='wishlist')
 
 urlpatterns = [
-    path('', include(router.urls)),
+    path('wishlist/', include(router.urls)),
 ]

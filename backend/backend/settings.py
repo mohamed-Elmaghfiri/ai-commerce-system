@@ -45,18 +45,14 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework.authtoken',   
     'dj_rest_auth',               
-    'allauth',                    
-    'allauth.account',            
     'dj_rest_auth.registration',
 
     'allauth',
     'allauth.account',
-    'allauth.socialaccount',
 
     'products.apps.ProductsConfig',
     'wishlist.apps.WishlistConfig',
     'allauth.socialaccount', 
-    'products',
     'django_extensions',
 ]
 
