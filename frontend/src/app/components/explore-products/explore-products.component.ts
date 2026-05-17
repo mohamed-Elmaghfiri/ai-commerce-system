@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ProductService } from '../../services/product.service';
 import { RouterLink } from '@angular/router';
 import { LoadingComponent } from '../../shared/loading/loading.component';
+import { HttpClient, HttpHeaders } from '@angular/common/http';   
 
 import { WishlistService } from '../../services/wishlist.service';
 @Component({
@@ -20,28 +21,39 @@ export class ExploreProductsComponent implements OnInit {
   constructor(
     private productService: ProductService,
     public wishlistService: WishlistService,
+    private http: HttpClient,
   ) {}
 
+  token = sessionStorage.getItem('token');
+  headers = new HttpHeaders({
+    Authorization: `Bearer ${this.token}`,
+  });
+
   toggleWishlist(productId: number) {
-    if (this.wishlistService.isInWishlist(productId)) {
-      this.wishlistService.removeFromWishlist(productId).subscribe(() => {
-        this.wishlistService.wishlistItems =
-          this.wishlistService.wishlistItems.filter((id) => id !== productId);
+  const token = sessionStorage.getItem('token');
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`,
+  });
 
-        this.wishlistService.wishlistCount.next(
-          this.wishlistService.wishlistItems.length,
-        );
-      });
-    } else {
-      this.wishlistService.addToWishlist(productId).subscribe(() => {
-        this.wishlistService.wishlistItems.push(productId);
-
-        this.wishlistService.wishlistCount.next(
-          this.wishlistService.wishlistItems.length,
-        );
-      });
-    }
-  }
+  this.http
+    .post(
+      'http://127.0.0.1:8000/api/wishlist/',
+      {
+        product: productId,
+        user: sessionStorage.getItem('userId'),
+      },
+      { headers: headers }
+    )
+    .subscribe({
+      next: (res: any) => {
+        console.log('Wishlist updated:', res);
+        this.wishlistService.loadWishlist();
+      },
+      error: (err: any) => {
+        console.log('Wishlist update error:', err.error);
+      },
+    });
+}
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
       next: (data) => {
