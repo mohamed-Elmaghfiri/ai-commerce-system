@@ -4,6 +4,7 @@ import { ProductService } from '../../services/product.service';
 import { RouterLink } from '@angular/router';
 import { LoadingComponent } from '../../shared/loading/loading.component';
 
+import { WishlistService } from '../../services/wishlist.service';
 @Component({
   selector: 'app-explore-products',
   standalone: true,
@@ -16,8 +17,31 @@ export class ExploreProductsComponent implements OnInit {
   products: any[] = [];
   private baseUrl = 'http://127.0.0.1:8000';
 
-  constructor(private productService: ProductService) {}
+  constructor(
+    private productService: ProductService,
+    public wishlistService: WishlistService,
+  ) {}
 
+  toggleWishlist(productId: number) {
+    if (this.wishlistService.isInWishlist(productId)) {
+      this.wishlistService.removeFromWishlist(productId).subscribe(() => {
+        this.wishlistService.wishlistItems =
+          this.wishlistService.wishlistItems.filter((id) => id !== productId);
+
+        this.wishlistService.wishlistCount.next(
+          this.wishlistService.wishlistItems.length,
+        );
+      });
+    } else {
+      this.wishlistService.addToWishlist(productId).subscribe(() => {
+        this.wishlistService.wishlistItems.push(productId);
+
+        this.wishlistService.wishlistCount.next(
+          this.wishlistService.wishlistItems.length,
+        );
+      });
+    }
+  }
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
       next: (data) => {

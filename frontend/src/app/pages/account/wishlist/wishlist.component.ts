@@ -8,7 +8,7 @@ import { RouterModule } from '@angular/router';
   imports: [CommonModule, RouterModule],
   templateUrl: './wishlist.component.html',
 })
-export class WishlistComponent {
+export class MYWishlistComponent {
   wishlistItems = [
     {
       id: 1,

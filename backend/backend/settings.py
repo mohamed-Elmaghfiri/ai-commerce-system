@@ -57,6 +57,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount',
 
     'products.apps.ProductsConfig',
+    'wishlist.apps.WishlistConfig',
 ]
 
 SITE_ID = 1                      
@@ -153,4 +154,5 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
+      
 }

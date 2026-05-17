@@ -1,0 +1,49 @@
+<div class="max-w-7xl mx-auto px-4 py-10">
+  <div class="flex justify-between items-center mb-10">
+    <h2 class="text-xl font-normal">Wishlist ({{ wishlistItems.length }})</h2>
+    <button
+      class="border border-black px-8 py-3 rounded-sm hover:bg-black hover:text-white transition-all text-sm font-medium"
+    >
+      Move All To Bag
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+    <div *ngFor="let item of wishlistItems" class="group">
+      <div
+        class="relative bg-[#F5F5F5] rounded-sm flex flex-col items-center justify-center h-[250px] pt-4"
+      >
+        <span
+          *ngIf="item.discount"
+          class="absolute top-3 left-3 bg-exclusive-red text-white text-[10px] px-3 py-1 rounded-sm"
+        >
+          {{ item.discount }}
+        </span>
+
+        <button
+          class="absolute top-3 right-3 bg-white p-2 rounded-full shadow-sm hover:bg-red-50 transition-colors"
+        >
+          <i class="bi bi-trash"></i>
+        </button>
+
+        <img [src]="item.image" class="max-h-[150px] object-contain mb-10" />
+
+        <button
+          class="absolute bottom-0 w-full bg-black text-white py-2.5 flex items-center justify-center gap-2 text-xs font-light"
+        >
+          <i class="bi bi-cart3"></i> Add To Cart
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-2">
+        <h3 class="font-medium text-sm">{{ item.name }}</h3>
+        <div class="flex gap-3 items-center">
+          <span class="text-exclusive-red font-medium">${{ item.price }}</span>
+          <span *ngIf="item.oldPrice" class="text-gray-400 line-through text-sm"
+            >${{ item.oldPrice }}</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
