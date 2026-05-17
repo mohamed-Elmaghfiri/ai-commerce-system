@@ -229,3 +229,114 @@
     </main>
   </div>
 </div>
+<!-- Edit Category Modal -->
+<div
+  *ngIf="isEditCategoryModalOpen"
+  style="position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;"
+  (click)="closeEditCategoryModal()"
+>
+  <!-- Backdrop -->
+  <div style="position: absolute; inset: 0; background-color: rgba(17,24,39,0.6); backdrop-filter: blur(4px);"></div>
+
+  <!-- Modal card -->
+  <div
+    style="position: relative; z-index: 10; background: #fff; border-radius: 1rem; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); width: 420px; display: flex; flex-direction: column; max-height: 90vh; padding: 0;"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Header -->
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.75rem; border-bottom: 1px solid #f3f4f6; flex-shrink: 0;">
+      <div>
+        <h2 style="font-size: 1.125rem; font-weight: 700; color: #111827; margin: 0;">Edit Category</h2>
+        <p style="font-size: 0.75rem; color: #9ca3af; margin: 0.125rem 0 0;">Update the category details below</p>
+      </div>
+      <button
+        type="button"
+        (click)="closeEditCategoryModal()"
+        style="width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center; border-radius: 0.5rem; border: 1px solid #e5e7eb; color: #9ca3af; font-size: 1.25rem; line-height: 1; background: transparent; cursor: pointer; transition: all 0.15s;"
+        onmouseover="this.style.color='#ef4444'; this.style.borderColor='#fecaca'; this.style.backgroundColor='#fef2f2';"
+        onmouseout="this.style.color='#9ca3af'; this.style.borderColor='#e5e7eb'; this.style.backgroundColor='transparent';"
+      >×</button>
+    </div>
+
+    <!-- Form -->
+    <div style="overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: #e5e7eb transparent;">
+      <form (ngSubmit)="onUpdateCategory()" style="padding: 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+
+        <!-- Category Name -->
+        <div style="display: flex; flex-direction: column; gap: 0.375rem;">
+          <label style="font-size: 0.75rem; font-weight: 600; color: #374151;">Category Name</label>
+          <input
+            type="text"
+            [(ngModel)]="editingCategory.name"
+            name="name"
+            placeholder="e.g. Smart Watches"
+            style="width: 100%; padding: 0.625rem 0.875rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; font-size: 0.875rem; color: #1f2937; background: #fff; outline: none; transition: border 0.15s, box-shadow 0.15s; box-sizing: border-box;"
+            onfocus="this.style.borderColor='#f87171'; this.style.boxShadow='0 0 0 3px rgba(248,113,113,0.2)';"
+            onblur="this.style.borderColor='#e5e7eb'; this.style.boxShadow='none';"
+          />
+        </div>
+
+        <!-- Slug (read-only) -->
+        <div style="display: flex; flex-direction: column; gap: 0.375rem;">
+          <label style="font-size: 0.75rem; font-weight: 600; color: #374151;">Slug</label>
+          <input
+            type="text"
+            [(ngModel)]="editingCategory.slug"
+            name="slug"
+            style="width: 100%; padding: 0.625rem 0.875rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; font-size: 0.875rem; color: #9ca3af; background: #f9fafb; outline: none; cursor: default; box-sizing: border-box;"
+            
+          />
+        </div>
+
+        <!-- Current Image preview -->
+        <div *ngIf="editingCategory.image && !editingCategoryFile" style="display: flex; flex-direction: column; gap: 0.375rem;">
+          <label style="font-size: 0.75rem; font-weight: 600; color: #374151;">Current Image</label>
+          <div style="width: 72px; height: 72px; border-radius: 0.75rem; overflow: hidden; border: 1px solid #e5e7eb; background: #f3f4f6;">
+            <img [src]="editingCategory.image" [alt]="editingCategory.name" style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+        </div>
+
+        <!-- New Image upload -->
+        <div style="display: flex; flex-direction: column; gap: 0.375rem;">
+          <label style="font-size: 0.75rem; font-weight: 600; color: #374151;">
+            {{ editingCategory.image ? 'Replace Image' : 'Category Image' }}
+          </label>
+          <input
+            type="file"
+            accept="image/*"
+            (change)="onEditCategoryFileSelect($event)"
+            style="width: 100%; padding: 0.5rem 0.875rem; border: 1px solid #e5e7eb; border-radius: 0.5rem; font-size: 0.875rem; color: #1f2937; background: #fff; outline: none; cursor: pointer; box-sizing: border-box;"
+          />
+          <p *ngIf="editingCategoryFile" style="font-size: 0.75rem; color: #6b7280; margin: 0;">
+            ✓ {{ editingCategoryFile.name }}
+          </p>
+        </div>
+
+        <!-- Footer buttons -->
+        <div style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid #f3f4f6;">
+          <button
+            type="button"
+            (click)="closeEditCategoryModal()"
+            style="padding: 0.625rem 1.25rem; font-size: 0.875rem; font-weight: 600; color: #4b5563; border: 1px solid #e5e7eb; border-radius: 0.5rem; background: transparent; cursor: pointer; transition: all 0.15s;"
+            onmouseover="this.style.backgroundColor='#f9fafb'; this.style.borderColor='#d1d5db';"
+            onmouseout="this.style.backgroundColor='transparent'; this.style.borderColor='#e5e7eb';"
+          >Cancel</button>
+          <button
+            type="submit"
+            style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; font-size: 0.875rem; font-weight: 600; color: #fff; background-color: #ef4444; border: none; border-radius: 0.5rem; cursor: pointer; transition: background-color 0.15s; box-shadow: 0 1px 2px rgba(0,0,0,0.08);"
+            onmouseover="this.style.backgroundColor='#dc2626';"
+            onmouseout="this.style.backgroundColor='#ef4444';"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+              <polyline points="17 21 17 13 7 13 7 21"/>
+              <polyline points="7 3 7 8 15 8"/>
+            </svg>
+            Update Category
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
