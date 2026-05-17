@@ -8,3 +8,4 @@ node_modules/
 .DS_Store
 /backend/categories/
 /backend/**/images/
+/backend/uploads/

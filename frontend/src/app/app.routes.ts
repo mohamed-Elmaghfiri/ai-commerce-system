@@ -13,6 +13,8 @@ import { MyReturnsComponent } from './pages/account/my-returns/my-returns.compon
 import { MyOrdersComponent } from './pages/account/my-orders/my-orders.component';
 import { MYWishlistComponent } from './pages/account/wishlist/wishlist.component';
 import { WishlistComponent } from './components/wishlist/wishlist.component';
+import { AdminProductsComponent } from './pages/admin-products/admin-products.component';
+import { AdminCategoriesComponent } from './pages/admin-categories/admin-categories.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -34,6 +36,8 @@ export const routes: Routes = [
   { path: 'wishlist', component: WishlistComponent },
   { path: 'home', component: HomeComponent },
   { path: 'product/:slug', component: ProductDetailComponent },
+  { path: 'admin/products', component: AdminProductsComponent },
+  {path: 'admin/categories', component: AdminCategoriesComponent },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '404', component: NotFoundComponent },
   { path: '**', redirectTo: '404' },

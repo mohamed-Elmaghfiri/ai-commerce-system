@@ -1,0 +1,231 @@
+<!-- admin-categories.component.html -->
+<div class="flex h-screen bg-gray-50 font-sans overflow-hidden">
+  <!-- ── Sidebar ── -->
+  <app-aside></app-aside>
+
+  <!-- ── Main wrapper ── -->
+  <div class="flex flex-col flex-1 overflow-hidden">
+    <!-- Scrollable content -->
+    <main class="flex-1 overflow-y-auto px-8 py-7">
+
+      <!-- ── Side-by-side layout ── -->
+      <div class="flex gap-6 items-start">
+        <!-- ── LEFT: Add New Category form card ── -->
+        <div
+          class="w-[380px] shrink-0 bg-white rounded-2xl border border-gray-200 shadow-sm"
+        >
+          <div class="px-7 pt-7 pb-4">
+            <h2 class="text-xl font-bold text-gray-900">Add New Category</h2>
+            <p class="text-xs text-gray-400 mt-1">
+              Create a new product category
+            </p>
+          </div>
+
+          <div class="border-t border-gray-100 mx-7"></div>
+
+          <form (ngSubmit)="onSaveCategory()" class="px-7 py-6 space-y-5">
+            <!-- Category Name -->
+            <div class="space-y-1.5">
+              <label class="block text-sm font-semibold text-gray-700"
+                >Category Name</label
+              >
+              <input
+                type="text"
+                [(ngModel)]="category.name"
+                name="categoryName"
+                placeholder="e.g. Smart Watches"
+                class="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm text-gray-800 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-red-400/30 focus:border-red-400 transition"
+              />
+            </div>
+
+            <!-- Slug -->
+            <div class="space-y-1.5">
+              <label class="block text-sm font-semibold text-gray-700"
+                >Slug</label
+              >
+              <div class="relative">
+                <input
+                  type="text"
+                  [(ngModel)]="category.slug"
+                  [value]="category.slug"
+                  name="slug"
+                  class="w-full px-3.5 py-2.5 pr-32 border border-gray-200 rounded-lg text-sm text-gray-400 bg-gray-50 focus:outline-none cursor-default"
+                />
+              </div>
+            </div>
+
+            <!-- Category Image -->
+            <div class="space-y-1.5">
+              <label class="block text-sm font-semibold text-gray-700"
+                >Category Image</label
+              >
+              <div class="relative">
+                <input
+                  #fileInput
+                  type="file"
+                  accept="image/*"
+                  (change)="onFileSelect($event)"
+                  class="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm text-gray-800 file:mr-3 file:py-2 file:px-3 file:border-0 file:text-sm file:font-medium file:bg-red-50 file:text-red-700 hover:file:bg-red-100 file:cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-400/30 focus:border-red-400 transition cursor-pointer"
+                />
+              </div>
+              <!-- Show selected file name -->
+              <p *ngIf="selectedFile" class="text-xs text-gray-500 mt-1">
+                ✓ {{ selectedFile.name }}
+              </p>
+            </div>
+
+            <!-- Save button -->
+            <button
+              type="submit"
+              class="inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 active:scale-[0.98] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all shadow-sm mt-1"
+            >
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"
+                />
+                <polyline points="17 21 17 13 7 13 7 21" />
+                <polyline points="7 3 7 8 15 8" />
+              </svg>
+              Save Category
+            </button>
+          </form>
+        </div>
+
+        <!-- ── RIGHT: Existing Categories table ── -->
+        <div class="flex-1 min-w-0">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">
+            Existing Categories
+          </h2>
+
+          <div
+            class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+          >
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-100">
+                  <th
+                    class="px-5 py-3.5 text-left text-[11px] font-bold text-gray-400 uppercase tracking-wider w-16"
+                  >
+                    Image
+                  </th>
+                  <th
+                    class="px-5 py-3.5 text-left text-[11px] font-bold text-gray-400 uppercase tracking-wider"
+                  >
+                    Name
+                  </th>
+                  <th
+                    class="px-5 py-3.5 text-left text-[11px] font-bold text-gray-400 uppercase tracking-wider"
+                  >
+                    Slug
+                  </th>
+                  <th
+                    class="px-5 py-3.5 text-right text-[11px] font-bold text-gray-400 uppercase tracking-wider pr-6"
+                  >
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-50">
+                <tr
+                  *ngFor="let c of categories"
+                  class="hover:bg-gray-50/60 transition-colors"
+                >
+                  <!-- Image -->
+                  <td class="px-5 py-4">
+                    <div
+                      class="w-12 h-12 rounded-xl overflow-hidden bg-gray-100 border border-gray-100 shrink-0"
+                    >
+                      <img
+                        [src]="c.image ?? 'https://via.placeholder.com/48'"
+                        [alt]="c.name"
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                  </td>
+
+                  <!-- Name -->
+                  <td class="px-5 py-4 font-semibold text-gray-800">
+                    {{ c.name }}
+                  </td>
+
+                  <!-- Slug -->
+                  <td class="px-5 py-4 text-gray-400 font-mono text-xs">
+                    {{ c.slug }}
+                  </td>
+
+                  <!-- Actions -->
+                  <td class="px-5 py-4 pr-6">
+                    <div class="flex items-center justify-end gap-2">
+                      <button
+                        (click)="editCategory(c)"
+                        class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg hover:border-blue-300 hover:bg-blue-50 transition-all group"
+                        title="Edit"
+                      >
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#bbb"
+                          stroke-width="2"
+                          class="group-hover:stroke-blue-500 transition"
+                        >
+                          <path
+                            d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"
+                          />
+                          <path
+                            d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"
+                          />
+                        </svg>
+                      </button>
+                      <button
+                        (click)="deleteCategory(c.slug)"
+                        class="w-8 h-8 flex items-center justify-center border border-gray-200 rounded-lg hover:border-red-300 hover:bg-red-50 transition-all group"
+                        title="Delete"
+                      >
+                        <svg
+                          width="14"
+                          height="14"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#bbb"
+                          stroke-width="2"
+                          class="group-hover:stroke-red-500 transition"
+                        >
+                          <polyline points="3 6 5 6 21 6" />
+                          <path
+                            d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"
+                          />
+                          <path d="M10 11v6" />
+                          <path d="M14 11v6" />
+                          <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2" />
+                        </svg>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Empty state -->
+                <tr *ngIf="categories.length === 0">
+                  <td
+                    colspan="4"
+                    class="px-5 py-12 text-center text-sm text-gray-300"
+                  >
+                    No categories yet. Add your first category on the left.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
