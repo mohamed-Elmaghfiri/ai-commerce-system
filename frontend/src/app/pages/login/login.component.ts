@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import {
   FormBuilder,
   FormGroup,
@@ -11,9 +11,9 @@ import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, RouterLink, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.css',
+  styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
   signupForm: FormGroup;
@@ -39,12 +39,14 @@ export class LoginComponent {
           console.log('Login success:', res);
 
           // save token if JWT
-          if (res.key) {
-            sessionStorage.setItem('token', res.key);
-          }
+          sessionStorage.setItem('token', res.access);
+          sessionStorage.setItem('userId', res.user.pk);
 
-          // redirect to home
-          this.router.navigate(['/home']);
+          if(res.user.is_superuser) {
+            this.router.navigate(['/admin/products']);
+          }else{
+            this.router.navigate(['/home']);
+          }
         },
         error: (err) => {
           console.log('Login error:', err);

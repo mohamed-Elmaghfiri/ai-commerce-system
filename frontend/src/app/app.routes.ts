@@ -11,7 +11,10 @@ import { AccountDashboardComponent } from './pages/account/account-dashboard/acc
 import { MyCancellationsComponent } from './pages/account/my-cancellations/my-cancellations.component';
 import { MyReturnsComponent } from './pages/account/my-returns/my-returns.component';
 import { MyOrdersComponent } from './pages/account/my-orders/my-orders.component';
-import { WishlistComponent } from './pages/account/wishlist/wishlist.component';
+import { MYWishlistComponent } from './pages/account/wishlist/wishlist.component';
+import { WishlistComponent } from './components/wishlist/wishlist.component';
+import { AdminProductsComponent } from './pages/admin-products/admin-products.component';
+import { AdminCategoriesComponent } from './pages/admin-categories/admin-categories.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -24,14 +27,17 @@ export const routes: Routes = [
       { path: 'address', component: AddressBookComponent },
       { path: 'payment', component: PaymentOptionsComponent },
       { path: 'orders', component: MyOrdersComponent },
-      { path: 'wishlist', component: WishlistComponent }, // Placeholder for wishlist
+      { path: 'wishlist', component: MYWishlistComponent }, // Placeholder for wishlist
       { path: 'returns', component: MyReturnsComponent },
       { path: 'cancellations', component: MyCancellationsComponent },
       { path: '', redirectTo: 'profile', pathMatch: 'full' },
     ],
   },
+  { path: 'wishlist', component: WishlistComponent },
   { path: 'home', component: HomeComponent },
   { path: 'product/:slug', component: ProductDetailComponent },
+  { path: 'admin/products', component: AdminProductsComponent },
+  {path: 'admin/categories', component: AdminCategoriesComponent },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: '404', component: NotFoundComponent },
   { path: '**', redirectTo: '404' },

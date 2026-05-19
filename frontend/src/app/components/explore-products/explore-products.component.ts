@@ -3,7 +3,9 @@ import { CommonModule } from '@angular/common';
 import { ProductService } from '../../services/product.service';
 import { RouterLink } from '@angular/router';
 import { LoadingComponent } from '../../shared/loading/loading.component';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
+import { WishlistService } from '../../services/wishlist.service';
 @Component({
   selector: 'app-explore-products',
   standalone: true,
@@ -16,7 +18,20 @@ export class ExploreProductsComponent implements OnInit {
   products: any[] = [];
   private baseUrl = 'http://127.0.0.1:8000';
 
-  constructor(private productService: ProductService) {}
+  constructor(
+    private productService: ProductService,
+    public wishlistService: WishlistService,
+    private http: HttpClient,
+  ) {}
+
+  token = sessionStorage.getItem('token');
+  headers = new HttpHeaders({
+    Authorization: `Bearer ${this.token}`,
+  });
+
+  toggleWishlist(productId: number) {
+    this.wishlistService.toggleWishlist(productId);
+  }
 
   ngOnInit(): void {
     this.productService.getProducts().subscribe({

@@ -1,18 +1,19 @@
 from rest_framework import viewsets, filters
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import IsAuthenticatedOrReadOnly , IsAdminUser
 from .models import Category, Product , ProductImage
 from .serializers import CategorySerializer, ProductSerializer, ProductListSerializer,ProductImageSerializer
 from rest_framework.parsers import MultiPartParser, FormParser
+from .permissions import IsAdminOrReadOnly
 
 class CategoryViewSet(viewsets.ModelViewSet):
     queryset = Category.objects.all()
     serializer_class = CategorySerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAdminOrReadOnly]
     lookup_field = 'slug'
 
 
 class ProductViewSet(viewsets.ModelViewSet):
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAdminOrReadOnly]
     lookup_field = 'slug'
 
     def get_queryset(self):
@@ -43,7 +44,7 @@ class ProductViewSet(viewsets.ModelViewSet):
     
 class ProductImageViewSet(viewsets.ModelViewSet):
     serializer_class = ProductImageSerializer
-    permission_classes = [IsAuthenticatedOrReadOnly]
+    permission_classes = [IsAdminOrReadOnly]
     parser_classes = [MultiPartParser, FormParser] 
 
     def get_queryset(self):
