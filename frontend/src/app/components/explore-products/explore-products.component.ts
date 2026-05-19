@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ProductService } from '../../services/product.service';
 import { RouterLink } from '@angular/router';
 import { LoadingComponent } from '../../shared/loading/loading.component';
-import { HttpClient, HttpHeaders } from '@angular/common/http';   
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { WishlistService } from '../../services/wishlist.service';
 @Component({
@@ -29,31 +29,50 @@ export class ExploreProductsComponent implements OnInit {
     Authorization: `Bearer ${this.token}`,
   });
 
+  // toggleWishlist(productId: number) {
+  //   const token = sessionStorage.getItem('token');
+  //   const headers = new HttpHeaders({
+  //     Authorization: `Bearer ${token}`,
+  //   });
+  //   console.log(this.products.find((p) => p.id === productId));
+  //   this.http
+  //     .post(
+  //       'http://127.0.0.1:8000/api/wishlist/',
+  //       {
+  //         product: productId,
+  //         user: sessionStorage.getItem('userId'),
+  //       },
+  //       { headers: headers },
+  //     )
+  //     .subscribe({
+  //       next: (res: any) => {
+  //         console.log('Wishlist updated:', res);
+  //         this.wishlistService.loadWishlist();
+  //       },
+  //       error: (err: any) => {
+  //         console.log('Wishlist update error:', err.error);
+  //       },
+  //     });
+  // }
   toggleWishlist(productId: number) {
-  const token = sessionStorage.getItem('token');
-  const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`,
-  });
+    console.log('PRODUCT ID SENT:', productId);
+    const items = this.wishlistService.wishlistItems;
 
-  this.http
-    .post(
-      'http://127.0.0.1:8000/api/wishlist/',
-      {
-        product: productId,
-        user: sessionStorage.getItem('userId'),
-      },
-      { headers: headers }
-    )
-    .subscribe({
-      next: (res: any) => {
-        console.log('Wishlist updated:', res);
+    const index = items.findIndex((x) => x.product.id === productId);
+
+    if (index !== -1) {
+      const itemId = items[index].id;
+
+      items.splice(index, 1);
+      this.wishlistService.wishlistCount.next(items.length);
+
+      this.wishlistService.removeFromWishlist(itemId).subscribe();
+    } else {
+      this.wishlistService.addToWishlist(productId).subscribe(() => {
         this.wishlistService.loadWishlist();
-      },
-      error: (err: any) => {
-        console.log('Wishlist update error:', err.error);
-      },
-    });
-}
+      });
+    }
+  }
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
       next: (data) => {
