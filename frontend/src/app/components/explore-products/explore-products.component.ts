@@ -55,24 +55,9 @@ export class ExploreProductsComponent implements OnInit {
   //     });
   // }
   toggleWishlist(productId: number) {
-    console.log('PRODUCT ID SENT:', productId);
-    const items = this.wishlistService.wishlistItems;
-
-    const index = items.findIndex((x) => x.product.id === productId);
-
-    if (index !== -1) {
-      const itemId = items[index].id;
-
-      items.splice(index, 1);
-      this.wishlistService.wishlistCount.next(items.length);
-
-      this.wishlistService.removeFromWishlist(itemId).subscribe();
-    } else {
-      this.wishlistService.addToWishlist(productId).subscribe(() => {
-        this.wishlistService.loadWishlist();
-      });
-    }
+    this.wishlistService.toggleWishlist(productId);
   }
+
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
       next: (data) => {
