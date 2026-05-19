@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ProductService } from '../../services/product.service';
 import { RouterLink } from '@angular/router';
 import { LoadingComponent } from '../../shared/loading/loading.component';
-import { HttpClient, HttpHeaders } from '@angular/common/http';   
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 import { WishlistService } from '../../services/wishlist.service';
 @Component({
@@ -30,30 +30,9 @@ export class ExploreProductsComponent implements OnInit {
   });
 
   toggleWishlist(productId: number) {
-  const token = sessionStorage.getItem('token');
-  const headers = new HttpHeaders({
-    Authorization: `Bearer ${token}`,
-  });
+    this.wishlistService.toggleWishlist(productId);
+  }
 
-  this.http
-    .post(
-      'http://127.0.0.1:8000/api/wishlist/',
-      {
-        product: productId,
-        user: sessionStorage.getItem('userId'),
-      },
-      { headers: headers }
-    )
-    .subscribe({
-      next: (res: any) => {
-        console.log('Wishlist updated:', res);
-        this.wishlistService.loadWishlist();
-      },
-      error: (err: any) => {
-        console.log('Wishlist update error:', err.error);
-      },
-    });
-}
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
       next: (data) => {

@@ -1,39 +1,44 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { WishlistService } from '../../services/wishlist.service';
 
 @Component({
   selector: 'app-wishlist',
+  standalone: true,
   imports: [CommonModule],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.css',
 })
-export class WishlistComponent {
-  wishlistItems = [
-    {
-      id: 1,
-      name: 'Gucci duffle bag',
-      price: 960,
-      oldPrice: 1160,
-      discount: '-35%',
-      image: 'assets/images/bag.png',
-    },
-    {
-      id: 2,
-      name: 'RGB liquid CPU Cooler',
-      price: 1960,
-      image: 'assets/images/cooler.png',
-    },
-    {
-      id: 3,
-      name: 'GP11 Shooter USB Gamepad',
-      price: 550,
-      image: 'assets/images/gamepad.png',
-    },
-    {
-      id: 4,
-      name: 'Quilted Satin Jacket',
-      price: 750,
-      image: 'assets/images/jacket.png',
-    },
-  ];
+export class WishlistComponent implements OnInit {
+  wishlistItems: any[] = [];
+
+  constructor(private wishlistService: WishlistService) {}
+
+  ngOnInit() {
+    this.wishlistService.loadWishlist();
+
+    setTimeout(() => {
+      this.wishlistItems = this.wishlistService.wishlistItems;
+      console.log('Wishlist Items s:', this.wishlistItems);
+    }, 300);
+  }
+
+  remove(id: number) {
+    this.wishlistService.removeFromWishlist(id).subscribe({
+      next: () => {
+        // remove from UI instantly
+        this.wishlistItems = this.wishlistItems.filter(
+          (item) => item.wishlistId !== id,
+        );
+
+        // update navbar counter
+        this.wishlistService.wishlistCount.next(this.wishlistItems.length);
+
+        console.log('Removed successfully');
+      },
+      error: (err) => {
+        console.log('Remove error:', err);
+      },
+    });
+  }
 }

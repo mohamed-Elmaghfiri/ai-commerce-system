@@ -12,7 +12,7 @@ export class WishlistService {
   wishlistCount = new BehaviorSubject<number>(0);
 
   // store product ids
-  wishlistItems: number[] = [];
+  wishlistItems: any[] = [];
 
   constructor(private http: HttpClient) {}
 
@@ -31,21 +31,21 @@ export class WishlistService {
   loadWishlist() {
     this.http.get<any[]>(this.apiUrl, this.getAuthHeaders()).subscribe({
       next: (res) => {
-        // store only product ids
-        this.wishlistItems = res.map((item) => item.product.id);
+        this.wishlistItems = res.map((item) => ({
+          wishlistId: item.id,
+          product: item.product,
+        }));
 
-        // update navbar counter
         this.wishlistCount.next(this.wishlistItems.length);
 
         console.log('Wishlist loaded:', res);
+        console.log('Mapped wishlist:', this.wishlistItems);
       },
       error: (err) => {
         console.log('Wishlist load error:', err);
       },
     });
   }
-
-
 
   // add product to wishlist
   addToWishlist(productId: number) {
@@ -69,21 +69,41 @@ export class WishlistService {
 
   // check if product already exists
   isInWishlist(productId: number): boolean {
-    return this.wishlistItems.includes(productId);
+    return this.wishlistItems.some((item) => item.product.id === productId);
   }
 
-  // toggle wishlist
+  // // toggle wishlist
+  // toggleWishlist(productId: number) {
+  //   if (this.isInWishlist(productId)) {
+  //     // remove locally
+  //     this.wishlistItems = this.wishlistItems.filter((id) => id !== productId);
+
+  //     this.wishlistCount.next(this.wishlistItems.length);
+  //   } else {
+  //     // add locally
+  //     this.wishlistItems.push(productId);
+
+  //     this.wishlistCount.next(this.wishlistItems.length);
+  //   }
+  // }
+
   toggleWishlist(productId: number) {
-    if (this.isInWishlist(productId)) {
-      // remove locally
-      this.wishlistItems = this.wishlistItems.filter((id) => id !== productId);
+    const existing = this.wishlistItems.find(
+      (item) => item.product.id === productId,
+    );
 
-      this.wishlistCount.next(this.wishlistItems.length);
+    if (existing) {
+      this.removeFromWishlist(existing.wishlistId).subscribe(() => {
+        this.wishlistItems = this.wishlistItems.filter(
+          (item) => item.wishlistId !== existing.wishlistId,
+        );
+
+        this.wishlistCount.next(this.wishlistItems.length);
+      });
     } else {
-      // add locally
-      this.wishlistItems.push(productId);
-
-      this.wishlistCount.next(this.wishlistItems.length);
+      this.addToWishlist(productId).subscribe(() => {
+        this.loadWishlist();
+      });
     }
   }
 }
