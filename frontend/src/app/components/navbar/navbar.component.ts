@@ -42,6 +42,12 @@ export class NavbarComponent implements OnInit {
       product.name.toLowerCase().includes(this.searchText.toLowerCase()),
     );
   }
+  goToProduct(slug: string) {
+    this.filteredProducts = [];
+    this.searchText = '';
+
+    this.router.navigate(['/product', slug]);
+  }
   ngOnInit() {
     this.wishlistService.wishlistCount.subscribe((count) => {
       this.wishlistCount = count;

@@ -67,15 +67,14 @@
     <div class="flex items-center gap-6">
       <!-- SEARCH BAR (always visible) -->
       <div class="relative hidden lg:block">
-        <!-- INPUT -->
+        <!-- Input -->
         <input
           type="text"
-          placeholder="What are you looking for?"
           [(ngModel)]="searchText"
           (input)="onSearch()"
-          class="bg-[#F5F5F5] py-3 pl-4 pr-20 rounded-full text-sm focus:outline-none w-80"
+          placeholder="What are you looking for?"
+          class="w-[300px] bg-[#F5F5F5] rounded-md py-2 pl-4 pr-20 outline-none text-sm"
         />
-
         <!-- SEARCH RESULTS -->
         <div
           *ngIf="filteredProducts.length > 0"
@@ -83,7 +82,7 @@
         >
           <a
             *ngFor="let product of filteredProducts"
-            [routerLink]="['/product', product.slug]"
+            (click)="goToProduct(product.slug)"
             class="flex items-center gap-3 p-3 hover:bg-gray-100 transition cursor-pointer"
           >
             <img [src]="product.image" class="w-12 h-12 object-cover rounded" />
@@ -94,8 +93,7 @@
             </div>
           </a>
         </div>
-
-        <!-- ICONS -->
+        <!-- Icons -->
         <div
           class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-3"
         >
