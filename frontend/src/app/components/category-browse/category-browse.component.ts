@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CategoryService } from '../../services/category.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 interface Category {
   id: number;
@@ -29,6 +29,7 @@ export class CategoryBrowseComponent implements OnInit {
   constructor(
     private categoryService: CategoryService,
     private router: Router,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
@@ -40,7 +41,11 @@ export class CategoryBrowseComponent implements OnInit {
       next: (data: Category[]) => {
         this.categories = data;
 
-        if (this.categories.length > 0) {
+        const urlSlug = this.route.snapshot.paramMap.get('slug');
+
+        if (urlSlug) {
+          this.selectedCategory = urlSlug;
+        } else if (this.categories.length > 0) {
           this.selectedCategory = this.categories[0].slug;
         }
 
