@@ -49,7 +49,7 @@
 
         <!-- Actions -->
         <div
-          *ngIf="isLoggedIn"
+          *ngIf="isLoggedIn && review.username === currentUsername"
           class="flex items-center gap-2"
         >
           <!-- Edit -->

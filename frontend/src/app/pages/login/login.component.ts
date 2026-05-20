@@ -41,6 +41,7 @@ export class LoginComponent {
           // save token if JWT
           sessionStorage.setItem('token', res.access);
           sessionStorage.setItem('userId', res.user.pk);
+          sessionStorage.setItem('username', res.user.username);
 
           if(res.user.is_superuser) {
             this.router.navigate(['/admin/products']);
