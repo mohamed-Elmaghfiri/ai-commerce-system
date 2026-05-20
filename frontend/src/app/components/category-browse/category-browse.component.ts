@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CategoryService } from '../../services/category.service';
+import { Router } from '@angular/router';
 
 interface Category {
   id: number;
+  slug: string;
   name: string;
   image?: string | null;
 }
@@ -17,13 +19,17 @@ interface Category {
 export class CategoryBrowseComponent implements OnInit {
   categories: Category[] = [];
 
-  selectedCategory: number | null = null;
+  selectedCategory: string | null = null;
 
   loading = true;
+  error = false;
 
   private baseUrl = 'http://127.0.0.1:8000';
 
-  constructor(private categoryService: CategoryService) {}
+  constructor(
+    private categoryService: CategoryService,
+    private router: Router,
+  ) {}
 
   ngOnInit(): void {
     this.fetchCategories();
@@ -35,7 +41,7 @@ export class CategoryBrowseComponent implements OnInit {
         this.categories = data;
 
         if (this.categories.length > 0) {
-          this.selectedCategory = this.categories[0].id;
+          this.selectedCategory = this.categories[0].slug;
         }
 
         this.loading = false;
@@ -43,6 +49,7 @@ export class CategoryBrowseComponent implements OnInit {
       error: (err) => {
         console.error('Failed to load categories:', err);
         this.loading = false;
+        this.error = true;
       },
     });
   }
@@ -58,8 +65,9 @@ export class CategoryBrowseComponent implements OnInit {
   // selectCategory(id: number): void {
   //   this.selectedCategory = id;
   // }
-  selectCategory(id: number) {
-    this.selectedCategory = this.selectedCategory === id ? null : id;
+  selectCategory(slug: string) {
+    this.selectedCategory = slug; // ✅ makes it red immediately
+    this.router.navigate(['/category', slug]);
   }
   getIcon(name: string): string {
     const iconMap: Record<string, string> = {
@@ -77,8 +85,8 @@ export class CategoryBrowseComponent implements OnInit {
     return iconMap[name] || 'bi-tag';
   }
 
-  isSelected(id: number): boolean {
-    return this.selectedCategory === id;
+  isSelected(slug: string): boolean {
+    return this.selectedCategory === slug;
   }
   currentTranslate = 0;
 

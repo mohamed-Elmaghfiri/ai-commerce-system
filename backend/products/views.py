@@ -53,3 +53,4 @@ class ProductImageViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         product = Product.objects.get(slug=self.kwargs['product_slug'])
         serializer.save(product=product)
+    

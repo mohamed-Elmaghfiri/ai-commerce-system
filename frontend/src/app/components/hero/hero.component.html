@@ -4,6 +4,7 @@
     <ul class="space-y-4">
       <li
         *ngFor="let cat of categories | slice: 0 : 5"
+        (click)="goToCategory(cat.slug)"
         class="flex justify-between items-center group cursor-pointer"
       >
         <span

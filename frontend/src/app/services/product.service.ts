@@ -18,4 +18,8 @@ export class ProductService {
     return this.http.get<any>(`${this.apiUrl}/${slug}/`);
     // Ensure your Django URL ends with a slash if using DefaultRouter
   }
+
+  getProductsByCategory(slug: string) {
+    return this.http.get<any[]>(`${this.apiUrl}?category=${slug}`);
+  }
 }

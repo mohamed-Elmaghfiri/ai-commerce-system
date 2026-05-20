@@ -1,0 +1,76 @@
+<section class="max-w-7xl mx-auto px-4 mt-20 pb-20">
+  <!-- Section Header -->
+  <div class="flex items-center gap-4 mb-5">
+    <div class="w-[20px] h-[40px] bg-[#DB4444] rounded-[4px]"></div>
+    <span
+      class="font-poppins font-semibold text-[16px] leading-[20px] text-[#DB4444]"
+    >
+      Category Products
+    </span>
+  </div>
+
+  <div class="flex justify-between items-center mb-10">
+    <h2
+      class="font-inter font-semibold text-[36px] leading-[48px] tracking-[0.04em]"
+    >
+      Explore Category Products
+    </h2>
+  </div>
+  <div>
+    <app-category-browse></app-category-browse>
+  </div>
+  <!-- Products Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
+    <div *ngFor="let product of products" class="group">
+      <!-- Image Card -->
+      <div
+        class="relative bg-[#F5F5F5] rounded p-10 flex items-center justify-center h-[250px] overflow-hidden"
+      >
+        <img
+          [src]="product.image"
+          class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300"
+        />
+
+        <!-- Quick View -->
+        <div class="absolute top-3 right-3 flex flex-col gap-2">
+          <button
+            [routerLink]="['/product', product.slug]"
+            class="bg-white p-2 rounded-full shadow-sm hover:bg-[#DB4444] transition cursor-pointer"
+          >
+            <i class="bi bi-eye"></i>
+          </button>
+        </div>
+
+        <!-- Hover Add to Cart -->
+        <button
+          class="absolute bottom-0 left-0 w-full bg-black text-white py-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300 cursor-pointer"
+        >
+          Add To Cart
+        </button>
+      </div>
+
+      <!-- Product Info -->
+      <div class="mt-4 space-y-2">
+        <h3 class="font-medium text-base">
+          {{ product.name }}
+        </h3>
+
+        <div class="flex items-center gap-3">
+          <span class="text-[#DB4444] font-semibold">
+            {{ product.price }} MAD
+          </span>
+
+          <!-- Rating (static) -->
+          <div class="flex items-center gap-1 text-[#FFAD33] text-sm">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+            <span class="text-gray-400 ml-1">(35)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

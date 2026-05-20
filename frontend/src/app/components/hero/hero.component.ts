@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CategoryService } from '../../services/category.service';
+import { Router } from '@angular/router';
 
 interface Category {
   id: number;
+  slug: string;
   name: string;
 }
 
@@ -17,7 +19,13 @@ export class HeroComponent implements OnInit {
   categories: Category[] = [];
   loading = true;
 
-  constructor(private categoryService: CategoryService) {}
+  constructor(
+    private categoryService: CategoryService,
+    private router: Router,
+  ) {}
+  goToCategory(slug: string) {
+    this.router.navigate(['/category', slug]);
+  }
 
   ngOnInit(): void {
     this.categoryService.getCategories().subscribe({
