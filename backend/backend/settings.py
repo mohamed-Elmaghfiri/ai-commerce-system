@@ -54,6 +54,7 @@ INSTALLED_APPS = [
     'wishlist.apps.WishlistConfig',
     'allauth.socialaccount', 
     'django_extensions',
+    'reviews'
 ]
 
 SITE_ID = 1                      

@@ -2,12 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../../services/product.service';
+import { ReviewsComponent } from '../reviews/reviews.component';
 import { RelatedItemsComponent } from '../related-items/related-items.component';
 
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, RelatedItemsComponent],
+  imports: [CommonModule, RelatedItemsComponent,ReviewsComponent],
   templateUrl: './product-detail.component.html',
 })
 export class ProductDetailComponent implements OnInit {

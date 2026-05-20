@@ -1,0 +1,453 @@
+<div class="max-w-7xl mx-auto px-4 mt-20">
+  <!-- Header -->
+  <div class="flex items-center gap-4 mb-10">
+    <div class="w-5 h-10 bg-[#DB4444] rounded"></div>
+    <h2 class="text-xl font-semibold">
+      Reviews
+      <span class="text-gray-400 font-normal text-base ml-2"
+        >({{ totalReviews }})</span
+      >
+    </h2>
+    <div *ngIf="averageRating !== null" class="flex items-center gap-2 ml-4">
+      <div class="flex text-[#FFAD33]">
+        <ng-container *ngFor="let star of getStars(averageRating)">
+          <i class="bi bi-star-fill" *ngIf="star === 'full'"></i>
+          <i class="bi bi-star-half" *ngIf="star === 'half'"></i>
+          <i class="bi bi-star text-gray-300" *ngIf="star === 'empty'"></i>
+        </ng-container>
+      </div>
+      <span class="text-gray-500 text-sm">{{ averageRating }} / 5</span>
+    </div>
+  </div>
+
+  <!-- Reviews List -->
+  <div class="flex flex-col gap-6 mb-14">
+    <div
+      *ngFor="let review of reviews"
+      class="border border-gray-200 rounded p-6 flex flex-col gap-3"
+    >
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-4">
+        <!-- User -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-9 h-9 rounded-full bg-[#DB4444] flex items-center justify-center text-white font-bold text-sm"
+          >
+            {{ review.username.charAt(0).toUpperCase() }}
+          </div>
+
+          <div class="flex flex-col">
+            <span class="font-medium">
+              {{ review.username }}
+            </span>
+
+            <span class="text-gray-400 text-xs">
+              {{ review.created_at | date: "MMM d, y" }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div
+          *ngIf="isLoggedIn"
+          class="flex items-center gap-2"
+        >
+          <!-- Edit -->
+          <button
+            (click)="openEditModal(review)"
+            class="w-9 h-9 rounded-lg border border-gray-200 flex items-center justify-center text-gray-500 hover:text-[#DB4444] hover:border-[#DB4444] hover:bg-red-50 transition-all duration-200"
+            title="Edit Review"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 20h9" />
+              <path
+                d="M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4 12.5-12.5z"
+              />
+            </svg>
+          </button>
+
+          <!-- Delete -->
+          <button
+            (click)="deleteReview(review.id)"
+            class="w-9 h-9 rounded-lg border border-red-200 flex items-center justify-center text-red-500 hover:bg-red-50 hover:border-red-400 transition-all duration-200"
+            title="Delete Review"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="3 6 5 6 21 6"></polyline>
+
+              <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"></path>
+
+              <path d="M10 11v6"></path>
+
+              <path d="M14 11v6"></path>
+
+              <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stars -->
+      <div *ngIf="review.rating !== null" class="flex text-[#FFAD33]">
+        <ng-container *ngFor="let star of getStars(review.rating)">
+          <i class="bi bi-star-fill" *ngIf="star === 'full'"></i>
+          <i class="bi bi-star-half" *ngIf="star === 'half'"></i>
+          <i class="bi bi-star text-gray-300" *ngIf="star === 'empty'"></i>
+        </ng-container>
+      </div>
+
+      <!-- Review -->
+      <p class="text-sm text-gray-600 leading-relaxed">
+        {{ review.description }}
+      </p>
+    </div>
+
+    <!-- Empty -->
+    <div *ngIf="reviews.length === 0" class="text-gray-400 text-sm py-6">
+      No reviews yet. Be the first to review this product!
+    </div>
+  </div>
+
+  <!-- Write a Review Form -->
+  <div class="border-t border-gray-200 pt-10">
+    <h3 class="text-lg font-semibold mb-6">Write a Review</h3>
+
+    <!-- Not logged in -->
+    <div *ngIf="!isLoggedIn" class="text-sm text-gray-500">
+      Please <a href="/login" class="text-[#DB4444] underline">login</a> to
+      write a review.
+    </div>
+
+    <!-- Form -->
+    <div *ngIf="isLoggedIn" class="flex flex-col gap-6 max-w-2xl">
+      <!-- Star Rating -->
+      <div class="flex flex-col gap-2">
+        <label class="text-sm font-medium">Rating (optional)</label>
+        <div class="flex gap-2 text-2xl cursor-pointer">
+          <i
+            *ngFor="let s of [1, 2, 3, 4, 5]"
+            (click)="setRating(s)"
+            (mouseenter)="hoveredStar = s"
+            (mouseleave)="hoveredStar = 0"
+            [ngClass]="
+              s <= (hoveredStar || newRating || 0)
+                ? 'bi bi-star-fill text-[#FFAD33]'
+                : 'bi bi-star text-gray-300'
+            "
+          ></i>
+        </div>
+        <span *ngIf="newRating" class="text-sm text-gray-400">
+          {{ newRating }} star{{ newRating > 1 ? "s" : "" }} selected
+          <span
+            class="text-[#DB4444] cursor-pointer ml-2 underline"
+            (click)="newRating = null"
+            >clear</span
+          >
+        </span>
+      </div>
+
+      <!-- Description -->
+      <div class="flex flex-col gap-2">
+        <label class="text-sm font-medium"
+          >Your Review <span class="text-[#DB4444]">*</span></label
+        >
+        <textarea
+          [(ngModel)]="newDescription"
+          rows="4"
+          placeholder="Share your experience with this product..."
+          class="border border-gray-300 rounded px-4 py-3 text-sm outline-none focus:border-[#DB4444] resize-none transition-colors"
+        ></textarea>
+      </div>
+
+      <!-- Error / Success -->
+      <p *ngIf="submitError" class="text-sm text-[#DB4444]">
+        {{ submitError }}
+      </p>
+      <p *ngIf="submitSuccess" class="text-sm text-[#00FF66]">
+        {{ submitSuccess }}
+      </p>
+
+      <!-- Submit -->
+      <button
+        (click)="submitReview()"
+        class="bg-[#DB4444] text-white px-10 py-3 rounded hover:bg-red-700 hover:scale-105 transition-all duration-300 w-fit"
+      >
+        Submit Review
+      </button>
+    </div>
+  </div>
+</div>
+<!-- EDIT REVIEW MODAL -->
+<div
+  *ngIf="isEditModalOpen"
+  style="
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  "
+  (click)="closeEditModal()"
+>
+  <!-- Backdrop -->
+  <div
+    style="
+      position: absolute;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      backdrop-filter: blur(4px);
+    "
+  ></div>
+
+  <!-- Modal -->
+  <div
+    style="
+      position: relative;
+      z-index: 10;
+      width: 520px;
+      max-width: calc(100% - 2rem);
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    "
+    (click)="$event.stopPropagation()"
+  >
+
+    <!-- Header -->
+    <div
+      style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f3f4f6;
+      "
+    >
+      <div>
+        <h2
+          style="
+            margin: 0;
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #111827;
+          "
+        >
+          Edit Review
+        </h2>
+
+        <p
+          style="
+            margin: 0.25rem 0 0;
+            font-size: 0.75rem;
+            color: #9ca3af;
+          "
+        >
+          Update your review
+        </p>
+      </div>
+
+      <button
+        type="button"
+        (click)="closeEditModal()"
+        style="
+          width: 2rem;
+          height: 2rem;
+          border-radius: 0.5rem;
+          border: 1px solid #e5e7eb;
+          background: transparent;
+          color: #9ca3af;
+          font-size: 1.25rem;
+          cursor: pointer;
+          transition: all 0.15s;
+        "
+        onmouseover="
+          this.style.color='#ef4444';
+          this.style.borderColor='#fecaca';
+          this.style.backgroundColor='#fef2f2';
+        "
+        onmouseout="
+          this.style.color='#9ca3af';
+          this.style.borderColor='#e5e7eb';
+          this.style.backgroundColor='transparent';
+        "
+      >
+        ×
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div
+      style="
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      "
+    >
+
+      <!-- Rating -->
+      <div style="display: flex; flex-direction: column; gap: 0.5rem">
+
+        <label
+          style="
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #374151;
+          "
+        >
+          Rating
+        </label>
+
+        <div class="flex gap-2 text-2xl cursor-pointer">
+          <i
+            *ngFor="let s of [1,2,3,4,5]"
+            (click)="setEditRating(s)"
+            (mouseenter)="editHoveredStar = s"
+            (mouseleave)="editHoveredStar = 0"
+            [ngClass]="
+              s <= (editHoveredStar || editRating || 0)
+                ? 'bi bi-star-fill text-[#FFAD33]'
+                : 'bi bi-star text-gray-300'
+            "
+          ></i>
+        </div>
+
+        <span
+          *ngIf="editRating"
+          class="text-sm text-gray-400"
+        >
+          {{ editRating }} star{{ editRating > 1 ? 's' : '' }} selected
+
+          <span
+            class="text-[#DB4444] underline cursor-pointer ml-2"
+            (click)="editRating = null"
+          >
+            clear
+          </span>
+        </span>
+      </div>
+
+      <!-- Description -->
+      <div style="display: flex; flex-direction: column; gap: 0.5rem">
+
+        <label
+          style="
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #374151;
+          "
+        >
+          Review Description
+        </label>
+
+        <textarea
+          [(ngModel)]="editDescription"
+          rows="5"
+          placeholder="Update your review..."
+          style="
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            color: #1f2937;
+            background: #fff;
+            resize: none;
+            outline: none;
+            transition:
+              border 0.15s,
+              box-shadow 0.15s;
+            box-sizing: border-box;
+          "
+          onfocus="
+            this.style.borderColor='#f87171';
+            this.style.boxShadow='0 0 0 3px rgba(248,113,113,0.2)';
+          "
+          onblur="
+            this.style.borderColor='#e5e7eb';
+            this.style.boxShadow='none';
+          "
+        ></textarea>
+
+      </div>
+
+      <!-- Footer -->
+      <div
+        style="
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 0.75rem;
+          padding-top: 1rem;
+          border-top: 1px solid #f3f4f6;
+        "
+      >
+
+        <button
+          type="button"
+          (click)="closeEditModal()"
+          style="
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            border: 1px solid #e5e7eb;
+            background: transparent;
+            color: #4b5563;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+          "
+          onmouseover="
+            this.style.backgroundColor='#f9fafb';
+            this.style.borderColor='#d1d5db';
+          "
+          onmouseout="
+            this.style.backgroundColor='transparent';
+            this.style.borderColor='#e5e7eb';
+          "
+        >
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          (click)="updateReview()"
+          style="
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.5rem;
+            border: none;
+            background: #ef4444;
+            color: #fff;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+          "
+          onmouseover="this.style.backgroundColor='#dc2626'"
+          onmouseout="this.style.backgroundColor='#ef4444'"
+        >
+          Update Review
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</div>
