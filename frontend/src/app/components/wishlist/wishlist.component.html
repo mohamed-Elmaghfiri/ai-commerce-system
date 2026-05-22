@@ -26,8 +26,8 @@
         <!-- IMAGE -->
         <img
           [src]="
-            item.product.image
-              ? 'http://127.0.0.1:8000' + item.product.image
+            item.product.images[0].image
+              ? item.product.images[0].image
               : 'images/placeholder.png'
           "
           class="max-h-[150px] object-contain mb-10"

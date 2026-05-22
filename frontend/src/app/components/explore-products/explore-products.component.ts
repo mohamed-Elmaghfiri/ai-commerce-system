@@ -4,12 +4,12 @@ import { ProductService } from '../../services/product.service';
 import { RouterLink } from '@angular/router';
 import { LoadingComponent } from '../../shared/loading/loading.component';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-
 import { WishlistService } from '../../services/wishlist.service';
+import { CartModalComponent } from '../../cart-modal/cart-modal/cart-modal.component';
 @Component({
   selector: 'app-explore-products',
   standalone: true,
-  imports: [CommonModule, RouterLink, LoadingComponent],
+  imports: [CommonModule, RouterLink, LoadingComponent, CartModalComponent],
   templateUrl: './explore-products.component.html',
 })
 export class ExploreProductsComponent implements OnInit {
@@ -17,6 +17,9 @@ export class ExploreProductsComponent implements OnInit {
   error = false;
   products: any[] = [];
   private baseUrl = 'http://127.0.0.1:8000';
+
+  selectedProduct: any = null;  
+  showCartModal = false; 
 
   constructor(
     private productService: ProductService,
@@ -31,6 +34,16 @@ export class ExploreProductsComponent implements OnInit {
 
   toggleWishlist(productId: number) {
     this.wishlistService.toggleWishlist(productId);
+  }
+
+  openModal(product: any): void {
+    this.selectedProduct = product;
+    this.showCartModal = true;
+  }
+
+  closeModal(): void {
+    this.showCartModal = false;
+    this.selectedProduct = null;
   }
 
   ngOnInit(): void {

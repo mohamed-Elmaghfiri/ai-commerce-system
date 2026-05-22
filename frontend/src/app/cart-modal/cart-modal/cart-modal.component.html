@@ -1,0 +1,71 @@
+<!-- Backdrop -->
+<div
+  class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center"
+  (click)="close()"
+>
+  <!-- Modal -->
+  <div
+    class="bg-white rounded-lg w-full max-w-md mx-4 p-8 relative"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Close button -->
+    <button
+      (click)="close()"
+      class="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors cursor-pointer"
+    >
+      <i class="bi bi-x-lg text-xl"></i>
+    </button>
+
+    <!-- Product Info -->
+    <div class="flex items-center gap-4 mb-8 pb-6 border-b border-gray-200">
+      
+      <div>
+        <h3 class="font-semibold text-lg">{{ productName }}</h3>
+        <p class="text-[#DB4444] font-medium text-lg mt-1">{{ productPrice }} DH</p>
+      </div>
+    </div>
+
+    <!-- Quantity -->
+    <div class="flex flex-col gap-3 mb-8">
+      <label class="text-sm font-medium">Quantity</label>
+      <div class="flex border border-gray-300 rounded h-11 overflow-hidden w-fit">
+        <button
+          (click)="updateQty(-1)"
+          class="px-4 border-r border-gray-300 hover:bg-[#DB4444] hover:text-white transition-colors cursor-pointer"
+        >
+          -
+        </button>
+        <span class="px-8 flex items-center font-bold text-xl">
+          {{ quantity }}
+        </span>
+        <button
+          (click)="updateQty(1)"
+          class="px-4 border-l border-gray-300 hover:bg-[#DB4444] hover:text-white transition-colors cursor-pointer"
+        >
+          +
+        </button>
+      </div>
+    </div>
+
+    <!-- Error / Success -->
+    <p *ngIf="error" class="text-sm text-[#DB4444] mb-4">{{ error }}</p>
+    <p *ngIf="success" class="text-sm text-[#00FF66] mb-4">{{ success }}</p>
+
+    <!-- Actions -->
+    <div class="flex gap-4">
+      <button
+        (click)="addToCart()"
+        [disabled]="loading"
+        class="flex-1 bg-[#DB4444] text-white py-3 rounded hover:bg-red-700 hover:scale-105 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+      >
+        {{ loading ? 'Adding...' : 'Add To Cart' }}
+      </button>
+      <button
+        (click)="close()"
+        class="flex-1 border border-gray-300 py-3 rounded hover:bg-gray-100 transition-colors cursor-pointer"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>

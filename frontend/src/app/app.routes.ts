@@ -16,6 +16,7 @@ import { WishlistComponent } from './components/wishlist/wishlist.component';
 import { AdminProductsComponent } from './pages/admin-products/admin-products.component';
 import { AdminCategoriesComponent } from './pages/admin-categories/admin-categories.component';
 import { CategoryProductsComponent } from './pages/category-products/category-products.component';
+import { CartComponent } from './pages/cart/cart.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -44,6 +45,7 @@ export const routes: Routes = [
   { path: 'admin/products', component: AdminProductsComponent },
   { path: 'admin/categories', component: AdminCategoriesComponent },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'cart', component: CartComponent },
   { path: '404', component: NotFoundComponent },
   { path: '**', redirectTo: '404' },
 ];
