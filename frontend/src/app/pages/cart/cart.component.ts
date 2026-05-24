@@ -16,20 +16,17 @@ import Cart from '../../interfaces/Cart';
 })
 export class CartComponent implements OnInit {
   private readonly API   = 'http://127.0.0.1:8000/api';
-  private readonly MEDIA = 'http://127.0.0.1:8000/uploads/';
+  private readonly BASE  = 'http://127.0.0.1:8000';
 
-  // State
   cart: Cart | null = null;
   loading = true;
   error: string | null = null;
   clearingCart = false;
 
-  // Coupon
   couponCode = '';
   couponMessage = '';
   couponSuccess = false;
 
-  // Toast
   toast: { msg: string; ok: boolean } | null = null;
   private _toastTimer: any;
 
@@ -39,27 +36,22 @@ export class CartComponent implements OnInit {
     this.loadCart();
   }
 
-  // ── Auth header ───────────────────────────────────────────────────────────
-
   private get headers(): HttpHeaders {
     const token = sessionStorage.getItem('token') ?? '';
     return new HttpHeaders({ Authorization: `Bearer ${token}` });
   }
-
-  // ── API ───────────────────────────────────────────────────────────────────
 
   loadCart(): void {
     this.loading = true;
     this.error = null;
     this.http.get<Cart>(`${this.API}/cart/`, { headers: this.headers }).subscribe({
       next: (data) => {
-        this.cart = data;
-        // Hydrate local UI fields
         data.items.forEach((item) => {
           item._pendingQty = item.quantity;
           item._updating = false;
           item._removing = false;
         });
+        this.cart = data;
         this.loading = false;
       },
       error: () => {
@@ -69,22 +61,21 @@ export class CartComponent implements OnInit {
     });
   }
 
-  // PATCH /api/cart/items/:id/
   patchQuantity(item: CartItem, newQty: number): void {
     if (newQty < 1 || newQty === item.quantity || item._updating) return;
     item._updating = true;
     this.http
-      .patch<CartItem>(`${this.API}/cart/items/${item.id}/`, { quantity: newQty }, { headers: this.headers })
+      .patch(`${this.API}/cart/items/${item.id}/`, { quantity: newQty }, { headers: this.headers })
       .subscribe({
         next: () => {
           item.quantity = newQty;
           item._pendingQty = newQty;
           item._updating = false;
-          this.loadCart();                     // refresh totals
+          this.loadCart();
           this.notify('Quantity updated', true);
         },
         error: () => {
-          item._pendingQty = item.quantity;    // revert spinner
+          item._pendingQty = item.quantity;
           item._updating = false;
           this.notify('Failed to update quantity', false);
         },
@@ -102,7 +93,6 @@ export class CartComponent implements OnInit {
     this.patchQuantity(item, item._pendingQty);
   }
 
-  // DELETE /api/cart/items/:id/
   removeItem(item: CartItem): void {
     item._removing = true;
     this.http.delete(`${this.API}/cart/items/${item.id}/`, { headers: this.headers }).subscribe({
@@ -117,23 +107,20 @@ export class CartComponent implements OnInit {
     });
   }
 
-  // DELETE /api/cart/  (clear all)
   clearCart(): void {
     if (!confirm('Remove all items from your cart?')) return;
     this.clearingCart = true;
-    this.http
-      .delete(`${this.API}/cart/`, { headers: this.headers, body: { confirm: true } })
-      .subscribe({
-        next: () => {
-          this.clearingCart = false;
-          this.loadCart();
-          this.notify('Cart cleared', true);
-        },
-        error: () => {
-          this.clearingCart = false;
-          this.notify('Could not clear cart', false);
-        },
-      });
+    this.http.delete(`${this.API}/cart/`, { headers: this.headers }).subscribe({
+      next: () => {
+        this.clearingCart = false;
+        this.loadCart();
+        this.notify('Cart cleared', true);
+      },
+      error: () => {
+        this.clearingCart = false;
+        this.notify('Could not clear cart', false);
+      },
+    });
   }
 
   applyCoupon(): void {
@@ -143,20 +130,33 @@ export class CartComponent implements OnInit {
       this.couponSuccess = false;
       return;
     }
-    // Wire your coupon endpoint here
     this.couponMessage = `Coupon "${this.couponCode}" applied!`;
     this.couponSuccess = true;
   }
 
-  // ── Helpers ───────────────────────────────────────────────────────────────
+  // ── Computed totals from cart.total ──────────────────────────────────────
+  get subtotal(): number {
+    if (!this.cart) return 0;
+    return this.cart.items.reduce((sum, item) => sum + +item.product_price * item.quantity, 0);
+  }
 
-  get subtotal(): number { return this.cart ? +this.cart.total_price : 0; }
-  get totalDiscount(): number { return this.cart ? +this.cart.total_discount : 0; }
-  get finalPrice(): number { return this.cart ? +this.cart.final_price : 0; }
+  get totalDiscount(): number {
+    if (!this.cart) return 0;
+    return this.cart.items.reduce((sum, item) => {
+      if (item.discount_price) {
+        return sum + (+item.product_price - +item.discount_price) * item.quantity;
+      }
+      return sum;
+    }, 0);
+  }
+
+  get finalPrice(): number {
+    return +this.subtotal - +this.totalDiscount;
+  }
 
   fmt(v: string | number): string {
     const n = +v;
-    return `$${n % 1 === 0 ? n : n.toFixed(2)}`;
+    return `${n % 1 === 0 ? n : n.toFixed(2)} DH`;
   }
 
   padQty(n: number): string {
@@ -165,10 +165,10 @@ export class CartComponent implements OnInit {
 
   trackById(_: number, item: CartItem): number { return item.id; }
 
-  getImageUrl(path: string | null): string | null {
-    if (!path) return null;
+  getImageUrl(path: string | null): string {
+    if (!path) return 'assets/images/placeholder.png';
     if (path.startsWith('http')) return path;
-    return `${this.MEDIA}${path}`;
+    return `${this.BASE}${path}`;
   }
 
   private notify(msg: string, ok: boolean): void {
