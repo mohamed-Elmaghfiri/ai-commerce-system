@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'django_extensions',
     'reviews',
     'cart',
+    'orders',
 ]
 
 SITE_ID = 1                      
