@@ -1,0 +1,194 @@
+<main class="min-h-screen bg-white">
+  <div class="max-w-6xl mx-auto px-6 py-10">
+
+    <!-- Breadcrumb -->
+    <nav class="text-sm text-gray-400 mb-10 flex items-center gap-1.5">
+      <a href="/" class="hover:text-gray-600">Home</a>
+      <span>/</span>
+      <a href="/cart" class="hover:text-gray-600">Cart</a>
+      <span>/</span>
+      <span class="text-black font-medium">Checkout</span>
+    </nav>
+
+    <!-- Title -->
+    <h1 class="text-3xl font-semibold mb-10">Billing Details</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+
+      <!-- ── Left: Form ───────────────────────────────── -->
+      <div class="flex flex-col gap-5">
+
+        <!-- Full Name -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-medium">
+            Full Name <span class="text-red-500">*</span>
+          </label>
+          <input
+            [(ngModel)]="form.full_name"
+            type="text"
+            placeholder="Your full name"
+            class="border border-gray-300 bg-gray-50 rounded px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors"
+          />
+        </div>
+
+        <!-- Street Address -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-medium">
+            Street Address <span class="text-red-500">*</span>
+          </label>
+          <input
+            [(ngModel)]="form.address"
+            type="text"
+            placeholder="House number and street name"
+            class="border border-gray-300 bg-gray-50 rounded px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors"
+          />
+        </div>
+
+        <!-- City -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-medium">
+            Town / City <span class="text-red-500">*</span>
+          </label>
+          <input
+            [(ngModel)]="form.city"
+            type="text"
+            placeholder="Your city"
+            class="border border-gray-300 bg-gray-50 rounded px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors"
+          />
+        </div>
+
+        <!-- Country -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-medium">
+            Country <span class="text-red-500">*</span>
+          </label>
+          <input
+            [(ngModel)]="form.country"
+            type="text"
+            placeholder="Your country"
+            class="border border-gray-300 bg-gray-50 rounded px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors"
+          />
+        </div>
+
+        <!-- Phone -->
+        <div class="flex flex-col gap-1.5">
+          <label class="text-sm font-medium">
+            Phone Number <span class="text-red-500">*</span>
+          </label>
+          <input
+            [(ngModel)]="form.phone"
+            type="tel"
+            placeholder="Your phone number"
+            class="border border-gray-300 bg-gray-50 rounded px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors"
+          />
+        </div>
+
+        <!-- Error -->
+        <p *ngIf="error" class="text-sm text-red-500">{{ error }}</p>
+
+      </div>
+
+      <!-- ── Right: Order Summary ──────────────────────── -->
+      <div class="flex flex-col gap-6">
+
+        <!-- Loading -->
+        <div *ngIf="loading" class="flex justify-center py-10">
+          <div class="w-8 h-8 border-4 border-red-500 border-t-transparent rounded-full animate-spin"></div>
+        </div>
+
+        <ng-container *ngIf="!loading && cart">
+
+          <!-- Items -->
+          <div class="flex flex-col gap-4">
+            <div
+              *ngFor="let item of cart.items"
+              class="flex items-center justify-between"
+            >
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-gray-100 rounded overflow-hidden flex-shrink-0">
+                  <img
+                    [src]="getImageUrl(item.product_image)"
+                    [alt]="item.product_name"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-sm text-gray-700">
+                  {{ item.product_name }}
+                  <span class="text-gray-400 ml-1">x{{ item.quantity }}</span>
+                </span>
+              </div>
+              <span class="text-sm font-semibold">{{ fmt(item.subtotal) }}</span>
+            </div>
+          </div>
+
+          <div class="border-t border-gray-200"></div>
+
+          <!-- Totals -->
+          <div class="flex flex-col gap-3 text-sm">
+            <div class="flex justify-between pb-3 border-b border-gray-200">
+              <span class="text-gray-600">Subtotal:</span>
+              <span class="font-semibold">{{ fmt(subtotal) }}</span>
+            </div>
+            <div class="flex justify-between pb-3 border-b border-gray-200">
+              <span class="text-gray-600">Shipping:</span>
+              <span class="font-semibold text-green-600">Free</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="font-semibold text-gray-900">Total:</span>
+              <span class="font-bold text-gray-900 text-base">{{ fmt(finalTotal) }}</span>
+            </div>
+          </div>
+
+          <!-- Cash on Delivery -->
+          <div class="flex items-center gap-3 pt-2">
+            <div class="w-5 h-5 rounded-full border-2 border-[#DB4444] flex items-center justify-center">
+              <div class="w-2.5 h-2.5 rounded-full bg-[#DB4444]"></div>
+            </div>
+            <span class="text-sm font-medium">Cash on Delivery</span>
+          </div>
+
+          <!-- Coupon -->
+          <div class="flex flex-col gap-2">
+            <div class="flex gap-3">
+              <input
+                [(ngModel)]="couponCode"
+                type="text"
+                placeholder="Coupon Code"
+                class="flex-1 border border-gray-300 rounded px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors"
+              />
+              <button
+                (click)="applyCoupon()"
+                class="bg-[#DB4444] text-white text-sm font-semibold px-6 py-3 rounded hover:bg-red-700 transition-colors whitespace-nowrap"
+              >
+                Apply Coupon
+              </button>
+            </div>
+            <p *ngIf="couponMessage" class="text-xs font-medium"
+              [class.text-green-600]="couponSuccess"
+              [class.text-red-500]="!couponSuccess">
+              {{ couponMessage }}
+            </p>
+          </div>
+
+          <!-- Place Order Button -->
+          <button
+            (click)="placeOrder()"
+            [disabled]="placing"
+            class="bg-[#DB4444] text-white font-semibold text-sm py-4 rounded hover:bg-red-700 hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {{ placing ? 'Placing Order...' : 'Place Order' }}
+          </button>
+
+        </ng-container>
+
+        <!-- Empty cart warning -->
+        <div *ngIf="!loading && cart && cart.items.length === 0"
+          class="text-center py-10 text-gray-400">
+          <p>Your cart is empty.</p>
+          <a href="/" class="text-[#DB4444] underline text-sm mt-2 inline-block">Go Shopping</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
