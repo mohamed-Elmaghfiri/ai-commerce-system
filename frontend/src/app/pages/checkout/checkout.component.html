@@ -146,30 +146,7 @@
             </div>
             <span class="text-sm font-medium">Cash on Delivery</span>
           </div>
-
-          <!-- Coupon -->
-          <div class="flex flex-col gap-2">
-            <div class="flex gap-3">
-              <input
-                [(ngModel)]="couponCode"
-                type="text"
-                placeholder="Coupon Code"
-                class="flex-1 border border-gray-300 rounded px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors"
-              />
-              <button
-                (click)="applyCoupon()"
-                class="bg-[#DB4444] text-white text-sm font-semibold px-6 py-3 rounded hover:bg-red-700 transition-colors whitespace-nowrap"
-              >
-                Apply Coupon
-              </button>
-            </div>
-            <p *ngIf="couponMessage" class="text-xs font-medium"
-              [class.text-green-600]="couponSuccess"
-              [class.text-red-500]="!couponSuccess">
-              {{ couponMessage }}
-            </p>
-          </div>
-
+          
           <!-- Place Order Button -->
           <button
             (click)="placeOrder()"

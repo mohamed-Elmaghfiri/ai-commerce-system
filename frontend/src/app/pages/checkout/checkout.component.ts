@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 interface CartItem {
   id: number;
@@ -22,11 +22,11 @@ interface Cart {
 @Component({
   selector: 'app-checkout',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule,RouterLink],
   templateUrl: './checkout.component.html',
 })
 export class CheckoutComponent implements OnInit {
-  private readonly API  = 'http://127.0.0.1:8000/api';
+  private readonly API = 'http://127.0.0.1:8000/api';
   private readonly BASE = 'http://127.0.0.1:8000';
 
   cart: Cart | null = null;
@@ -47,7 +47,10 @@ export class CheckoutComponent implements OnInit {
     country: '',
   };
 
-  constructor(private http: HttpClient, private router: Router) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
 
   private get headers(): HttpHeaders {
     const token = sessionStorage.getItem('token') ?? '';
@@ -60,10 +63,17 @@ export class CheckoutComponent implements OnInit {
 
   loadCart(): void {
     this.loading = true;
-    this.http.get<Cart>(`${this.API}/cart/`, { headers: this.headers }).subscribe({
-      next: (data) => { this.cart = data; this.loading = false; },
-      error: () => { this.loading = false; },
-    });
+    this.http
+      .get<Cart>(`${this.API}/cart/`, { headers: this.headers })
+      .subscribe({
+        next: (data) => {
+          this.cart = data;
+          this.loading = false;
+        },
+        error: () => {
+          this.loading = false;
+        },
+      });
   }
 
   get subtotal(): number {
@@ -86,25 +96,30 @@ export class CheckoutComponent implements OnInit {
     return `${n % 1 === 0 ? n : n.toFixed(2)} DH`;
   }
 
-  applyCoupon(): void {
-    if (!this.couponCode.trim()) {
-      this.couponMessage = 'Please enter a coupon code.';
-      this.couponSuccess = false;
-      return;
-    }
-    this.couponMessage = `Coupon "${this.couponCode}" applied!`;
-    this.couponSuccess = true;
-  }
-
   placeOrder(): void {
     this.error = '';
 
     // validate form
-    if (!this.form.full_name.trim()) { this.error = 'Full name is required.'; return; }
-    if (!this.form.phone.trim())     { this.error = 'Phone is required.'; return; }
-    if (!this.form.address.trim())   { this.error = 'Address is required.'; return; }
-    if (!this.form.city.trim())      { this.error = 'City is required.'; return; }
-    if (!this.form.country.trim())   { this.error = 'Country is required.'; return; }
+    if (!this.form.full_name.trim()) {
+      this.error = 'Full name is required.';
+      return;
+    }
+    if (!this.form.phone.trim()) {
+      this.error = 'Phone is required.';
+      return;
+    }
+    if (!this.form.address.trim()) {
+      this.error = 'Address is required.';
+      return;
+    }
+    if (!this.form.city.trim()) {
+      this.error = 'City is required.';
+      return;
+    }
+    if (!this.form.country.trim()) {
+      this.error = 'Country is required.';
+      return;
+    }
 
     this.placing = true;
 
@@ -113,6 +128,7 @@ export class CheckoutComponent implements OnInit {
       .subscribe({
         next: (order: any) => {
           this.placing = false;
+          confirm('Order placed successfully! View or' + order.id)
           this.router.navigate(['/orders', order.id]);
         },
         error: (err) => {

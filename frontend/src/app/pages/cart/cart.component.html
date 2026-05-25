@@ -7,13 +7,12 @@
   [class.bg-green-500]="toast.ok"
   [class.bg-red-500]="!toast.ok"
 >
-  <span>{{ toast.ok ? '✓' : '✕' }}</span>
+  <span>{{ toast.ok ? "✓" : "✕" }}</span>
   {{ toast.msg }}
 </div>
 
 <main class="min-h-screen bg-white">
   <div class="max-w-6xl mx-auto px-6 py-10">
-
     <!-- Breadcrumb -->
     <nav class="text-sm text-gray-400 mb-8 flex items-center gap-1.5">
       <a href="#" class="hover:text-gray-600 transition-colors">Home</a>
@@ -22,15 +21,26 @@
     </nav>
 
     <!-- Loading -->
-    <div *ngIf="loading" class="flex flex-col items-center justify-center py-32 gap-4">
-      <div class="w-10 h-10 border-4 border-red-500 border-t-transparent rounded-full animate-spin"></div>
+    <div
+      *ngIf="loading"
+      class="flex flex-col items-center justify-center py-32 gap-4"
+    >
+      <div
+        class="w-10 h-10 border-4 border-red-500 border-t-transparent rounded-full animate-spin"
+      ></div>
       <p class="text-sm text-gray-400">Loading your cart…</p>
     </div>
 
     <!-- Error -->
-    <div *ngIf="!loading && error" class="rounded-lg border border-red-200 bg-red-50 p-8 text-center">
+    <div
+      *ngIf="!loading && error"
+      class="rounded-lg border border-red-200 bg-red-50 p-8 text-center"
+    >
       <p class="text-red-600 font-medium mb-4">{{ error }}</p>
-      <button (click)="loadCart()" class="bg-red-500 text-white text-sm font-semibold px-6 py-2.5 rounded hover:bg-red-600 transition-colors">
+      <button
+        (click)="loadCart()"
+        class="bg-red-500 text-white text-sm font-semibold px-6 py-2.5 rounded hover:bg-red-600 transition-colors"
+      >
         Retry
       </button>
     </div>
@@ -40,26 +50,43 @@
       *ngIf="!loading && !error && cart && cart.items.length === 0"
       class="flex flex-col items-center justify-center py-32 gap-4 text-gray-400"
     >
-      <svg class="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+      <svg
+        class="w-16 h-16"
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
+        />
       </svg>
       <p class="text-lg font-semibold">Your cart is empty</p>
-      <a href="/" class="mt-1 border border-black text-black text-sm font-semibold px-8 py-2.5 rounded hover:bg-black hover:text-white transition-all">
+      <a
+        href="/"
+        class="mt-1 border border-black text-black text-sm font-semibold px-8 py-2.5 rounded hover:bg-black hover:text-white transition-all"
+      >
         Return To Shop
       </a>
     </div>
 
     <!-- Cart table -->
     <ng-container *ngIf="!loading && !error && cart && cart.items.length > 0">
-
-      <div class="border border-gray-200 rounded-lg overflow-hidden mb-6 shadow-sm">
-
+      <div
+        class="border border-gray-200 rounded-lg overflow-hidden mb-6 shadow-sm"
+      >
         <!-- Header -->
-        <div class="grid grid-cols-[minmax(0,2.5fr)_1fr_1fr_1fr] bg-white px-8 py-4 border-b border-gray-200">
+        <div
+          class="grid grid-cols-[minmax(0,2.5fr)_1fr_1fr_1fr] bg-white px-8 py-4 border-b border-gray-200"
+        >
           <span class="text-sm font-semibold text-gray-700">Product</span>
           <span class="text-sm font-semibold text-gray-700">Price</span>
           <span class="text-sm font-semibold text-gray-700">Quantity</span>
-          <span class="text-sm font-semibold text-gray-700 text-right">Subtotal</span>
+          <span class="text-sm font-semibold text-gray-700 text-right"
+            >Subtotal</span
+          >
         </div>
 
         <!-- Rows -->
@@ -68,7 +95,6 @@
           class="grid grid-cols-[minmax(0,2.5fr)_1fr_1fr_1fr] items-center px-8 py-5 border-b border-gray-100 last:border-b-0 transition-opacity duration-200"
           [class.opacity-40]="item._removing"
         >
-
           <!-- Product cell -->
           <div class="flex items-center gap-4 min-w-0">
             <!-- Remove button -->
@@ -77,13 +103,25 @@
               [disabled]="item._removing || item._updating"
               class="flex-shrink-0 w-5 h-5 bg-red-500 text-white rounded-full flex items-center justify-center hover:bg-red-600 transition-colors disabled:opacity-40"
             >
-              <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12"/>
+              <svg
+                class="w-2.5 h-2.5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="3"
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
 
             <!-- Image -->
-            <div class="flex-shrink-0 w-14 h-14 bg-gray-100 rounded-md overflow-hidden border border-gray-200 flex items-center justify-center">
+            <div
+              class="flex-shrink-0 w-14 h-14 bg-gray-100 rounded-md overflow-hidden border border-gray-200 flex items-center justify-center"
+            >
               <img
                 [src]="getImageUrl(item.product_image)"
                 [alt]="item.product_name"
@@ -92,20 +130,36 @@
             </div>
 
             <!-- Name -->
-            <span class="text-sm font-medium text-gray-800 truncate">{{ item.product_name }}</span>
+            <span class="text-sm font-medium text-gray-800 truncate">{{
+              item.product_name
+            }}</span>
           </div>
 
           <!-- Price -->
           <span class="text-sm text-gray-600">
-            <span *ngIf="item.discount_price" class="text-red-500 font-semibold">{{ fmt(item.discount_price) }}</span>
-            <span *ngIf="!item.discount_price">{{ fmt(item.product_price) }}</span>
-            <span *ngIf="item.discount_price" class="line-through text-gray-400 text-xs ml-1">{{ fmt(item.product_price) }}</span>
+            <span
+              *ngIf="item.discount_price"
+              class="text-red-500 font-semibold"
+              >{{ fmt(item.discount_price) }}</span
+            >
+            <span *ngIf="!item.discount_price">{{
+              fmt(item.product_price)
+            }}</span>
+            <span
+              *ngIf="item.discount_price"
+              class="line-through text-gray-400 text-xs ml-1"
+              >{{ fmt(item.product_price) }}</span
+            >
           </span>
 
           <!-- Quantity spinner -->
           <div class="flex items-center gap-2">
-            <div class="inline-flex items-center border border-gray-300 rounded overflow-hidden w-[72px]">
-              <span class="flex-1 text-center text-sm font-medium py-1.5 select-none bg-white">
+            <div
+              class="inline-flex items-center border border-gray-300 rounded overflow-hidden w-[72px]"
+            >
+              <span
+                class="flex-1 text-center text-sm font-medium py-1.5 select-none bg-white"
+              >
                 {{ padQty(item._pendingQty) }}
               </span>
               <div class="flex flex-col border-l border-gray-300">
@@ -113,25 +167,39 @@
                   (click)="increment(item)"
                   [disabled]="item._updating || item._removing"
                   class="px-2 py-[3px] hover:bg-gray-100 text-gray-600 text-[10px] leading-none transition-colors disabled:opacity-40"
-                >▲</button>
+                >
+                  ▲
+                </button>
                 <button
                   (click)="decrement(item)"
-                  [disabled]="item._updating || item._removing || item.quantity <= 1"
+                  [disabled]="
+                    item._updating || item._removing || item.quantity <= 1
+                  "
                   class="px-2 py-[3px] hover:bg-gray-100 text-gray-600 text-[10px] leading-none border-t border-gray-300 transition-colors disabled:opacity-40"
-                >▼</button>
+                >
+                  ▼
+                </button>
               </div>
             </div>
-            <div *ngIf="item._updating" class="w-4 h-4 border-2 border-red-400 border-t-transparent rounded-full animate-spin"></div>
+            <div
+              *ngIf="item._updating"
+              class="w-4 h-4 border-2 border-red-400 border-t-transparent rounded-full animate-spin"
+            ></div>
           </div>
 
           <!-- Subtotal -->
-          <span class="text-sm font-semibold text-gray-900 text-right">{{ fmt(item.subtotal) }}</span>
+          <span class="text-sm font-semibold text-gray-900 text-right">{{
+            fmt(item.subtotal)
+          }}</span>
         </div>
       </div>
 
       <!-- Return / Update row -->
       <div class="flex items-center justify-between mb-10">
-        <a href="/" class="border border-gray-800 text-gray-800 text-sm font-semibold px-8 py-3 rounded hover:bg-gray-800 hover:text-white transition-all duration-200">
+        <a
+          href="/"
+          class="border border-gray-800 text-gray-800 text-sm font-semibold px-8 py-3 rounded hover:bg-gray-800 hover:text-white transition-all duration-200"
+        >
           Return To Shop
         </a>
         <button
@@ -143,42 +211,26 @@
       </div>
 
       <!-- Coupon + Cart Total -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-
-        <!-- Coupon -->
-        <div>
-          <div class="flex gap-3">
-            <input
-              type="text"
-              [(ngModel)]="couponCode"
-              placeholder="Coupon Code"
-              class="flex-1 border border-gray-300 rounded px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-red-400 transition"
-            />
-            <button
-              (click)="applyCoupon()"
-              class="bg-red-500 hover:bg-red-600 text-white text-sm font-semibold px-6 py-3 rounded whitespace-nowrap transition-all"
-            >
-              Apply Coupon
-            </button>
-          </div>
-          <p *ngIf="couponMessage" class="mt-2 text-xs font-medium"
-            [class.text-green-600]="couponSuccess"
-            [class.text-red-500]="!couponSuccess">
-            {{ couponMessage }}
-          </p>
-        </div>
-
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <!-- Cart Total -->
+        <div></div>
         <div class="border border-gray-200 rounded-lg p-6 shadow-sm">
           <h3 class="text-base font-bold text-gray-900 mb-5">Cart Total</h3>
           <div class="space-y-4 text-sm">
             <div class="flex justify-between pb-4 border-b border-gray-200">
               <span class="text-gray-600">Subtotal:</span>
-              <span class="font-semibold text-gray-900">{{ fmt(subtotal) }}</span>
+              <span class="font-semibold text-gray-900">{{
+                fmt(subtotal)
+              }}</span>
             </div>
-            <div *ngIf="totalDiscount > 0" class="flex justify-between pb-4 border-b border-gray-200">
+            <div
+              *ngIf="totalDiscount > 0"
+              class="flex justify-between pb-4 border-b border-gray-200"
+            >
               <span class="text-gray-600">Discount:</span>
-              <span class="font-semibold text-red-500">-{{ fmt(totalDiscount) }}</span>
+              <span class="font-semibold text-red-500"
+                >-{{ fmt(totalDiscount) }}</span
+              >
             </div>
             <div class="flex justify-between pb-4 border-b border-gray-200">
               <span class="text-gray-600">Shipping:</span>
@@ -186,15 +238,19 @@
             </div>
             <div class="flex justify-between">
               <span class="font-semibold text-gray-900">Total:</span>
-              <span class="font-bold text-gray-900 text-base">{{ fmt(finalPrice) }}</span>
+              <span class="font-bold text-gray-900 text-base">{{
+                fmt(finalPrice)
+              }}</span>
             </div>
           </div>
-          <button class="mt-6 w-full bg-red-500 hover:bg-red-600 text-white font-semibold text-sm py-3.5 rounded transition-all duration-150">
+          <button
+            routerLink="/checkout"
+            class="mt-6 w-full bg-red-500 hover:bg-red-600 text-white font-semibold text-sm py-3.5 rounded transition-all duration-150"
+          >
             Proceed to checkout
           </button>
         </div>
       </div>
-
     </ng-container>
   </div>
 </main>
