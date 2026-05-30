@@ -52,4 +52,5 @@ export const routes: Routes = [
   { path: '404', component: NotFoundComponent },
   { path: 'orders/:id', component: OrderDetailComponent },
   { path: '**', redirectTo: '404' },
+  
 ];
