@@ -4,6 +4,8 @@ import { LoginComponent } from './pages/login/login.component';
 import { SignupComponent } from './pages/signup/signup.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { ProductDetailComponent } from './components/product-detail/product-detail.component';
+import { AdminProductsComponent } from './pages/admin-products/admin-products.component';
+import { AdminCategoriesComponent } from './pages/admin-categories/admin-categories.component';
 import { MyProfileComponent } from './pages/account/my-profile/my-profile.component';
 import { AddressBookComponent } from './pages/account/address-book/address-book.component';
 import { PaymentOptionsComponent } from './pages/account/payment-options/payment-options.component';

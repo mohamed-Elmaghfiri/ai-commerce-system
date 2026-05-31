@@ -122,7 +122,10 @@ export class AdminProductsComponent {
 
   isEditModalOpen = false;
   editingProduct: any = null;
+<<<<<<< HEAD
   editingProductFile: File | null = null;
+=======
+>>>>>>> 506711a76825527ec735adf08f6412712ee9476a
 
   editProduct(product: any) {
     this.http.get(`${this.api}/products/${product.slug}/`).subscribe({
@@ -140,6 +143,7 @@ export class AdminProductsComponent {
     this.editingProduct = null;
   }
 
+<<<<<<< HEAD
   onEditProductFileSelect(event: Event) {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files.length > 0) {
@@ -204,6 +208,62 @@ export class AdminProductsComponent {
       });
   }
 
+=======
+  onUpdateProduct() {
+  if (
+    !this.editingProduct.name ||
+    !this.editingProduct.slug ||
+    !this.editingProduct.price ||
+    !this.editingProduct.stock ||
+    !this.editingProduct.category
+  ) {
+    console.error('Please fill in all required fields');
+    return;
+  }
+
+  const formData = new FormData();
+
+  formData.append('name', this.editingProduct.name.trim());
+  formData.append('slug', this.editingProduct.slug.trim());
+  formData.append('price', parseFloat(this.editingProduct.price).toString());
+  formData.append(
+    'discount_price',
+    this.editingProduct.discount_price
+      ? parseFloat(this.editingProduct.discount_price).toString()
+      : '',
+  );
+  formData.append('stock', parseInt(this.editingProduct.stock).toString());
+  formData.append('category', this.editingProduct.category.toString());
+  formData.append('description', this.editingProduct.description.trim());
+  formData.append('is_active', this.editingProduct.is_active ? 'true' : 'false');
+
+  if (this.selectedFile) {
+    formData.append('image', this.selectedFile);
+  }
+
+  const token = sessionStorage.getItem('token');
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`,
+  });
+
+  this.http
+    .patch(`${this.api}/products/${this.editingProduct.slug}/`, formData, {
+      headers,
+    })
+    .subscribe({
+      next: (res: any) => {
+        console.log('Product updated', res);
+        this.selectedFile = null;
+        this.loadProducts();
+        this.closeEditModal();
+      },
+      error: (err: any) => {
+        console.error('Update error:', err.error);
+      },
+    });
+}
+
+>>>>>>> 506711a76825527ec735adf08f6412712ee9476a
   deleteProduct(slug: number) {
     const token = sessionStorage.getItem('token');
     const headers = new HttpHeaders({
@@ -234,6 +294,7 @@ export class AdminProductsComponent {
     };
     this.selectedFile = null;
   }
+<<<<<<< HEAD
 
   isAddImagesModalOpen = false;
   addImagesProduct: any = null;
@@ -329,4 +390,6 @@ export class AdminProductsComponent {
         error: (err: any) => console.error('Delete error:', err.error),
       });
   }
+=======
+>>>>>>> 506711a76825527ec735adf08f6412712ee9476a
 }

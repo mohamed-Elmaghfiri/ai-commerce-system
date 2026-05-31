@@ -4,7 +4,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { AsideComponent } from '../../components/aside/aside.component';
+<<<<<<< HEAD
 // adjust path if needed
+=======
+ // adjust path if needed
+>>>>>>> 506711a76825527ec735adf08f6412712ee9476a
 
 @Component({
   selector: 'app-admin-categories',
@@ -59,6 +63,7 @@ export class AdminCategoriesComponent implements OnInit {
 
   // ── Save Category ─────────────────────────────────────────
   // ── Save Category ─────────────────────────────────────────
+<<<<<<< HEAD
   onSaveCategory(): void {
     if (!this.category.name || !this.category.slug) {
       console.error('Please fill in all required fields');
@@ -84,6 +89,40 @@ export class AdminCategoriesComponent implements OnInit {
       },
       error: (err: any) => console.error('Save error:', err.error),
     });
+=======
+onSaveCategory(): void {
+  if (!this.category.name || !this.category.slug) {
+    console.error('Please fill in all required fields');
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('name', this.category.name.trim());
+  formData.append('slug', this.category.slug.trim());
+
+  if (this.selectedFile) {
+    formData.append('image', this.selectedFile);
+  }
+
+  const token = sessionStorage.getItem('token');
+  const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
+
+  this.http.post(`${this.api}/categories/`, formData, { headers }).subscribe({
+    next: (res: any) => {
+      console.log('Category saved:', res);
+      this.resetForm();
+      this.loadCategories();
+    },
+    error: (err: any) => console.error('Save error:', err.error),
+  });
+}
+
+  // ── Edit Category ─────────────────────────────────────────
+  editCategory(cat: any): void {
+    this.category = { ...cat };
+    this.selectedFile = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+>>>>>>> 506711a76825527ec735adf08f6412712ee9476a
   }
 
   // ── Delete Category ───────────────────────────────────────
@@ -107,6 +146,7 @@ export class AdminCategoriesComponent implements OnInit {
     this.category = { name: '', slug: '' };
     this.selectedFile = null;
   }
+<<<<<<< HEAD
 
   // State properties (add to your class)
   isEditCategoryModalOpen = false;
@@ -168,3 +208,6 @@ export class AdminCategoriesComponent implements OnInit {
       });
   }
 }
+=======
+}
+>>>>>>> 506711a76825527ec735adf08f6412712ee9476a

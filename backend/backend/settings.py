@@ -45,18 +45,12 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework.authtoken',   
     'dj_rest_auth',               
+    'allauth',                    
+    'allauth.account',            
     'dj_rest_auth.registration',
-
-    'allauth',
-    'allauth.account',
-
-    'products.apps.ProductsConfig',
-    'wishlist.apps.WishlistConfig',
     'allauth.socialaccount', 
+    'products',
     'django_extensions',
-    'reviews',
-    'cart',
-    'orders',
 ]
 
 SITE_ID = 1                      
@@ -74,8 +68,6 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'backend.urls'
-
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:4200', 
@@ -173,9 +165,7 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
-      
 }
-
 
 # settings.py
 MEDIA_URL = '/uploads/'
