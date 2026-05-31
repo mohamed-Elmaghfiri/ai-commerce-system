@@ -15,8 +15,6 @@ import { MyReturnsComponent } from './pages/account/my-returns/my-returns.compon
 import { MyOrdersComponent } from './pages/account/my-orders/my-orders.component';
 import { MYWishlistComponent } from './pages/account/wishlist/wishlist.component';
 import { WishlistComponent } from './components/wishlist/wishlist.component';
-import { AdminProductsComponent } from './pages/admin-products/admin-products.component';
-import { AdminCategoriesComponent } from './pages/admin-categories/admin-categories.component';
 import { CategoryProductsComponent } from './pages/category-products/category-products.component';
 import { CartComponent } from './pages/cart/cart.component';
 import { CheckoutComponent } from './pages/checkout/checkout.component';
@@ -54,5 +52,4 @@ export const routes: Routes = [
   { path: '404', component: NotFoundComponent },
   { path: 'orders/:id', component: OrderDetailComponent },
   { path: '**', redirectTo: '404' },
-  
 ];

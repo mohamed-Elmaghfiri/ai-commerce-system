@@ -36,24 +36,29 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'corsheaders',
-    'django.contrib.sites', 
+    'django.contrib.sites',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'rest_framework.authtoken',   
-    'dj_rest_auth',               
-    'allauth',                    
-    'allauth.account',            
-    'dj_rest_auth.registration',
-    'allauth.socialaccount', 
-    'products',
-    'django_extensions',
-    'reviews'
-]
 
+    'rest_framework.authtoken',
+    'dj_rest_auth',
+    'allauth',
+    'allauth.account',
+    'dj_rest_auth.registration',
+    'allauth.socialaccount',
+
+    'products',
+    'reviews',
+    'wishlist',
+    'cart',
+    'orders',
+
+    'django_extensions',
+]
 SITE_ID = 1                      
 
 MIDDLEWARE = [
