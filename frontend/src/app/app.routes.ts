@@ -13,7 +13,7 @@ import { AccountDashboardComponent } from './pages/account/account-dashboard/acc
 import { MyCancellationsComponent } from './pages/account/my-cancellations/my-cancellations.component';
 import { MyReturnsComponent } from './pages/account/my-returns/my-returns.component';
 import { MyOrdersComponent } from './pages/account/my-orders/my-orders.component';
-import { MYWishlistComponent } from './pages/account/wishlist/wishlist.component';
+// import { MYWishlistComponent } from './pages/account/wishlist/wishlist.component';
 import { WishlistComponent } from './components/wishlist/wishlist.component';
 import { CategoryProductsComponent } from './pages/category-products/category-products.component';
 import { CartComponent } from './pages/cart/cart.component';
@@ -31,7 +31,7 @@ export const routes: Routes = [
       { path: 'address', component: AddressBookComponent },
       { path: 'payment', component: PaymentOptionsComponent },
       { path: 'orders', component: MyOrdersComponent },
-      { path: 'wishlist', component: MYWishlistComponent }, // Placeholder for wishlist
+      { path: 'wishlist', component: WishlistComponent }, // Placeholder for wishlist
       { path: 'returns', component: MyReturnsComponent },
       { path: 'cancellations', component: MyCancellationsComponent },
       { path: '', redirectTo: 'profile', pathMatch: 'full' },
