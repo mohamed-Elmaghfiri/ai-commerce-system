@@ -51,6 +51,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount', 
     'products',
     'django_extensions',
+    'reviews'
 ]
 
 SITE_ID = 1                      
