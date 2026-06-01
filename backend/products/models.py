@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import Avg
 
 class Category(models.Model):
     name = models.CharField(max_length=255)
@@ -28,6 +29,30 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+    
+    def average_rating(self):
+        avg = self.reviews.aggregate(Avg('rating'))['rating__avg']
+        return round(avg, 1) if avg is not None else None
+
+    def sentiment_summary(self):
+        reviews = self.reviews.exclude(sentiment=None)
+        total = reviews.count()
+        if total == 0:
+            return None
+
+        positive = reviews.filter(sentiment='positive').count()
+        negative = reviews.filter(sentiment='negative').count()
+        neutral  = reviews.filter(sentiment='neutral').count()
+
+        return {
+            'positive': positive,
+            'negative': negative,
+            'neutral':  neutral,
+            'positive_pct': round(positive / total * 100),
+            'negative_pct': round(negative / total * 100),
+            'neutral_pct':  round(neutral  / total * 100),
+            'total': total,
+        }
 
 
 class ProductImage(models.Model):
