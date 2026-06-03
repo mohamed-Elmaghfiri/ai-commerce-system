@@ -17,10 +17,18 @@ class ProductImageSerializer(serializers.ModelSerializer):
 class ProductSerializer(serializers.ModelSerializer):
     images = ProductImageSerializer(many=True, read_only=True)
     category_name = serializers.CharField(source='category.name', read_only=True)
+    average_rating     = serializers.SerializerMethodField()
+    sentiment_summary  = serializers.SerializerMethodField()
 
     class Meta:
         model = Product
         fields = '__all__'
+
+    def get_average_rating(self, obj):
+        return obj.average_rating()
+
+    def get_sentiment_summary(self, obj):
+        return obj.sentiment_summary()
 
 
 class ProductListSerializer(serializers.ModelSerializer):

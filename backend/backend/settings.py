@@ -25,7 +25,7 @@ load_dotenv(BASE_DIR / '.env')
 # SECURITY WARNING: keep the secret key used in production secret!
 
 SECRET_KEY = os.getenv('SECRET_KEY')
-
+HF_TOKEN = os.getenv("HF_TOKEN")
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
@@ -36,29 +36,29 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'corsheaders',
-    'django.contrib.sites', 
+    'django.contrib.sites',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'rest_framework.authtoken',   
-    'dj_rest_auth',               
-    'dj_rest_auth.registration',
 
+    'rest_framework.authtoken',
+    'dj_rest_auth',
     'allauth',
     'allauth.account',
+    'dj_rest_auth.registration',
+    'allauth.socialaccount',
 
-    'products.apps.ProductsConfig',
-    'wishlist.apps.WishlistConfig',
-    'allauth.socialaccount', 
-    'django_extensions',
+    'products',
     'reviews',
+    'wishlist',
     'cart',
     'orders',
-]
 
+    'django_extensions',
+]
 SITE_ID = 1                      
 
 MIDDLEWARE = [
@@ -75,11 +75,10 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'backend.urls'
 
-DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
 CORS_ALLOWED_ORIGINS = [
     'http://localhost:4200', 
 ]
+
 
 TEMPLATES = [
     {
@@ -173,10 +172,17 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
-      
 }
-
 
 # settings.py
 MEDIA_URL = '/uploads/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'uploads')
+
+# MEDIA_URL = '/media/'
+# MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+from corsheaders.defaults import default_headers
+
+CORS_ALLOW_HEADERS = list(default_headers) + ['content-type']
+
+CORS_ALLOW_METHODS = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']

@@ -1,7 +1,7 @@
 <div class="max-w-7xl mx-auto px-4 py-20" *ngIf="product">
   <!-- Breadcrumb -->
   <nav class="text-sm text-gray-500 mb-20">
-    Account / {{ product.category_name ?? 'Unknown Category' }} /
+    Account / {{ product.category_name ?? "Unknown Category" }} /
     <span class="text-black font-medium">{{ product.name }}</span>
   </nav>
 
@@ -23,10 +23,7 @@
     <div
       class="lg:col-span-5 bg-[#F5F5F5] rounded flex items-center justify-center p-10 h-[600px] border-2 border-blue-400"
     >
-      <img
-        [src]="product.image"
-        class="max-h-full object-contain"
-      />
+      <img [src]="product.image" class="max-h-full object-contain" />
     </div>
 
     <!-- Right: Product Info -->
@@ -34,13 +31,9 @@
       <h1 class="text-2xl font-semibold tracking-wide">{{ product.name }}</h1>
 
       <div class="flex items-center gap-4 text-sm">
-        <div class="flex text-[#FFAD33]">
-          <i class="bi bi-star-fill" *ngFor="let s of [1, 2, 3, 4]"></i
-          ><i class="bi bi-star text-gray-300"></i>
-        </div>
-        <span class="text-gray-400">(150 Reviews)</span>
-        <span class="text-gray-300">|</span>
-        <span class="text-[#00FF66]">In Stock</span>
+        <span class="text-[#00FF66]">{{
+          product.is_active ? "In Stock" : "Out of Stock"
+        }}</span>
       </div>
 
       <p class="text-2xl font-normal">{{ product.price }} DH</p>
@@ -143,5 +136,88 @@
     >
     </app-related-items>
   </div>
+
+  <!-- Sentiment Analysis -->
+  <div>
+    <div
+      *ngIf="product.sentiment_summary"
+      class="bg-[#FFF] rounded-lg p-6 border border-gray-100"
+    >
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-semibold text-lg">Customer Sentiment</h3>
+
+        <span
+          class="px-3 py-1 rounded-full text-sm font-medium"
+          [ngClass]="{
+            'bg-green-100 text-green-700':
+              product.sentiment_summary.positive_pct >= 60,
+            'bg-yellow-100 text-yellow-700':
+              product.sentiment_summary.positive_pct >= 40 &&
+              product.sentiment_summary.positive_pct < 60,
+            'bg-red-100 text-red-700':
+              product.sentiment_summary.positive_pct < 40,
+          }"
+        >
+          {{
+            product.sentiment_summary.positive_pct >= 60
+              ? "Positive"
+              : product.sentiment_summary.positive_pct >= 40
+                ? "Mixed"
+                : "Negative"
+          }}
+        </span>
+      </div>
+
+      <p class="text-sm text-gray-600 mb-4">
+        Based on {{ product.sentiment_summary.total }} analyzed reviews
+      </p>
+
+      <!-- Positive -->
+      <div class="mb-3">
+        <div class="flex justify-between text-sm mb-1">
+          <span class="text-green-600 font-medium">Positive</span>
+          <span>{{ product.sentiment_summary.positive_pct }}%</span>
+        </div>
+
+        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div
+            class="h-full bg-green-500"
+            [style.width.%]="product.sentiment_summary.positive_pct"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Neutral -->
+      <div class="mb-3">
+        <div class="flex justify-between text-sm mb-1">
+          <span class="text-yellow-600 font-medium">Neutral</span>
+          <span>{{ product.sentiment_summary.neutral_pct }}%</span>
+        </div>
+
+        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div
+            class="h-full bg-yellow-500"
+            [style.width.%]="product.sentiment_summary.neutral_pct"
+          ></div>
+        </div>
+      </div>
+
+      <!-- Negative -->
+      <div>
+        <div class="flex justify-between text-sm mb-1">
+          <span class="text-red-600 font-medium">Negative</span>
+          <span>{{ product.sentiment_summary.negative_pct }}%</span>
+        </div>
+
+        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div
+            class="h-full bg-red-500"
+            [style.width.%]="product.sentiment_summary.negative_pct"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <app-reviews [productId]="product.id"></app-reviews>
 </div>

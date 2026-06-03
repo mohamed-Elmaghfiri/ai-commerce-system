@@ -122,7 +122,6 @@ export class AdminProductsComponent {
 
   isEditModalOpen = false;
   editingProduct: any = null;
-  editingProductFile: File | null = null;
 
   editProduct(product: any) {
     this.http.get(`${this.api}/products/${product.slug}/`).subscribe({
@@ -138,13 +137,6 @@ export class AdminProductsComponent {
   closeEditModal() {
     this.isEditModalOpen = false;
     this.editingProduct = null;
-  }
-
-  onEditProductFileSelect(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (input.files && input.files.length > 0) {
-      this.editingProductFile = input.files[0];
-    }
   }
 
   onUpdateProduct() {
@@ -178,8 +170,8 @@ export class AdminProductsComponent {
       this.editingProduct.is_active ? 'true' : 'false',
     );
 
-    if (this.editingProductFile) {
-      formData.append('image', this.editingProductFile);
+    if (this.selectedFile) {
+      formData.append('image', this.selectedFile);
     }
 
     const token = sessionStorage.getItem('token');
@@ -233,100 +225,5 @@ export class AdminProductsComponent {
       description: '',
     };
     this.selectedFile = null;
-  }
-
-  isAddImagesModalOpen = false;
-  addImagesProduct: any = null;
-  selectedProductImage: File | null = null;
-  productImagePreview: string | null = null;
-  productImages: any[] = [];
-  loadingProductImages = false;
-
-  addImages(product: any) {
-    this.addImagesProduct = product;
-    this.isAddImagesModalOpen = true;
-    this.selectedProductImage = null;
-    this.productImagePreview = null;
-    this.loadProductImages(product.slug);
-  }
-
-  closeAddImagesModal() {
-    this.isAddImagesModalOpen = false;
-    this.addImagesProduct = null;
-    this.selectedProductImage = null;
-    this.productImagePreview = null;
-    this.productImages = [];
-  }
-
-  loadProductImages(slug: string) {
-    this.loadingProductImages = true;
-    const token = sessionStorage.getItem('token');
-    const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
-
-    this.http
-      .get<any[]>(`${this.api}/products/${slug}/images/`, { headers })
-      .subscribe({
-        next: (res) => {
-          this.productImages = res;
-          this.loadingProductImages = false;
-        },
-        error: (err) => {
-          console.error(err);
-          this.loadingProductImages = false;
-        },
-      });
-  }
-
-  onProductImageSelect(event: Event) {
-    const input = event.target as HTMLInputElement;
-    if (!input.files?.length) return;
-
-    this.selectedProductImage = input.files[0];
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      this.productImagePreview = e.target?.result as string;
-    };
-    reader.readAsDataURL(this.selectedProductImage);
-  }
-
-  onUploadProductImage() {
-    if (!this.selectedProductImage) return;
-
-    const formData = new FormData();
-    formData.append('product', this.addImagesProduct.id);
-    formData.append('image', this.selectedProductImage);
-
-    const token = sessionStorage.getItem('token');
-    const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
-
-    this.http
-      .post(
-        `${this.api}/products/${this.addImagesProduct.slug}/images/`,
-        formData,
-        { headers },
-      )
-      .subscribe({
-        next: () => {
-          this.selectedProductImage = null;
-          this.productImagePreview = null;
-          this.loadProductImages(this.addImagesProduct.slug);
-        },
-        error: (err: any) => console.error('Upload error:', err.error),
-      });
-  }
-
-  deleteProductImage(imageId: number) {
-    const token = sessionStorage.getItem('token');
-    const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
-
-    this.http
-      .delete(
-        `${this.api}/products/${this.addImagesProduct.slug}/images/${imageId}/`,
-        { headers },
-      )
-      .subscribe({
-        next: () => this.loadProductImages(this.addImagesProduct.slug),
-        error: (err: any) => console.error('Delete error:', err.error),
-      });
   }
 }

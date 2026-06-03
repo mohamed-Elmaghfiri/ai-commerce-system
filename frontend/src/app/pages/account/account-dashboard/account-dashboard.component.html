@@ -14,7 +14,9 @@
 
     <div class="text-sm">
       Welcome!
-      <span class="text-red-600 text-[16px] leading-[24px]"> Md Rimel </span>
+      <span class="text-red-600 text-[16px] leading-[24px]">
+        {{ user.username }}
+      </span>
     </div>
   </div>
 
@@ -52,24 +54,30 @@
       </div>
 
       <div>
-        <h3 class="font-bold mb-4 cursor-pointer">My Orders</h3>
+        <h3
+          class="font-bold mb-4 cursor-pointer"
+          routerLinkActive="text-red-600 font-bold"
+          routerLink="/account/orders"
+        >
+          My Orders
+        </h3>
 
         <ul class="pl-8 flex flex-col gap-2 text-sm">
-          <li
+          <!-- <li
             routerLink="/account/returns"
             routerLinkActive="text-red-600 font-bold"
             class="cursor-pointer"
           >
             My Returns
-          </li>
+          </li> -->
 
-          <li
+          <!-- <li
             routerLink="/account/cancellations"
             routerLinkActive="text-red-600 font-bold"
             class="cursor-pointer"
           >
             My Cancellations
-          </li>
+          </li> -->
         </ul>
       </div>
 

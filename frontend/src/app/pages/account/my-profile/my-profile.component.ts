@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { UserService } from '../../../services/user.service';
+// import { UserService } from '../../services/user.services';
 
 @Component({
   selector: 'app-my-profile',
@@ -8,16 +10,34 @@ import { FormsModule } from '@angular/forms';
   imports: [CommonModule, FormsModule],
   templateUrl: './my-profile.component.html',
 })
-export class MyProfileComponent {
-  user = {
-    firstName: 'Md',
-    lastName: 'Rimel',
-    email: 'rimel1111@gmail.com',
-    address: 'Kingston, 5236, United State',
-  };
+export class MyProfileComponent implements OnInit {
+  user: any = {};
+
+  constructor(private userService: UserService) {}
+
+  ngOnInit(): void {
+    this.loadProfile();
+  }
+
+  loadProfile() {
+    this.userService.getProfile().subscribe({
+      next: (data) => {
+        this.user = data;
+      },
+      error: (err) => {
+        console.error('Failed to load profile', err);
+      },
+    });
+  }
 
   saveProfile() {
-    console.log('Profile Saved:', this.user);
-    // Integrate with your Django backend API here
+    this.userService.updateProfile(this.user).subscribe({
+      next: (res) => {
+        console.log('Profile updated', res);
+      },
+      error: (err) => {
+        console.error('Update failed', err);
+      },
+    });
   }
 }

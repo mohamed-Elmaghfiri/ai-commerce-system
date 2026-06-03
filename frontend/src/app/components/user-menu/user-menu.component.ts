@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
@@ -11,7 +11,10 @@ import { Router, RouterLink } from '@angular/router';
 export class UserMenuComponent {
   isOpen = false;
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private eRef: ElementRef,
+  ) {}
 
   toggleMenu() {
     this.isOpen = !this.isOpen;
@@ -20,5 +23,12 @@ export class UserMenuComponent {
   logout() {
     sessionStorage.removeItem('token');
     this.router.navigate(['/login']);
+  }
+
+  @HostListener('document:click', ['$event'])
+  clickOutside(event: Event) {
+    if (!this.eRef.nativeElement.contains(event.target)) {
+      this.isOpen = false;
+    }
   }
 }

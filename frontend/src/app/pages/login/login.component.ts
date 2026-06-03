@@ -43,9 +43,9 @@ export class LoginComponent {
           sessionStorage.setItem('userId', res.user.pk);
           sessionStorage.setItem('username', res.user.username);
 
-          if(res.user.is_superuser) {
+          if (res.user.is_superuser) {
             this.router.navigate(['/admin/products']);
-          }else{
+          } else {
             this.router.navigate(['/home']);
           }
         },

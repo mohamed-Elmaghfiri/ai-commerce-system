@@ -122,16 +122,47 @@
           </svg>
 
           <!-- Image Search -->
-          <label class="cursor-pointer">
-            <input type="file" accept="image/*" class="hidden" />
+          <!-- Image Search -->
+          <label class="cursor-pointer relative">
+            <input
+              type="file"
+              accept="image/*"
+              class="hidden"
+              (change)="onImageSelected($event)"
+            />
 
+            <!-- Spinner when loading -->
             <svg
+              *ngIf="isImageSearchLoading"
+              class="w-5 h-5 text-gray-400 animate-spin"
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                class="opacity-25"
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                stroke-width="4"
+              />
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8v8z"
+              />
+            </svg>
+
+            <!-- Camera icon when idle -->
+            <svg
+              *ngIf="!isImageSearchLoading"
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
               stroke-width="1.8"
               stroke="currentColor"
-              class="w-5 h-5 text-gray-500"
+              class="w-5 h-5 text-gray-500 hover:text-black transition-colors"
             >
               <path
                 stroke-linecap="round"
