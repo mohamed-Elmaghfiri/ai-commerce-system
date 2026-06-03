@@ -26,10 +26,11 @@
         <!-- IMAGE -->
         <img
           [src]="
-            item.product.images[0].image
-              ? item.product.images[0].image
-              : 'images/placeholder.png'
+            item.product.images?.[0]?.image ||
+            item.product.image ||
+            'assets/images/placeholder.png'
           "
+          class="max-h-[150px] object-contain mb-10"
           class="max-h-[150px] object-contain mb-10"
         />
 
