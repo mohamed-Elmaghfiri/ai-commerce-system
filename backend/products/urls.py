@@ -1,12 +1,14 @@
 from rest_framework.routers import DefaultRouter
 from django.urls import path
-from .views import CategoryViewSet, ProductViewSet, ProductImageViewSet
+from .views import CategoryViewSet, ProductViewSet, ProductImageViewSet, ImageSearchView
 
 router = DefaultRouter()
 router.register(r'categories', CategoryViewSet)
 router.register(r'products', ProductViewSet, basename='product')
 
-urlpatterns = router.urls + [
+urlpatterns = [
+    path("search-by-image/", ImageSearchView.as_view(), name="search-by-image"),  # 👈 FIRST
+] + router.urls + [
     path('products/<slug:product_slug>/images/', 
          ProductImageViewSet.as_view({'get': 'list', 'post': 'create'}), 
          name='product-images'),

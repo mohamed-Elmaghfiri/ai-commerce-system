@@ -20,6 +20,7 @@
         <img
           [routerLink]="['/product', prod.slug]"
           [src]="getImageUrl(prod.image)"
+          [src]="prod.image"
           class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300 cursor-pointer"
         />
 
