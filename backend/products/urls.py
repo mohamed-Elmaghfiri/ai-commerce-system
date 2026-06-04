@@ -7,7 +7,7 @@ router.register(r'categories', CategoryViewSet)
 router.register(r'products', ProductViewSet, basename='product')
 
 urlpatterns = [
-    path("search-by-image/", ImageSearchView.as_view(), name="search-by-image"),  # 👈 FIRST
+    path("search-by-image/", ImageSearchView.as_view(), name="search-by-image"), 
 ] + router.urls + [
     path('products/<slug:product_slug>/images/', 
          ProductImageViewSet.as_view({'get': 'list', 'post': 'create'}), 
