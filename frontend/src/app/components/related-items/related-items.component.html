@@ -4,8 +4,8 @@
     <span class="text-[#DB4444] font-semibold">Related Item</span>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-    <div *ngFor="let prod of relatedProducts | slice: 0 : 4" class="group">
+  <div *ngIf="recommendations && recommendations.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+    <div *ngFor="let prod of recommendations | slice: 0 : 4" class="group">
       <div
         class="relative bg-[#F5F5F5] rounded p-10 flex items-center justify-center h-[250px] overflow-hidden"
       >
@@ -19,8 +19,7 @@
         <!-- Clickable Image using Slug -->
         <img
           [routerLink]="['/product', prod.slug]"
-          [src]="getImageUrl(prod.image)"
-          [src]="prod.image"
+          [src]="'http://127.0.0.1:8000' + prod.image"
           class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300 cursor-pointer"
         />
 

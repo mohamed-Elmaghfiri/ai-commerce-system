@@ -2,6 +2,7 @@ import { Component, Input, OnInit, OnChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { ProductService } from '../../services/product.service';
+import { RecommendationService } from '../../services/recommandations/recommendation.service';
 
 @Component({
   selector: 'app-related-items',
@@ -10,12 +11,13 @@ import { ProductService } from '../../services/product.service';
   templateUrl: './related-items.component.html',
 })
 export class RelatedItemsComponent implements OnInit, OnChanges {
-  @Input() categoryName: string = '';
-  @Input() currentProductSlug: string = ''; // Added to avoid showing the current product in the list
-  relatedProducts: any[] = [];
+  recommendations: any[] = [];
   private baseUrl = 'http://127.0.0.1:8000';
 
-  constructor(private productService: ProductService) {}
+  constructor(
+    private productService: ProductService,
+    private recommendationService: RecommendationService,
+  ) {}
 
   ngOnInit(): void {
     this.fetchRelated();
@@ -26,16 +28,14 @@ export class RelatedItemsComponent implements OnInit, OnChanges {
   }
 
   fetchRelated(): void {
-    this.productService.getProducts().subscribe({
+    this.recommendationService.getRecommendations().subscribe({
       next: (data) => {
-        // Filter by category AND exclude the product currently being viewed
-        this.relatedProducts = data.filter(
-          (p) =>
-            p.category_name === this.categoryName &&
-            p.slug !== this.currentProductSlug,
-        );
+        this.recommendations = data;
+        console.log(data);
       },
-      error: (err) => console.error('Error fetching related products', err),
+      error: (err) => {
+        console.error(err);
+      },
     });
   }
 
