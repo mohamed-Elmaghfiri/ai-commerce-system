@@ -33,7 +33,24 @@ class ProductSerializer(serializers.ModelSerializer):
 
 class ProductListSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source='category.name', read_only=True)
+    image = serializers.SerializerMethodField()
 
     class Meta:
         model = Product
-        fields = ['id', 'name', 'slug', 'price', 'discount_price', 'stock', 'image', 'is_active', 'category_name']
+        fields = [
+            'id',
+            'name',
+            'slug',
+            'price',
+            'discount_price',
+            'stock',
+            'image',
+            'is_active',
+            'category_name'
+        ]
+
+    def get_image(self, obj):
+        request = self.context.get('request')
+        if obj.image:
+            return request.build_absolute_uri(obj.image.url)
+        return None
