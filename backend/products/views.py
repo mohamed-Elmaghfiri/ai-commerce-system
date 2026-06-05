@@ -1,3 +1,5 @@
+from regex import search
+
 from rest_framework import viewsets, filters
 from rest_framework.permissions import IsAuthenticatedOrReadOnly , IsAdminUser
 from .models import Category, Product , ProductImage
@@ -13,6 +15,9 @@ from .image_search import ImageSearchEngine
 from .models import Product
 from .serializers import ProductSerializer
 from rest_framework.permissions import AllowAny
+from products.models import Product
+from products.services.smart_search_service import SmartSearchService
+
 
 class CategoryViewSet(viewsets.ModelViewSet):
     queryset = Category.objects.all()
@@ -55,6 +60,7 @@ class ProductImageViewSet(viewsets.ModelViewSet):
     serializer_class = ProductImageSerializer
     permission_classes = [IsAdminOrReadOnly]
     parser_classes = [MultiPartParser, FormParser] 
+    serializer_class   = ProductImageSerializer
 
     def get_queryset(self):
         return ProductImage.objects.filter(product__slug=self.kwargs['product_slug'])
@@ -62,6 +68,8 @@ class ProductImageViewSet(viewsets.ModelViewSet):
     def perform_create(self, serializer):
         product = Product.objects.get(slug=self.kwargs['product_slug'])
         serializer.save(product=product)
+    def get_serializer_context(self):
+        return {'request': self.request}
     
   
 class ImageSearchView(APIView):
@@ -117,3 +125,42 @@ class ImageSearchView(APIView):
                 {"error": str(e)},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
             )
+# class SmartSearchView(APIView):
+#     permission_classes = [AllowAny]
+#     def get(self, request):
+#         query = request.GET.get("q")
+
+#         results = smart-search(query)
+
+#         serializer = ProductSerializer(results, many=True)
+
+#         return Response(serializer.data)
+
+class SmartSearchView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        query = request.GET.get("q", "")
+
+        service = SmartSearchService()
+        query_embedding = service.generate_embedding(query)
+
+        results = []
+
+        for product in Product.objects.exclude(text_embedding__isnull=True):
+            score = service.similarity(
+                query_embedding,
+                product.text_embedding
+            )
+
+            results.append({
+                "id": product.id,
+                "name": product.name,
+                "slug": product.slug,
+                "image": product.image.url if product.image else None,
+                "score": score
+            })
+
+        results.sort(key=lambda x: x["score"], reverse=True)
+
+        return Response(results[:10])
