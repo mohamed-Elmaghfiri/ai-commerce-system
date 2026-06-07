@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProductService } from '../../services/product.service';
+import { WishlistService } from '../../services/wishlist.service';
+
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -14,8 +16,13 @@ export class BestSellingComponent implements OnInit {
   showAll: boolean = false;
   private baseUrl = 'http://127.0.0.1:8000';
 
-  constructor(private productService: ProductService) {}
-
+  constructor(
+    private productService: ProductService,
+    public wishlistService: WishlistService,
+  ) {}
+  toggleWishlist(productId: number) {
+    this.wishlistService.toggleWishlist(productId);
+  }
   ngOnInit(): void {
     this.productService.getProducts().subscribe({
       next: (data) => (this.products = data),

@@ -44,10 +44,17 @@
         <div class="absolute top-3 right-3 flex flex-col gap-2">
           <!-- Wishlist Icon -->
           <button
-            [routerLink]="['/wishlist']"
-            class="bg-white p-2 rounded-full shadow-sm hover:bg-exclusive-red transition-colors cursor-pointer"
+            (click)="toggleWishlist(prod.id)"
+            class="bg-white p-2 rounded-full shadow-sm transition-colors cursor-pointer"
           >
-            <i class="bi bi-heart"></i>
+            <i
+              class="bi"
+              [ngClass]="
+                wishlistService.isInWishlist(prod.id)
+                  ? 'bi-heart-fill text-red-500'
+                  : 'bi-heart'
+              "
+            ></i>
           </button>
           <!-- Quick View / Detail Icon -->
           <button
