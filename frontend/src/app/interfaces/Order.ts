@@ -1,3 +1,5 @@
+import OrderItem from "./OrderItem";
+
 export default interface Order {
   id: number;
   status: string;
@@ -9,4 +11,5 @@ export default interface Order {
   country: string;
   total: string;
   created_at: string;
+  items?: OrderItem[] | null;
 }
