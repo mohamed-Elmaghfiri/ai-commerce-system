@@ -1,1 +1,72 @@
-<p>my Orders</p>
+<div class="flex flex-col md:flex-row gap-20 w-full">
+  <main class="flex-1 w-full">
+    <div class="flex justify-between items-center mb-8">
+      <h2 class="text-xl font-medium">My Orders</h2>
+
+      <span class="text-sm text-gray-500">
+        {{ orders.length }} Orders placed
+      </span>
+    </div>
+
+    <div class="space-y-8">
+      <div
+        *ngFor="let order of orders"
+        class="border border-gray-200 rounded-md p-6 bg-white space-y-4"
+      >
+        <div
+          class="flex flex-wrap justify-between items-center bg-[#F5F5F5] p-4 rounded-sm text-sm gap-4"
+        >
+          <div>
+            <span class="text-gray-500">Order ID:</span>
+            <span class="font-bold ml-1">#{{ order.id }}</span>
+          </div>
+
+          <div>
+            <span class="text-gray-500">Date Placed:</span>
+            <span class="font-medium ml-1">
+              {{ order.created_at | date: "mediumDate" }}
+            </span>
+          </div>
+
+          <div>
+            <span class="text-gray-500">Total Amount:</span>
+            <span class="font-bold text-exclusive-red ml-1">
+              ${{ order.total }}
+            </span>
+          </div>
+
+          <span
+            [ngClass]="getStatusClass(order.status)"
+            class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider"
+          >
+            {{ order.status_display }}
+          </span>
+        </div>
+
+        <div class="divide-y divide-gray-100">
+          <div
+            *ngFor="let item of order.items"
+            class="flex items-center justify-between py-4"
+          >
+            <div class="flex items-center gap-4">
+              <img
+                [src]="item.product_image"
+                class="w-14 h-14 object-cover rounded-md border"
+              />
+
+              <div>
+                <h4 class="font-medium text-sm">
+                  {{ item.product_name }}
+                </h4>
+
+                <p class="text-xs text-gray-500">Qty: {{ item.quantity }}</p>
+              </div>
+            </div>
+
+            <div class="text-sm font-medium">${{ item.unit_price }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
