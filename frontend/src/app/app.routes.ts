@@ -20,6 +20,7 @@ import { CartComponent } from './pages/cart/cart.component';
 import { CheckoutComponent } from './pages/checkout/checkout.component';
 import { OrderDetailComponent } from './pages/order-detail/order-detail.component';
 import { MyReviewsComponent } from './pages/account/my-reviews/my-reviews.component';
+import { AdminOrdersComponent } from './pages/admin-orders/admin-orders.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -48,6 +49,7 @@ export const routes: Routes = [
   { path: 'product/:slug', component: ProductDetailComponent },
   { path: 'admin/products', component: AdminProductsComponent },
   { path: 'admin/categories', component: AdminCategoriesComponent },
+  { path: 'admin/orders', component: AdminOrdersComponent },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'cart', component: CartComponent },
   { path: 'checkout', component: CheckoutComponent },

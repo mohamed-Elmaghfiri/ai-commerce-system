@@ -1,0 +1,243 @@
+<div class="flex bg-gray-50">
+      <!-- ── Sidebar ── -->
+  <app-aside></app-aside>
+
+  <!-- ── Main ───────────────────────────────────── -->
+  <main class="flex-1 p-8">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Orders</h1>
+        <p class="text-sm text-gray-400 mt-0.5">Manage and track all customer orders</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Search -->
+        <div class="flex items-center gap-2 border border-gray-300 rounded-lg px-3 py-2 bg-white w-56">
+          <i class="bi bi-search text-gray-400 text-sm"></i>
+          <input
+            [(ngModel)]="searchQuery"
+            (ngModelChange)="onSearch()"
+            type="text"
+            placeholder="Search orders..."
+            class="text-sm outline-none w-full bg-transparent"
+          />
+        </div>
+        <!-- Export -->
+        <button class="flex items-center gap-2 bg-[#DB4444] text-white text-sm font-semibold px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+          <i class="bi bi-download"></i> Export
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="flex items-center gap-3 mb-6 flex-wrap">
+      <button
+        *ngFor="let tab of [
+          { key: 'all',       label: 'All Orders',  count: counts.all },
+          { key: 'delivered', label: 'Delivered',   count: counts.delivered },
+          { key: 'shipped',   label: 'Processing',  count: counts.shipped },
+          { key: 'pending',   label: 'Pending',     count: counts.pending },
+          { key: 'cancelled', label: 'Cancelled',   count: counts.cancelled }
+        ]"
+        (click)="setFilter(tab.key)"
+        class="flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium border transition-all"
+        [ngClass]="activeFilter === tab.key
+          ? 'bg-[#DB4444] text-white border-[#DB4444]'
+          : 'bg-white text-gray-600 border-gray-300 hover:border-gray-400'"
+      >
+        {{ tab.label }}
+        <span
+          class="text-xs font-bold px-1.5 py-0.5 rounded-full"
+          [ngClass]="activeFilter === tab.key ? 'bg-white text-[#DB4444]' : 'bg-gray-100 text-gray-600'"
+        >
+          {{ tab.count }}
+        </span>
+      </button>
+    </div>
+
+    <!-- Loading -->
+    <div *ngIf="loading" class="flex justify-center py-20">
+      <div class="w-10 h-10 border-4 border-[#DB4444] border-t-transparent rounded-full animate-spin"></div>
+    </div>
+
+    <!-- Error -->
+    <div *ngIf="!loading && error" class="text-center py-20 text-red-500">{{ error }}</div>
+
+    <!-- Table -->
+    <div *ngIf="!loading && !error" class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b border-gray-200 text-xs font-semibold text-gray-500 uppercase tracking-wide">
+            <th class="px-6 py-4 text-left w-8">
+              <input type="checkbox" class="rounded border-gray-300" />
+            </th>
+            <th class="px-4 py-4 text-left">Order ID</th>
+            <th class="px-4 py-4 text-left">Status</th>
+            <th class="px-4 py-4 text-left">Total</th>
+            <th class="px-4 py-4 text-left">Full Name</th>
+            <th class="px-4 py-4 text-left">Phone</th>
+            <th class="px-4 py-4 text-left">Address</th>
+            <th class="px-4 py-4 text-left">City</th>
+            <th class="px-4 py-4 text-left">Country</th>
+            <th class="px-4 py-4 text-left">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Empty -->
+          <tr *ngIf="filteredOrders.length === 0">
+            <td colspan="10" class="text-center py-16 text-gray-400">
+              No orders found.
+            </td>
+          </tr>
+
+          <!-- Rows -->
+          <tr
+            *ngFor="let order of filteredOrders"
+            class="border-b border-gray-100 last:border-b-0 hover:bg-gray-50 transition-colors"
+          >
+            <td class="px-6 py-4">
+              <input type="checkbox" class="rounded border-gray-300" />
+            </td>
+
+            <!-- Order ID -->
+            <td class="px-4 py-4 font-mono font-semibold text-gray-800">
+              #ORD-{{ order.id }}
+            </td>
+
+            <!-- Status -->
+            <td class="px-4 py-4">
+              <span
+                class="px-3 py-1 rounded-full text-xs font-semibold"
+                [ngClass]="getStatusStyle(order.status)"
+              >
+                {{ order.status_display }}
+              </span>
+            </td>
+
+            <!-- Total -->
+            <td class="px-4 py-4 font-semibold text-gray-800">
+              {{ fmt(order.total) }}
+            </td>
+
+            <!-- Full Name -->
+            <td class="px-4 py-4 text-gray-700">{{ order.full_name }}</td>
+
+            <!-- Phone -->
+            <td class="px-4 py-4 text-gray-500">{{ order.phone }}</td>
+
+            <!-- Address -->
+            <td class="px-4 py-4 text-gray-500 max-w-[140px] truncate">{{ order.address }}</td>
+
+            <!-- City -->
+            <td class="px-4 py-4 text-gray-500">{{ order.city }}</td>
+
+            <!-- Country -->
+            <td class="px-4 py-4 text-gray-500">{{ order.country }}</td>
+
+            <!-- Actions -->
+            <td class="px-4 py-4">
+              <div class="flex items-center gap-3">
+                <!-- Edit -->
+                <button
+                  (click)="openModal(order)"
+                  class="text-gray-400 hover:text-blue-600 transition-colors"
+                  title="Edit"
+                >
+                  <i class="bi bi-pencil-square text-base"></i>
+                </button>
+                <!-- Delete -->
+                <button
+                  (click)="deleteOrder(order)"
+                  class="text-gray-400 hover:text-[#DB4444] transition-colors"
+                  title="Delete"
+                >
+                  <i class="bi bi-trash text-base"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Footer -->
+      <div class="px-6 py-4 border-t border-gray-200 text-sm text-gray-400">
+        Showing {{ filteredOrders.length }} of {{ orders.length }} orders
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ════════════════════════════════════════════
+     Update Status Modal
+════════════════════════════════════════════ -->
+<div
+  *ngIf="showModal && selectedOrder"
+  class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center"
+  (click)="closeModal()"
+>
+  <div
+    class="bg-white rounded-xl w-full max-w-md mx-4 p-8 relative shadow-xl"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- Close -->
+    <button
+      (click)="closeModal()"
+      class="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors"
+    >
+      <i class="bi bi-x-lg text-lg"></i>
+    </button>
+
+    <!-- Title -->
+    <h2 class="text-lg font-bold text-gray-900 mb-1">Update Order Status</h2>
+    <p class="text-sm text-gray-400 mb-6">
+      Order <span class="font-mono font-semibold text-gray-700">#ORD-{{ selectedOrder.id }}</span>
+      — {{ selectedOrder.full_name }}
+    </p>
+
+    <!-- Current status -->
+    <div class="flex items-center gap-3 mb-6 p-3 bg-gray-50 rounded-lg">
+      <span class="text-sm text-gray-500">Current status:</span>
+      <span
+        class="px-3 py-1 rounded-full text-xs font-semibold"
+        [ngClass]="getStatusStyle(selectedOrder.status)"
+      >
+        {{ selectedOrder.status_display }}
+      </span>
+    </div>
+
+    <!-- New status select -->
+    <div class="flex flex-col gap-2 mb-6">
+      <label class="text-sm font-medium text-gray-700">New Status</label>
+      <select
+        [(ngModel)]="newStatus"
+        class="border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors bg-white"
+      >
+        <option value="pending">Pending</option>
+        <option value="shipped">Shipped</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <!-- Error -->
+    <p *ngIf="updateError" class="text-sm text-red-500 mb-4">{{ updateError }}</p>
+
+    <!-- Actions -->
+    <div class="flex gap-3">
+      <button
+        (click)="updateOrder()"
+        [disabled]="updating || newStatus === selectedOrder.status"
+        class="flex-1 bg-[#DB4444] text-white font-semibold text-sm py-3 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {{ updating ? 'Updating...' : 'Update Status' }}
+      </button>
+      <button
+        (click)="closeModal()"
+        class="flex-1 border border-gray-300 text-gray-700 font-semibold text-sm py-3 rounded-lg hover:bg-gray-100 transition-colors"
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
