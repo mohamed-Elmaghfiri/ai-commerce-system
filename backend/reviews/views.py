@@ -1,5 +1,9 @@
 from rest_framework import viewsets, permissions
 from rest_framework.exceptions import PermissionDenied
+from rest_framework.views import APIView
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response  
+
 from .models import Review
 from .serializers import ReviewSerializer
 
@@ -31,3 +35,16 @@ class ReviewViewSet(viewsets.ModelViewSet):
         if instance.user != self.request.user:
             raise PermissionDenied("You can only delete your own reviews.")
         instance.delete()
+class MyReviewsView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        reviews = Review.objects.filter(user=request.user).order_by('-created_at')
+
+        serializer = ReviewSerializer(
+            reviews,
+            many=True,
+            context={'request': request}   
+        )
+
+        return Response(serializer.data)

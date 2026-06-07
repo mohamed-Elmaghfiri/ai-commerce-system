@@ -19,6 +19,7 @@ import { CategoryProductsComponent } from './pages/category-products/category-pr
 import { CartComponent } from './pages/cart/cart.component';
 import { CheckoutComponent } from './pages/checkout/checkout.component';
 import { OrderDetailComponent } from './pages/order-detail/order-detail.component';
+import { MyReviewsComponent } from './pages/account/my-reviews/my-reviews.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -33,6 +34,7 @@ export const routes: Routes = [
       { path: 'orders', component: MyOrdersComponent },
       { path: 'wishlist', component: WishlistComponent }, // Placeholder for wishlist
       { path: 'returns', component: MyReturnsComponent },
+      { path: 'reviews', component: MyReviewsComponent },
       { path: 'cancellations', component: MyCancellationsComponent },
       { path: '', redirectTo: 'profile', pathMatch: 'full' },
     ],
