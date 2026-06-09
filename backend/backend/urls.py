@@ -32,6 +32,7 @@ urlpatterns = [
     path('api/', include('orders.urls')),
     path('api/', include('cart.urls')),
     path('api/', include('recommendations.urls')),
+    path('api/', include('dashboard.urls')),
 ]
 
 from django.conf import settings
