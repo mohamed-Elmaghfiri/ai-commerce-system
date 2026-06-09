@@ -145,22 +145,41 @@ class SmartSearchView(APIView):
         service = SmartSearchService()
         query_embedding = service.generate_embedding(query)
 
+        # STEP 1: FILTER DATABASE FIRST
+        products = Product.objects.filter(
+            name__icontains=query
+        ) | Product.objects.filter(
+            category__name__icontains=query
+        )
+
         results = []
 
-        for product in Product.objects.exclude(text_embedding__isnull=True):
+        # fallback if filter returns nothing
+        if not products.exists():
+            products = Product.objects.exclude(text_embedding__isnull=True)
+
+        # STEP 2: semantic ranking
+        for product in products:
+            if not product.text_embedding:
+                continue
+
             score = service.similarity(
                 query_embedding,
                 product.text_embedding
             )
 
+            if score < 0.35:
+                continue
+
             results.append({
                 "id": product.id,
                 "name": product.name,
                 "slug": product.slug,
-                "image": product.image.url if product.image else None,
+                "image": request.build_absolute_uri(product.image.url) if product.image else None,
                 "score": score
             })
 
-        results.sort(key=lambda x: x["score"], reverse=True)
+        # sort best results
+        results = sorted(results, key=lambda x: x["score"], reverse=True)
 
-        return Response(results[:10])
+        return Response(results)

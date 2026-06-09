@@ -55,7 +55,8 @@
 
         <img
           [src]="prod.image"
-          class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300"
+          [routerLink]="['/product', prod.slug]"
+          class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300 cursor-pointer"
         />
 
         <!-- Action Buttons -->
@@ -112,9 +113,6 @@
 
         <!-- Color Swatches (As seen in image_1d9f71.png) -->
         <div class="flex gap-2 mt-2">
-          <div
-            class="w-5 h-5 rounded-full bg-black border-2 border-white ring-1 ring-black cursor-pointer"
-          ></div>
           <div
             class="w-5 h-5 rounded-full bg-exclusive-red cursor-pointer"
           ></div>

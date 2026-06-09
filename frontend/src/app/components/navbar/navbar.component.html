@@ -1,32 +1,90 @@
-<div class="bg-black text-white py-3 px-4 text-sm">
-  <div class="max-w-7xl mx-auto flex justify-center items-center relative">
-    <p class="text-center">
-      Summer Sale For All Swim Suits And Free Express Delivery - OFF 50%!
-      <a href="#" class="font-bold underline ml-2">ShopNow</a>
-    </p>
-    <div class="absolute right-0 flex items-center gap-1 cursor-pointer">
-      <span>English</span>
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
-        class="w-4 h-4"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="m19.5 8.25-7.5 7.5-7.5-7.5"
-        />
-      </svg>
+<div class="bg-black text-white border-b border-gray-800">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3">
+    <!-- LEFT -->
+    <div
+      class="flex items-center justify-center gap-3 py-3 md:border-r border-gray-800"
+    >
+      <i class="bi bi-truck text-xl text-[#A3E635]"></i>
+      <div class="flex flex-col">
+        <div class="flex items-center gap-1 font-bold text-sm text-[#A3E635]">
+          <span class="cursor-pointer" (click)="showFreeShippingModal = true"
+            >Free shipping</span
+          >
+          <i class="bi bi-chevron-right text-[10px]"></i>
+        </div>
+        <span class="text-xs text-[#CCFB71]">Special for you</span>
+      </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div
+      class="flex items-center justify-center gap-3 py-3 md:border-r border-gray-800"
+    >
+      <div class="flex flex-col overflow-hidden h-[40px] relative">
+        <!-- SLIDE 1 -->
+        <div
+          class="transition-all duration-500 flex items-center gap-3"
+          [ngClass]="
+            showSecond
+              ? '-translate-y-full opacity-0'
+              : 'translate-y-0 opacity-100'
+          "
+        >
+          <i class="bi bi-truck text-xl text-[#A3E635]"></i>
+
+          <div class="flex flex-col">
+            <div
+              class="flex items-center gap-1 font-bold text-sm text-[#A3E635]"
+            >
+              <span
+                class="cursor-pointer"
+                (click)="showFreeShippingModalv2 = true"
+                >Delivery guarantee</span
+              >
+              <i class="bi bi-chevron-right text-[10px]"></i>
+            </div>
+            <span class="text-xs text-[#CCFB71]"> Refund for any issues </span>
+          </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div
+          class="absolute top-0 left-0 w-full transition-all duration-500 flex items-center gap-3"
+          [ngClass]="
+            showSecond
+              ? 'translate-y-0 opacity-100'
+              : 'translate-y-full opacity-0'
+          "
+        >
+          <i class="bi bi-patch-check text-xl text-yellow-300"></i>
+
+          <div class="flex flex-col">
+            <span
+              class="font-bold text-sm text-yellow-200 cursor-pointer"
+              (click)="showFreeShippingModalv2 = true"
+            >
+              Price adjustment
+            </span>
+            <span class="text-xs text-gray-300"> Within 30 days </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- RIGHT -->
+    <div class="flex items-center justify-center gap-3 py-3">
+      <i class="bi bi-phone text-xl text-yellow-300"></i>
+      <div class="flex flex-col">
+        <span class="font-bold text-sm text-yellow-200">
+          Get the Shoplytix App
+        </span>
+        <span class="text-xs text-gray-400"> Download now </span>
+      </div>
     </div>
   </div>
 </div>
-
 <nav class="border-b border-gray-200 bg-white sticky top-0 z-50">
   <div class="max-w-7xl mx-auto flex items-center justify-between py-6 px-4">
-    <h1 class="text-2xl font-bold tracking-wider">Exclusive</h1>
+    <h1 class="text-2xl font-bold tracking-wider">Shoplytix</h1>
 
     <ul class="hidden md:flex items-center gap-12">
       <li>
@@ -227,3 +285,243 @@
     </div>
   </div>
 </nav>
+<!-- FREE SHIPPING MODAL -->
+<div
+  *ngIf="showFreeShippingModal"
+  class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+>
+  <div
+    class="relative bg-white w-full max-w-2xl rounded-2xl shadow-xl p-8 md:p-10 text-gray-800 animate-in fade-in zoom-in-95 duration-200"
+  >
+    <!-- CLOSE BUTTON -->
+    <button
+      (click)="showFreeShippingModal = false"
+      class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+    >
+      ✕
+    </button>
+
+    <h2 class="text-center font-bold text-2xl md:text-3xl text-gray-900 mb-6">
+      Free shipping
+    </h2>
+
+    <ul
+      class="space-y-5 text-sm md:text-base text-gray-700 leading-relaxed mb-8"
+    >
+      <li>Free standard shipping (excluding items shipped from sellers)</li>
+      <li>Get a 10 DH credit (Standard Shipping) for late delivery.</li>
+      <li>Sellers offer free shipping when certain thresholds are met.</li>
+      <li>
+        Minimum order value: 200 DH for first order and 250 DH for subsequent
+        orders.
+      </li>
+    </ul>
+
+    <div class="flex justify-center">
+      <button
+        (click)="showFreeShippingModal = false"
+        class="w-full sm:w-80 bg-[#FF7300] hover:bg-[#E06500] text-white font-bold py-3.5 px-6 rounded-full"
+      >
+        OK
+      </button>
+    </div>
+  </div>
+</div>
+<!-- FREE SHIPPING MODAL v2 -->
+<div
+  *ngIf="showFreeShippingModalv2"
+  class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+>
+  <div
+    class="relative bg-white w-full max-w-2xl rounded-2xl shadow-xl p-6 md:p-8 text-gray-800 animate-in fade-in zoom-in-95 duration-200"
+    (click)="$event.stopPropagation()"
+  >
+    <!-- CLOSE BUTTON -->
+    <button
+      (click)="showFreeShippingModalv2 = false"
+      class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+    >
+      ✕
+    </button>
+
+    <h2
+      class="text-center font-bold text-xl md:text-2xl text-gray-900 mb-4 tracking-tight"
+    >
+      Special for you
+    </h2>
+
+    <!-- CONTENT (your big block stays same) -->
+    <div
+      class="bg-gradient-to-t from-white via-[#F4F9ED]/40 to-[#F4F9ED] rounded-xl border border-gray-100 p-5 md:p-6 max-h-[450px] o"
+    >
+      <div
+        class="bg-gradient-to-t from-white via-[#F4F9ED]/40 to-[#F4F9ED] rounded-xl border border-gray-100 p-5 md:p-6 max-h-[450px] overflow-y-auto scrollbar-thin"
+      >
+        <h3 class="text-[#2E7D32] font-bold text-lg md:text-xl mb-3">
+          Delivery guarantee
+        </h3>
+
+        <div class="w-full border-t border-dashed border-gray-300 my-3"></div>
+
+        <p class="text-sm text-gray-700 leading-relaxed mb-6">
+          Shoplytix works with reliable shipping partners around the world. We
+          guarantee that your package will reach you safely and on time. If
+          there are any problems during the transit of items you purchased, such
+          as damage, loss, or delay, rest assured that we will do our best to
+          solve the problems and provide the best solutions.
+        </p>
+
+        <div class="space-y-6 text-sm text-gray-700 leading-relaxed">
+          <div class="flex items-start gap-2">
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">
+                10 DH Credit for delay
+              </h4>
+              <p>
+                If your order isn't delivered on or before the latest delivery
+                date provided to you, we will offer you a 10 DH credit (Standard
+                Shipping) within approximately 48 hours of that date as a
+                gesture of courtesy. The credit will be issued to your Shoplytix
+                credit balance and can be used on your next order. Under
+                specific circumstances, including but not limited to natural
+                disasters and other unforeseeable circumstances, you may not be
+                able to receive compensation for late delivery.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors"
+              >
+                <span
+                  >For more exceptions and details about the policy, please
+                  refer to our policy page</span
+                >
+                <i class="bi bi-chevron-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2">
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">
+                Return if item damaged
+              </h4>
+              <p>
+                If you receive your package and find that some items are lost or
+                damaged in transit, rest assured that you can easily apply for a
+                full refund for those items.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2">
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">
+                15-day no update refund
+              </h4>
+              <p>
+                If your package has no tracking updates for over 15 days and has
+                not been delivered, you can request a free reshipment or refund
+                because the package may have been lost in transit. If you
+                receive the package after your request has been approved, you
+                may be allowed to keep it for free in certain circumstances
+                without needing to return it. In certain circumstances,
+                including but not limited to natural disasters and other force
+                majeure circumstances, you may not be able to receive
+                compensation or request a refund if there have not been updates.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors"
+              >
+                <span
+                  >For more exceptions and details about the policy, please
+                  refer to our policy page</span
+                >
+                <i class="bi bi-chevron-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2">
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">
+                42-day no delivery refund
+              </h4>
+              <p>
+                If your package isn't delivered within 42 days after shipment (5
+                days more for packages shipped via truck or packages weighing 80
+                kg or more), you can request a free reshipment or refund. If you
+                receive the package after your request has been approved, you
+                may be allowed to keep it for free in certain circumstances
+                without needing to return it. In certain circumstances,
+                including but not limited to natural disasters and other force
+                majeure circumstances, you may not be able to request a free
+                reshipment or a refund if your order wasn't delivered.
+              </p>
+              <a
+                href="#"
+                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors"
+              >
+                <span
+                  >For more exceptions and details about the policy, please
+                  refer to our policy page</span
+                >
+                <i class="bi bi-chevron-right text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-2">
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">Price adjustment</h4>
+              <p class="mb-2">
+                Items purchased from Shoplytix are eligible for our price
+                adjustment policy. Shoplytix will provide the price difference
+                in the currency that the order was paid in if the selling price
+                of the item purchased was reduced within 30 days of payment in
+                the same country or region. The shipment of your order will not
+                be affected by applying for a price adjustment before you
+                receive your item(s). You can request a price adjustment refund
+                by selecting the relevant order in 'Your Orders' and clicking on
+                the 'Price adjustment' button.
+              </p>
+              <p>
+                Items that are promotional or no longer available may not be
+                eligible for our price adjustment policy. Fees, including but
+                not limited to shipping fees, will be excluded for any price
+                adjustment calculation. Shoplytix reserves the right to the
+                final interpretation of our price adjustment policy, the right
+                to modify the terms of this policy at any time, and the right to
+                deny any price adjustment at our sole discretion.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex justify-center mt-6">
+      <button
+        (click)="showFreeShippingModalv2 = false"
+        class="w-full sm:w-80 bg-[#FF7300] hover:bg-[#E06500] text-white font-bold py-3 px-6 rounded-full"
+      >
+        OK
+      </button>
+    </div>
+  </div>
+</div>

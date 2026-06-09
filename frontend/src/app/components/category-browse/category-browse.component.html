@@ -61,7 +61,7 @@
       <div
         *ngFor="let cat of categories"
         (click)="selectCategory(cat.slug)"
-        class="min-w-[170px] h-[145px] flex flex-col items-center justify-center gap-4 rounded transition-all duration-300 cursor-pointer"
+        class="min-w-[170px] h-[145px] flex flex-col items-center justify-center gap-4 rounded transition-all duration-300 cursor-pointer border rounded-2xl"
         [ngClass]="
           isSelected(cat.slug)
             ? 'bg-[#DB4444] text-white border border-gray-300 shadow-[0px_1px_13px_0px_#0000000D]'
