@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AsideComponent } from '../../components/aside/aside.component';
+import { ProductService } from '../../services/product.service';
 
 @Component({
   selector: 'app-admin-products',
@@ -17,6 +18,7 @@ export class AdminProductsComponent {
 
   categories: any[] = [];
   products: any[] = [];
+  productAnalytic: any;
 
   product: any = {
     name: '',
@@ -38,7 +40,10 @@ export class AdminProductsComponent {
     }
   }
 
-  constructor(private http: HttpClient) {}
+  constructor(
+    private http: HttpClient,
+    private productService: ProductService,
+  ) {}
 
   ngOnInit(): void {
     this.loadCategories();
@@ -137,6 +142,30 @@ export class AdminProductsComponent {
   closeEditModal() {
     this.isEditModalOpen = false;
     this.editingProduct = null;
+  }
+
+  isShowingAnalyticsModal = false;
+  productSlug: string | null = null;
+
+  showAnalyticsModal(slug: string | null) {
+    this.productSlug = slug;
+    this.isShowingAnalyticsModal = true;
+    this.loadProduct(slug);
+  }
+
+  closeAnalyticsModal() {
+    this.isShowingAnalyticsModal = false;
+    this.productSlug = null;
+  }
+
+  loadProduct(slug: any) {
+    this.productService.getProductBySlug(slug).subscribe({
+      next: (data) => {
+        this.productAnalytic = data;
+        window.scrollTo(0, 0);
+      },
+      error: (err) => console.error('Product not found by slug', err),
+    });
   }
 
   onUpdateProduct() {

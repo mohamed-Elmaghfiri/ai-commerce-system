@@ -1,3 +1,3 @@
-<app-navbar></app-navbar>
+<app-navbar [class.hidden]="isAdminRoute()" [ngClass]="{ 'hidden': isAdminRoute() }"></app-navbar>
 <router-outlet></router-outlet>
-<app-footer></app-footer>
+<app-footer [class.hidden]="isAdminRoute()" [ngClass]="{ 'hidden': isAdminRoute() }"></app-footer>
