@@ -171,6 +171,9 @@ class SmartSearchView(APIView):
             if score < 0.35:
                 continue
 
+            # Print similarity score in terminal
+            print(f"{query} -> {product.name} : {score:.3f}")
+
             results.append({
                 "id": product.id,
                 "name": product.name,
