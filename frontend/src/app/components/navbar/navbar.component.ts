@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { SearchService } from '../../services/search.service';
 import { ProductService } from '../../services/product.service';
 import { ImageSearchService } from '../../services/image-search.service';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-navbar',
@@ -26,6 +27,7 @@ export class NavbarComponent implements OnInit {
   // STATE
   // ========================
   wishlistCount = 0;
+  cartCount = 0;
 
   filteredProducts: any[] = [];
   allProducts: any[] = [];
@@ -47,6 +49,7 @@ export class NavbarComponent implements OnInit {
     private searchService: SearchService,
     private productService: ProductService,
     private imageSearchService: ImageSearchService,
+    private cartService: CartService,
   ) {}
 
   // ========================
@@ -116,11 +119,16 @@ export class NavbarComponent implements OnInit {
       this.wishlistCount = count;
     });
 
+    this.cartService.cartCount.subscribe((count) => {
+      this.cartCount = count;
+    });
+
     this.productService.getProducts().subscribe((res: any[]) => {
       this.allProducts = res;
     });
 
     this.wishlistService.loadWishlist();
+    this.cartService.loadCart();
 
     // ✅ FIXED ANIMATION LOOP
     this.intervalId = setInterval(() => {

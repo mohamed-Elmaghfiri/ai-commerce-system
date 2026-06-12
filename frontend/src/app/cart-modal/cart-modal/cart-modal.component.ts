@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-cart-modal',
@@ -22,7 +23,7 @@ export class CartModalComponent {
   error = '';
   success = '';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private cartService: CartService) {}
 
   updateQty(amount: number): void {
     const newQty = this.quantity + amount;
@@ -60,6 +61,7 @@ export class CartModalComponent {
         next: () => {
           this.success = 'Added to cart successfully!';
           this.loading = false;
+          this.cartService.loadCart();
           this.addedToCart.emit();
           setTimeout(() => this.close(), 1500);
         },

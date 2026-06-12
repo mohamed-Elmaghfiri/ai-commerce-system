@@ -2,9 +2,15 @@
   <!-- USER ICON -->
   <button
     (click)="toggleMenu()"
-    class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white hover:scale-105 transition"
+    class="flex items-center gap-2 text-left hover:scale-102 transition select-none cursor-pointer outline-none focus:outline-none"
   >
-    <i class="bi bi-person-circle text-xl"></i>
+    <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
+      <i class="bi bi-person text-lg"></i>
+    </div>
+    <div class="flex flex-col leading-none">
+      <span class="text-[11px] font-medium text-gray-500">Orders &</span>
+      <span class="text-[12px] font-bold text-gray-900">Account</span>
+    </div>
   </button>
 
   <!-- DROPDOWN -->
