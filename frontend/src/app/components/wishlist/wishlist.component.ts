@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { WishlistService } from '../../services/wishlist.service';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-wishlist',
@@ -12,7 +14,11 @@ import { WishlistService } from '../../services/wishlist.service';
 export class WishlistComponent implements OnInit {
   wishlistItems: any[] = [];
 
-  constructor(private wishlistService: WishlistService) {}
+  constructor(
+    private wishlistService: WishlistService,
+    private cartService: CartService,
+    private http: HttpClient
+  ) {}
 
   ngOnInit() {
     this.wishlistService.loadWishlist();
@@ -39,6 +45,36 @@ export class WishlistComponent implements OnInit {
       error: (err) => {
         console.log('Remove error:', err);
       },
+    });
+  }
+
+  addToCart(productId: number, wishlistId: number): void {
+    const token = sessionStorage.getItem('token');
+    if (!token) {
+      alert('Please log in to add items to cart.');
+      return;
+    }
+
+    const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
+    const payload = { product_id: productId, quantity: 1 };
+
+    this.http.post('http://127.0.0.1:8000/api/cart/', payload, { headers }).subscribe({
+      next: () => {
+        this.cartService.loadCart();
+        // Remove from wishlist after successful add to cart
+        this.remove(wishlistId);
+      },
+      error: (err) => {
+        console.error('Error adding item from wishlist to cart:', err);
+      }
+    });
+  }
+
+  moveAllToBag(): void {
+    if (this.wishlistItems.length === 0) return;
+    const itemsToMove = [...this.wishlistItems];
+    itemsToMove.forEach(item => {
+      this.addToCart(item.product.id, item.wishlistId);
     });
   }
 }

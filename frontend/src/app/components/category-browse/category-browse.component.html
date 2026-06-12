@@ -1,93 +1,33 @@
-<section class="max-w-7xl mx-auto px-4 mt-20 border-b border-gray-200 pb-16">
-  <!-- Section Header -->
-  <div class="flex items-center gap-4 mb-5">
-    <div class="w-[20px] h-[40px] bg-[#DB4444] rounded-[4px]"></div>
-
-    <span
-      class="font-poppins font-semibold text-[16px] leading-[20px] tracking-normal text-[#DB4444]"
-    >
-      Categories
-    </span>
+<section class="category-browse-section">
+  <!-- Sale Banner Header -->
+  <div class="sale-header">
+    <p class="sale-tag">% MID-YEAR SALE %</p>
+    <h2 class="sale-title">EXPLORE YOUR INTERESTS</h2>
   </div>
 
-  <!-- Title + Arrows -->
-  <div class="flex justify-between items-end mb-10">
-    <h2
-      class="font-inter font-semibold text-[36px] leading-[48px] tracking-[0.04em]"
-    >
-      Browse By Category
-    </h2>
-
-    <!-- Slider Arrows -->
-    <div class="flex gap-2">
-      <button
-        (click)="prevSlide()"
-        class="w-11 h-11 rounded-full bg-[#F5F5F5] flex items-center justify-center hover:bg-gray-200 transition-colors"
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M11 5L4 12L11 19M4 12H20"
-            stroke="black"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
-
-      <button
-        (click)="nextSlide()"
-        class="w-11 h-11 rounded-full bg-[#F5F5F5] flex items-center justify-center hover:bg-gray-200 transition-colors"
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-          <path
-            d="M4 12H20M20 12L13 5M20 12L13 19"
-            stroke="black"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Categories Slider -->
-  <div class="overflow-hidden">
-    <div
-      class="flex gap-8 transition-transform duration-500"
-      [style.transform]="'translateX(-' + currentTranslate + 'px)'"
-    >
+  <!-- Pills Row -->
+  <div class="pills-wrapper">
+    <div class="pills-track-container" #pillsContainer>
       <div
-        *ngFor="let cat of categories"
-        (click)="selectCategory(cat.slug)"
-        class="min-w-[170px] h-[145px] flex flex-col items-center justify-center gap-4 rounded transition-all duration-300 cursor-pointer border rounded-2xl"
-        [ngClass]="
-          isSelected(cat.slug)
-            ? 'bg-[#DB4444] text-white border border-gray-300 shadow-[0px_1px_13px_0px_#0000000D]'
-            : 'bg-white border border-gray-300 text-black hover:bg-[#DB4444] hover:text-white hover:shadow-[0px_1px_13px_0px_#0000000D] hover:border-transparent'
-        "
+        class="pills-track"
+        [style.transform]="'translateX(-' + currentTranslate + 'px)'"
       >
-        <!-- Image -->
-        <img
-          *ngIf="cat.image"
-          [src]="cat.image"
-          [alt]="cat.name"
-          class="w-16 h-16 object-contain"
-        />
-
-        <!-- Fallback Icon -->
-        <i
-          *ngIf="!cat.image"
-          [class]="'bi ' + getIcon(cat.name)"
-          class="text-4xl"
-        ></i>
-
-        <!-- Name -->
-        <span class="text-black text-base font-normal">
+        <button
+          *ngFor="let cat of categories"
+          (click)="selectCategory(cat.slug)"
+          class="category-pill"
+          [class.selected]="isSelected(cat.slug)"
+        >
           {{ cat.name }}
-        </span>
+        </button>
       </div>
     </div>
+
+    <!-- Right Arrow -->
+    <button class="scroll-arrow" (click)="nextSlide()" *ngIf="categories.length > 0">
+      <svg width="8" height="14" viewBox="0 0 8 14" fill="none">
+        <path d="M1 1L7 7L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
   </div>
 </section>
