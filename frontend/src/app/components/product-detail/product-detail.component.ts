@@ -39,6 +39,13 @@ export class ProductDetailComponent implements OnInit {
     });
   }
 
+  selectedImage: string | null = null;
+  isClicked: boolean = false;
+  selectImage(image: string) {
+    this.selectedImage = image;
+    this.isClicked = !this.isClicked;
+  }
+
   getImageUrl(path: string | null): string {
     return path ? `${this.baseUrl}${path}` : 'assets/images/placeholder.png';
   }

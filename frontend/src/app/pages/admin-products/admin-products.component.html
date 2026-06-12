@@ -264,7 +264,7 @@
                     </svg>
                   </button>
                   <button
-                    (click)="showAnalyticsModal(p.slug)"
+                    (click)="showAnalyticsModal(p)"
                     class="flex items-center justify-center w-8 h-8 rounded-full border border-gray-300 hover:bg-gray-100 transition-colors"
                   >
                     <i class="bi bi-graph-up text-gray-600"></i>
@@ -848,177 +848,187 @@
       "
     >
       <!-- Sentiment Analysis -->
-      <div>
+      <div *ngIf="productAnalytic?.sentiment_summary">
         <div
-          *ngIf="productAnalytic?.sentiment_summary"
           style="
             background: #ffffff;
             border-radius: 12px;
             padding: 24px;
             border: 1px solid #f3f4f6;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            padding: 30px;
           "
         >
+          <!-- Donut Chart -->
           <div
             style="
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              margin-bottom: 12px;
+              position: relative;
+              width: 160px;
+              height: 160px;
+              flex-shrink: 0;
             "
           >
-            <h3
-              style="
-                font-size: 18px;
-                font-weight: 600;
-                margin: 0;
-              "
-            >
-              Customer Sentiment
-            </h3>
+            <svg viewBox="0 0 160 160" width="160" height="160">
+              <!-- Background track -->
+              <circle
+                cx="80"
+                cy="80"
+                r="60"
+                fill="none"
+                stroke="#e5e7eb"
+                stroke-width="18"
+              />
 
-            <span
+              <!-- Negative segment -->
+              <circle
+                cx="80"
+                cy="80"
+                r="60"
+                fill="none"
+                stroke="#ef4444"
+                stroke-width="18"
+                stroke-dasharray="377"
+                stroke-dashoffset="0"
+                stroke-linecap="round"
+                transform="rotate(-90 80 80)"
+              />
+
+              <!-- Neutral segment -->
+              <circle
+                cx="80"
+                cy="80"
+                r="60"
+                fill="none"
+                stroke="#eab308"
+                stroke-width="18"
+                [attr.stroke-dasharray]="377"
+                [attr.stroke-dashoffset]="
+                  -getCircumference(
+                    productAnalytic!.sentiment_summary.negative_pct
+                  )
+                "
+                stroke-linecap="round"
+                transform="rotate(-90 80 80)"
+              />
+
+              <!-- Positive segment -->
+              <circle
+                cx="80"
+                cy="80"
+                r="60"
+                fill="none"
+                stroke="#22c55e"
+                stroke-width="18"
+                [attr.stroke-dasharray]="
+                  getArcLength(productAnalytic!.sentiment_summary.positive_pct)
+                "
+                [attr.stroke-dashoffset]="
+                  -getCircumference(
+                    productAnalytic!.sentiment_summary.negative_pct +
+                      productAnalytic!.sentiment_summary.neutral_pct
+                  )
+                "
+                stroke-linecap="round"
+                transform="rotate(-90 80 80)"
+              />
+            </svg>
+
+            <!-- Center label -->
+            <div
               style="
-                padding: 6px 12px;
-                border-radius: 9999px;
-                font-size: 14px;
-                font-weight: 500;
-              "
-              [style.backgroundColor]="
-                productAnalytic?.sentiment_summary.positive_pct >= 60
-                  ? '#DCFCE7'
-                  : productAnalytic?.sentiment_summary.positive_pct >= 40
-                  ? '#FEF3C7'
-                  : '#FEE2E2'
-              "
-              [style.color]="
-                productAnalytic?.sentiment_summary.positive_pct >= 60
-                  ? '#15803D'
-                  : productAnalytic?.sentiment_summary.positive_pct >= 40
-                  ? '#A16207'
-                  : '#B91C1C'
+                position: absolute;
+                inset: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
               "
             >
-              {{
-                productAnalytic?.sentiment_summary.positive_pct >= 60
-                  ? "Positive"
-                  : productAnalytic?.sentiment_summary.positive_pct >= 40
-                  ? "Mixed"
-                  : "Negative"
-              }}
-            </span>
+              <span style="font-size: 22px; font-weight: 600">
+                {{ productAnalytic?.sentiment_summary.positive_pct }}%
+              </span>
+              <span style="font-size: 12px; color: #6b7280">positive</span>
+            </div>
           </div>
 
-          <p
-            style="
-              font-size: 14px;
-              color: #6b7280;
-              margin-bottom: 16px;
-            "
-          >
-            Based on {{ productAnalytic?.sentiment_summary.total }} analyzed
-            reviews
-          </p>
-
-          <!-- Positive -->
-          <div style="margin-bottom: 12px">
+          <!-- Legend & Info -->
+          <div style="flex: 1">
             <div
               style="
                 display: flex;
+                align-items: center;
                 justify-content: space-between;
-                font-size: 14px;
                 margin-bottom: 4px;
               "
             >
-              <span style="color: #16a34a; font-weight: 500">Positive</span>
+              <h3 style="font-size: 16px; font-weight: 600; margin: 0">
+                Customer Sentiment
+              </h3>
               <span
-                >{{ productAnalytic?.sentiment_summary.positive_pct }}%</span
+                style="
+                  padding: 4px 10px;
+                  border-radius: 9999px;
+                  font-size: 13px;
+                  font-weight: 500;
+                "
+                [style.backgroundColor]="
+                  productAnalytic?.sentiment_summary.positive_pct >= 60
+                    ? '#DCFCE7'
+                    : productAnalytic?.sentiment_summary.positive_pct >= 40
+                      ? '#FEF3C7'
+                      : '#FEE2E2'
+                "
+                [style.color]="
+                  productAnalytic?.sentiment_summary.positive_pct >= 60
+                    ? '#15803D'
+                    : productAnalytic?.sentiment_summary.positive_pct >= 40
+                      ? '#A16207'
+                      : '#B91C1C'
+                "
               >
+                {{
+                  productAnalytic?.sentiment_summary.positive_pct >= 60
+                    ? "Positive"
+                    : productAnalytic?.sentiment_summary.positive_pct >= 40
+                      ? "Mixed"
+                      : "Negative"
+                }}
+              </span>
             </div>
 
-            <div
-              style="
-                width: 100%;
-                height: 8px;
-                background: #e5e7eb;
-                border-radius: 9999px;
-                overflow: hidden;
-              "
-            >
-              <div
-                style="
-                  height: 100%;
-                  background: #22c55e;
-                "
-                [style.width.%]="productAnalytic?.sentiment_summary.positive_pct"
-              ></div>
-            </div>
-          </div>
+            <p style="font-size: 13px; color: #6b7280; margin-bottom: 16px">
+              Based on {{ productAnalytic?.sentiment_summary.total }} reviews
+            </p>
 
-          <!-- Neutral -->
-          <div style="margin-bottom: 12px">
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                font-size: 14px;
-                margin-bottom: 4px;
-              "
-            >
-              <span style="color: #ca8a04; font-weight: 500">Neutral</span>
-              <span>{{ productAnalytic?.sentiment_summary.neutral_pct }}%</span>
+            <!-- Legend rows -->
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              @for (item of sentimentItems; track item.label) {
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <span
+                    style="
+                      width: 10px;
+                      height: 10px;
+                      border-radius: 50%;
+                      flex-shrink: 0;
+                    "
+                    [style.background]="item.color"
+                  ></span>
+                  <span style="font-size: 13px; color: #6b7280; flex: 1">{{
+                    item.label
+                  }}</span>
+                  <span style="font-size: 13px; font-weight: 500"
+                    >{{ item.value }}%</span
+                  >
+                </div>
+              }
             </div>
 
-            <div
-              style="
-                width: 100%;
-                height: 8px;
-                background: #e5e7eb;
-                border-radius: 9999px;
-                overflow: hidden;
-              "
-            >
-              <div
-                style="
-                  height: 100%;
-                  background: #eab308;
-                "
-                [style.width.%]="productAnalytic?.sentiment_summary.neutral_pct"
-              ></div>
-            </div>
-          </div>
-
-          <!-- Negative -->
-          <div>
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                font-size: 14px;
-                margin-bottom: 4px;
-              "
-            >
-              <span style="color: #dc2626; font-weight: 500">Negative</span>
-              <span
-                >{{ productAnalytic?.sentiment_summary.negative_pct }}%</span
-              >
-            </div>
-
-            <div
-              style="
-                width: 100%;
-                height: 8px;
-                background: #e5e7eb;
-                border-radius: 9999px;
-                overflow: hidden;
-              "
-            >
-              <div
-                style="
-                  height: 100%;
-                  background: #ef4444;
-                "
-                [style.width.%]="productAnalytic?.sentiment_summary.negative_pct"
-              ></div>
+            <!-- Counts -->
+            <div style="margin-top: 12px; font-size: 16px; color: #9ca3af">
+              {{ count.wishlist_count }} wishlisted ·
+              {{ count.order_count }} orders
             </div>
           </div>
         </div>

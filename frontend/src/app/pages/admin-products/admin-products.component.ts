@@ -4,6 +4,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AsideComponent } from '../../components/aside/aside.component';
 import { ProductService } from '../../services/product.service';
+import { WishlistCountService } from '../../services/wishlist-count.service';
 
 @Component({
   selector: 'app-admin-products',
@@ -43,6 +44,7 @@ export class AdminProductsComponent {
   constructor(
     private http: HttpClient,
     private productService: ProductService,
+    private wishlistCountService: WishlistCountService
   ) {}
 
   ngOnInit(): void {
@@ -147,10 +149,11 @@ export class AdminProductsComponent {
   isShowingAnalyticsModal = false;
   productSlug: string | null = null;
 
-  showAnalyticsModal(slug: string | null) {
-    this.productSlug = slug;
+  showAnalyticsModal(product: any) {
+    this.productSlug = product.slug;
     this.isShowingAnalyticsModal = true;
-    this.loadProduct(slug);
+    this.loadProduct(product.slug);
+    this.getWishlistCount(product.id);
   }
 
   closeAnalyticsModal() {
@@ -165,6 +168,41 @@ export class AdminProductsComponent {
         window.scrollTo(0, 0);
       },
       error: (err) => console.error('Product not found by slug', err),
+    });
+  }
+
+  count: { wishlist_count: number | null; order_count: number | null } = {
+    wishlist_count: null,
+    order_count: null
+  };
+
+  readonly circumference = 2 * Math.PI * 60; // r = 60
+
+get sentimentItems() {
+  const s = this.productAnalytic!.sentiment_summary;
+  return [
+    { label: 'Positive', value: s.positive_pct, color: '#22c55e' },
+    { label: 'Neutral',  value: s.neutral_pct,  color: '#eab308' },
+    { label: 'Negative', value: s.negative_pct, color: '#ef4444' },
+  ];
+}
+
+getCircumference(pct: number): number {
+  return (pct / 100) * this.circumference;
+}
+
+getArcLength(pct: number): number {
+  return this.circumference;
+}
+
+  getWishlistCount(productId: number) {
+    this.wishlistCountService.getWishlistCount(productId).subscribe({
+      next: (data) => {
+        this.count.wishlist_count = data.wishlist_count;
+        this.count.order_count = data.order_count;
+        console.log('Wishlist count:', this.count.wishlist_count);
+      },
+      error: (err) => console.error('Error fetching wishlist count', err),
     });
   }
 

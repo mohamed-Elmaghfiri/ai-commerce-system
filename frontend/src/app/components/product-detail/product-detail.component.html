@@ -9,11 +9,12 @@
     <!-- Left: Small Images Gallery (Simulated) -->
     <div class="lg:col-span-2 flex flex-col gap-4">
       <div
-        *ngFor="let i of [1, 2, 3, 4]"
+        *ngFor="let image of product.images"
         class="bg-[#F5F5F5] rounded p-4 h-[138px] flex items-center justify-center cursor-pointer"
       >
         <img
-          [src]="product.image"
+          [src]="this.isClicked ? product.image : image.image"
+          (click)="selectImage(image.image)"
           class="max-h-full object-contain opacity-50 hover:opacity-100"
         />
       </div>
@@ -23,7 +24,7 @@
     <div
       class="lg:col-span-5 bg-[#F5F5F5] rounded flex items-center justify-center p-10 h-[600px] border-2 border-blue-400"
     >
-      <img [src]="product.image" class="max-h-full object-contain" />
+      <img [src]="this.isClicked ? selectedImage : product.image" class="max-h-full object-contain" />
     </div>
 
     <!-- Right: Product Info -->
