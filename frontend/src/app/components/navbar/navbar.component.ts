@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { SearchService } from '../../services/search.service';
 import { ProductService } from '../../services/product.service';
 import { ImageSearchService } from '../../services/image-search.service';
+import { CartService } from '../../services/cart.service';
 
 @Component({
   selector: 'app-navbar',
@@ -31,6 +32,8 @@ export class NavbarComponent implements OnInit {
   allProducts: any[] = [];
   searchText = '';
 
+  cartCount : any;
+
   isImageSearchLoading = false;
   imageSearchError = '';
 
@@ -47,6 +50,7 @@ export class NavbarComponent implements OnInit {
     private searchService: SearchService,
     private productService: ProductService,
     private imageSearchService: ImageSearchService,
+    private cartService: CartService
   ) {}
 
   // ========================
@@ -122,10 +126,19 @@ export class NavbarComponent implements OnInit {
 
     this.wishlistService.loadWishlist();
 
+    this.getCartCount();
+
     // ✅ FIXED ANIMATION LOOP
     this.intervalId = setInterval(() => {
       this.showSecond = !this.showSecond;
     }, 5000);
+  }
+
+  getCartCount() {
+    this.cartService.getCartCount().subscribe((data) => {
+      this.cartCount = data;
+      console.log('Cart count updated:', this.cartCount);
+    });
   }
 
   // ========================
