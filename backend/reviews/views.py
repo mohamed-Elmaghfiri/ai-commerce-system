@@ -3,7 +3,7 @@ from rest_framework.exceptions import PermissionDenied
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response  
-
+from django.db.models import Q
 from .models import Review
 from .serializers import ReviewSerializer
 
@@ -17,7 +17,9 @@ class ReviewViewSet(viewsets.ModelViewSet):
         return [permissions.IsAuthenticated()]
 
     def get_queryset(self):
-        queryset = Review.objects.select_related('user', 'product')
+        queryset = Review.objects.filter(
+    Q(sentiment="positive") | Q(sentiment="neutral")
+).select_related('user', 'product')
         product_id = self.request.query_params.get('product')
         if product_id:
             queryset = queryset.filter(product__id=product_id)

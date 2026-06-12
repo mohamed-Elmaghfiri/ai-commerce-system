@@ -17,6 +17,8 @@ from .serializers import ProductSerializer
 from rest_framework.permissions import AllowAny
 from products.models import Product
 from products.services.smart_search_service import SmartSearchService
+from wishlist.models import Wishlist
+from orders.models import OrderItem
 
 
 class CategoryViewSet(viewsets.ModelViewSet):
@@ -56,6 +58,17 @@ class ProductViewSet(viewsets.ModelViewSet):
             return ProductListSerializer
         return ProductSerializer
     
+class GetNumberWishlistOfProductView(APIView):
+    permission_classes = [IsAdminOrReadOnly]
+    
+    def get(self, request, product_id):
+        wishlist_count = Wishlist.objects.filter(product_id=product_id).count()
+        order_count = OrderItem.objects.filter(product_id=product_id).count()
+        return Response(
+            {"wishlist_count": wishlist_count, "order_count": order_count},
+            status=status.HTTP_200_OK
+        )
+
 class ProductImageViewSet(viewsets.ModelViewSet):
     serializer_class = ProductImageSerializer
     permission_classes = [IsAdminOrReadOnly]
@@ -183,3 +196,4 @@ class SmartSearchView(APIView):
         results = sorted(results, key=lambda x: x["score"], reverse=True)
 
         return Response(results)
+    
