@@ -1,11 +1,15 @@
 <div class="bg-black text-white border-b border-gray-800">
   <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3">
     <!-- LEFT -->
-    <div class="flex items-center justify-center gap-3 py-3 md:border-r border-gray-800">
+    <div
+      class="flex items-center justify-center gap-3 py-3 md:border-r border-gray-800"
+    >
       <i class="bi bi-truck text-xl text-[#A3E635]"></i>
       <div class="flex flex-col">
         <div class="flex items-center gap-1 font-bold text-sm text-[#A3E635]">
-          <span class="cursor-pointer" (click)="showFreeShippingModal = true">Free shipping</span>
+          <span class="cursor-pointer" (click)="showFreeShippingModal = true"
+            >Free shipping</span
+          >
           <i class="bi bi-chevron-right text-[10px]"></i>
         </div>
         <span class="text-xs text-[#CCFB71]">Special for you</span>
@@ -13,19 +17,30 @@
     </div>
 
     <!-- MIDDLE -->
-    <div class="flex items-center justify-center gap-3 py-3 md:border-r border-gray-800">
+    <div
+      class="flex items-center justify-center gap-3 py-3 md:border-r border-gray-800"
+    >
       <div class="flex flex-col overflow-hidden h-[40px] relative">
         <!-- SLIDE 1 -->
-        <div class="transition-all duration-500 flex items-center gap-3" [ngClass]="
+        <div
+          class="transition-all duration-500 flex items-center gap-3"
+          [ngClass]="
             showSecond
               ? '-translate-y-full opacity-0'
               : 'translate-y-0 opacity-100'
-          ">
+          "
+        >
           <i class="bi bi-truck text-xl text-[#A3E635]"></i>
 
           <div class="flex flex-col">
-            <div class="flex items-center gap-1 font-bold text-sm text-[#A3E635]">
-              <span class="cursor-pointer" (click)="showFreeShippingModalv2 = true">Delivery guarantee</span>
+            <div
+              class="flex items-center gap-1 font-bold text-sm text-[#A3E635]"
+            >
+              <span
+                class="cursor-pointer"
+                (click)="showFreeShippingModalv2 = true"
+                >Delivery guarantee</span
+              >
               <i class="bi bi-chevron-right text-[10px]"></i>
             </div>
             <span class="text-xs text-[#CCFB71]"> Refund for any issues </span>
@@ -33,15 +48,21 @@
         </div>
 
         <!-- SLIDE 2 -->
-        <div class="absolute top-0 left-0 w-full transition-all duration-500 flex items-center gap-3" [ngClass]="
+        <div
+          class="absolute top-0 left-0 w-full transition-all duration-500 flex items-center gap-3"
+          [ngClass]="
             showSecond
               ? 'translate-y-0 opacity-100'
               : 'translate-y-full opacity-0'
-          ">
+          "
+        >
           <i class="bi bi-patch-check text-xl text-yellow-300"></i>
 
           <div class="flex flex-col">
-            <span class="font-bold text-sm text-yellow-200 cursor-pointer" (click)="showFreeShippingModalv2 = true">
+            <span
+              class="font-bold text-sm text-yellow-200 cursor-pointer"
+              (click)="showFreeShippingModalv2 = true"
+            >
               Price adjustment
             </span>
             <span class="text-xs text-gray-300"> Within 30 days </span>
@@ -62,105 +83,182 @@
   </div>
 </div>
 <nav class="border-b border-gray-200 bg-white sticky top-0 z-50 shadow-sm">
-  <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6 gap-4">
-
+  <div
+    class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6 gap-4"
+  >
     <!-- LOGO AREA (Temu style) -->
-    <a routerLink="/"
-      class=" px-4 py-2.5 rounded-[12px] flex flex-col justify-center items-center shadow-sm select-none shrink-0 hover:bg-[#E06500] transition-colors cursor-pointer decoration-none">
+    <a
+      routerLink="/"
+      class="px-4 py-2.5 rounded-[12px] flex flex-col justify-center items-center shadow-sm select-none shrink-0 hover:bg-[#E06500] transition-colors cursor-pointer decoration-none"
+    >
       <!-- <div class="flex justify-between items-center gap-1.5 px-0.5">
         <i class="bi bi-tag-fill text-[9px] text-white"></i>
         <i class="bi bi-heart-fill text-[9px] text-white"></i>
         <i class="bi bi-gift-fill text-[9px] text-white"></i>
         <i class="bi bi-bag-check-fill text-[9px] text-white"></i>
       </div> -->
-      <div class="text-[12px] font-black tracking-[0.08em] text-black mt-0.5 leading-none">
-        <span  class="bg-[#FF7300] px-2 py-1 rounded text-white">SHOP</span> LYTIX
+      <div
+        class="text-[12px] font-black tracking-[0.08em] text-black mt-0.5 leading-none"
+      >
+        <span class="bg-[#FF7300] px-2 py-1 rounded text-white">SHOP</span>
+        LYTIX
       </div>
     </a>
 
     <!-- NAVIGATION LINKS -->
     <ul class="hidden xl:flex items-center gap-6 shrink-0">
       <li class="relative">
-        <a routerLink="/" routerLinkActive="text-[#FF7300]" [routerLinkActiveOptions]="{ exact: true }"
-          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2">
+        <a
+          routerLink="/"
+          routerLinkActive="text-[#FF7300]"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
+        >
           <i class="bi bi-hand-thumbs-up-fill text-[15px]"></i>
           <span>Home</span>
         </a>
       </li>
       <li class="relative">
-        <a routerLink="/cart" routerLinkActive="text-[#FF7300]"
-          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2">
+        <a
+          routerLink="/cart"
+          routerLinkActive="text-[#FF7300]"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
+        >
           <i class="bi bi-cart-fill text-[15px]"></i>
           <span>Cart</span>
         </a>
       </li>
       <li class="relative">
-        <a routerLink="/contact" routerLinkActive="text-[#FF7300]"
-          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2">
+        <a
+          routerLink="/contact"
+          routerLinkActive="text-[#FF7300]"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
+        >
           <i class="bi bi-chat-left-text-fill text-[14px]"></i>
           <span>Contact</span>
         </a>
       </li>
       <li class="relative">
-        <a routerLink="/about" routerLinkActive="text-[#FF7300]"
-          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2">
+        <a
+          routerLink="/about"
+          routerLinkActive="text-[#FF7300]"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
+        >
           <i class="bi bi-patch-check-fill text-[15px] text-yellow-500"></i>
           <span>About</span>
         </a>
       </li>
       <li class="relative" *ngIf="!isLoggedIn()">
-        <a routerLink="/signup" routerLinkActive="text-[#FF7300]"
-          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2">
-          <i class="bi bi-person-plus-fill text-[15px]"></i>
-          <span>Sign Up</span>
-        </a>
+        <!-- <
+          routerLink="/signup"
+          routerLinkActive="text-[#FF7300]"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
+        >
+          <!-- <i class="bi bi-person-plus-fill text-[15px]"></i> -->
+        <!-- <span>Sign Up</span> -->
       </li>
     </ul>
 
     <!-- SEARCH BAR -->
     <div class="relative flex-grow max-w-xl hidden md:block">
       <div
-        class="relative flex items-center border-2 border-black rounded-full overflow-hidden bg-white hover:border-gray-800 transition-colors h-[40px] px-1">
-        <input type="text" [(ngModel)]="searchText" (input)="onSearch()" placeholder="What are you looking for?"
-          class="w-full bg-transparent pl-4 pr-16 outline-none text-sm text-gray-800 placeholder-gray-400 font-medium" />
+        class="relative flex items-center border-2 border-black rounded-full overflow-hidden bg-white hover:border-gray-800 transition-colors h-[40px] px-1"
+      >
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          (input)="onSearch()"
+          placeholder="What are you looking for?"
+          class="w-full bg-transparent pl-4 pr-16 outline-none text-sm text-gray-800 placeholder-gray-400 font-medium"
+        />
 
         <!-- Image Search camera icon -->
         <label
-          class="cursor-pointer flex items-center justify-center p-1.5 hover:bg-gray-100 rounded-full transition-colors mr-1 shrink-0 relative">
-          <input type="file" accept="image/*" class="hidden" (change)="onImageSelected($event)" />
+          class="cursor-pointer flex items-center justify-center p-1.5 hover:bg-gray-100 rounded-full transition-colors mr-1 shrink-0 relative"
+        >
+          <input
+            type="file"
+            accept="image/*"
+            class="hidden"
+            (change)="onImageSelected($event)"
+          />
           <!-- Spinner when loading -->
-          <svg *ngIf="isImageSearchLoading" class="w-5 h-5 text-gray-500 animate-spin"
-            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+          <svg
+            *ngIf="isImageSearchLoading"
+            class="w-5 h-5 text-gray-500 animate-spin"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+            />
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8v8z"
+            />
           </svg>
           <!-- Camera icon when idle -->
-          <svg *ngIf="!isImageSearchLoading" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-            stroke-width="1.8" stroke="currentColor" class="w-5 h-5 text-gray-500 hover:text-black transition-colors">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="M6.75 7.5 8.25 5.25h7.5L17.25 7.5h2.25A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5h2.25ZM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+          <svg
+            *ngIf="!isImageSearchLoading"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.8"
+            stroke="currentColor"
+            class="w-5 h-5 text-gray-500 hover:text-black transition-colors"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6.75 7.5 8.25 5.25h7.5L17.25 7.5h2.25A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5h2.25ZM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+            />
           </svg>
         </label>
 
         <!-- Search button -->
-        <button (click)="onSearch()"
-          class="bg-black hover:bg-gray-800 text-white rounded-full w-8 h-8 flex items-center justify-center cursor-pointer transition-colors shrink-0">
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5"
-            stroke="currentColor" class="w-4 h-4">
-            <path stroke-linecap="round" stroke-linejoin="round"
-              d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+        <button
+          (click)="onSearch()"
+          class="bg-black hover:bg-gray-800 text-white rounded-full w-8 h-8 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            class="w-4 h-4"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+            />
           </svg>
         </button>
       </div>
 
       <!-- SEARCH RESULTS -->
-      <div *ngIf="filteredProducts.length > 0"
-        class="absolute top-12 left-0 w-full bg-white shadow-xl rounded-xl border border-gray-200 z-50 max-h-96 overflow-y-auto">
-        <a *ngFor="let product of filteredProducts" (click)="goToProduct(product.slug)"
-          class="flex items-center gap-3 p-3 hover:bg-gray-100 transition cursor-pointer">
+      <div
+        *ngIf="filteredProducts.length > 0"
+        class="absolute top-12 left-0 w-full bg-white shadow-xl rounded-xl border border-gray-200 z-50 max-h-96 overflow-y-auto"
+      >
+        <a
+          *ngFor="let product of filteredProducts"
+          (click)="goToProduct(product.slug)"
+          class="flex items-center gap-3 p-3 hover:bg-gray-100 transition cursor-pointer"
+        >
           <img [src]="product.image" class="w-12 h-12 object-cover rounded" />
           <div>
-            <h3 class="text-sm font-medium text-gray-900">{{ product.name }}</h3>
+            <h3 class="text-sm font-medium text-gray-900">
+              {{ product.name }}
+            </h3>
             <p class="text-xs text-gray-500">{{ product.price }} MAD</p>
           </div>
         </a>
@@ -169,66 +267,93 @@
 
     <!-- RIGHT SIDE ELEMENTS -->
     <div class="flex items-center gap-6 shrink-0" *ngIf="!hideAuthUI()">
-
       <!-- Account / User Menu -->
       <app-user-menu *ngIf="isLoggedIn()"></app-user-menu>
-      <a *ngIf="!isLoggedIn()" routerLink="/login"
-        class="flex items-center gap-2 text-left hover:text-[#FF7300] transition select-none cursor-pointer">
-        <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 shrink-0">
+      <a
+        *ngIf="!isLoggedIn()"
+        routerLink="/login"
+        class="flex items-center gap-2 text-left hover:text-[#FF7300] transition select-none cursor-pointer"
+      >
+        <div
+          class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 shrink-0"
+        >
           <i class="bi bi-person text-lg"></i>
         </div>
         <div class="flex flex-col leading-none">
-          <span class="text-[11px] font-medium text-gray-500">Sign in /</span>
+          <span class="text-[11px] font-medium text-gray-500">Login /</span>
           <span class="text-[12px] font-bold text-gray-900">Register</span>
         </div>
       </a>
 
       <!-- Support -->
-      <a routerLink="/contact"
-        class="flex items-center gap-2 hover:text-[#FF7300] transition cursor-pointer select-none text-gray-800">
+      <a
+        routerLink="/contact"
+        class="flex items-center gap-2 hover:text-[#FF7300] transition cursor-pointer select-none text-gray-800"
+      >
         <i class="bi bi-chat-left-dots text-[20px] text-gray-700"></i>
-        <span class="text-[12px] font-bold text-gray-900 leading-none">Support</span>
+        <span class="text-[12px] font-bold text-gray-900 leading-none"
+          >Support</span
+        >
       </a>
 
       <!-- Language indicator -->
-      <div class="flex items-center gap-2 select-none cursor-pointer hover:text-[#FF7300] transition">
+      <div
+        class="flex items-center gap-2 select-none cursor-pointer hover:text-[#FF7300] transition"
+      >
         <div
-          class="w-5 h-5 rounded-full bg-[#C8102E] flex items-center justify-center text-white text-[10px] overflow-hidden shrink-0">
+          class="w-5 h-5 rounded-full bg-[#C8102E] flex items-center justify-center text-white text-[10px] overflow-hidden shrink-0"
+        >
           <i class="bi bi-star-fill text-[8px]"></i>
         </div>
-        <span class="text-[12px] font-bold text-gray-900 leading-none">English</span>
+        <span class="text-[12px] font-bold text-gray-900 leading-none"
+          >English</span
+        >
       </div>
 
       <!-- Wishlist (if logged in) -->
-      <a *ngIf="isLoggedIn()" routerLink="/wishlist"
-        class="relative hover:scale-105 transition-transform flex items-center gap-1.5 select-none text-gray-800 hover:text-[#FF7300] py-1">
+      <a
+        *ngIf="isLoggedIn()"
+        routerLink="/wishlist"
+        class="relative hover:scale-105 transition-transform flex items-center gap-1.5 select-none text-gray-800 hover:text-[#FF7300] py-1"
+      >
         <i class="bi bi-heart text-2xl"></i>
-        <span *ngIf="wishlistCount > 0"
-          class="absolute -top-1 -right-2 bg-red-600 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border border-white">
+        <span
+          *ngIf="wishlistCount > 0"
+          class="absolute -top-1 -right-2 bg-red-600 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border border-white"
+        >
           {{ wishlistCount }}
         </span>
       </a>
 
       <!-- Cart -->
-      <a routerLink="/cart"
-        class="relative hover:scale-105 transition-transform flex items-center gap-1.5 select-none text-gray-800 hover:text-[#FF7300] py-1">
+      <a
+        routerLink="/cart"
+        class="relative hover:scale-105 transition-transform flex items-center gap-1.5 select-none text-gray-800 hover:text-[#FF7300] py-1"
+      >
         <i class="bi bi-cart3 text-2xl"></i>
-        <span *ngIf="cartCount > 0"
-          class="absolute -top-1 -right-2.5 bg-[#FF7300] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white">
+        <span
+          *ngIf="cartCount > 0"
+          class="absolute -top-1 -right-2.5 bg-[#FF7300] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white"
+        >
           {{ cartCount }}
         </span>
       </a>
-
     </div>
   </div>
 </nav>
 <!-- FREE SHIPPING MODAL -->
-<div *ngIf="showFreeShippingModal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+<div
+  *ngIf="showFreeShippingModal"
+  class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+>
   <div
-    class="relative bg-white w-full max-w-2xl rounded-2xl shadow-xl p-8 md:p-10 text-gray-800 animate-in fade-in zoom-in-95 duration-200">
+    class="relative bg-white w-full max-w-2xl rounded-2xl shadow-xl p-8 md:p-10 text-gray-800 animate-in fade-in zoom-in-95 duration-200"
+  >
     <!-- CLOSE BUTTON -->
-    <button (click)="showFreeShippingModal = false"
-      class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer">
+    <button
+      (click)="showFreeShippingModal = false"
+      class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+    >
       ✕
     </button>
 
@@ -236,7 +361,9 @@
       Free shipping
     </h2>
 
-    <ul class="space-y-5 text-sm md:text-base text-gray-700 leading-relaxed mb-8">
+    <ul
+      class="space-y-5 text-sm md:text-base text-gray-700 leading-relaxed mb-8"
+    >
       <li>Free standard shipping (excluding items shipped from sellers)</li>
       <li>Get a 10 DH credit (Standard Shipping) for late delivery.</li>
       <li>Sellers offer free shipping when certain thresholds are met.</li>
@@ -247,34 +374,45 @@
     </ul>
 
     <div class="flex justify-center">
-      <button (click)="showFreeShippingModal = false"
-        class="w-full sm:w-80 bg-[#FF7300] hover:bg-[#E06500] text-white font-bold py-3.5 px-6 rounded-full">
+      <button
+        (click)="showFreeShippingModal = false"
+        class="w-full sm:w-80 bg-[#FF7300] hover:bg-[#E06500] text-white font-bold py-3.5 px-6 rounded-full"
+      >
         OK
       </button>
     </div>
   </div>
 </div>
 <!-- FREE SHIPPING MODAL v2 -->
-<div *ngIf="showFreeShippingModalv2"
-  class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
+<div
+  *ngIf="showFreeShippingModalv2"
+  class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 backdrop-blur-sm"
+>
   <div
     class="relative bg-white w-full max-w-2xl rounded-2xl shadow-xl p-6 md:p-8 text-gray-800 animate-in fade-in zoom-in-95 duration-200"
-    (click)="$event.stopPropagation()">
+    (click)="$event.stopPropagation()"
+  >
     <!-- CLOSE BUTTON -->
-    <button (click)="showFreeShippingModalv2 = false"
-      class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer">
+    <button
+      (click)="showFreeShippingModalv2 = false"
+      class="absolute top-5 right-5 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+    >
       ✕
     </button>
 
-    <h2 class="text-center font-bold text-xl md:text-2xl text-gray-900 mb-4 tracking-tight">
+    <h2
+      class="text-center font-bold text-xl md:text-2xl text-gray-900 mb-4 tracking-tight"
+    >
       Special for you
     </h2>
 
     <!-- CONTENT (your big block stays same) -->
     <div
-      class="bg-gradient-to-t from-white via-[#F4F9ED]/40 to-[#F4F9ED] rounded-xl border border-gray-100 p-5 md:p-6 max-h-[450px] o">
+      class="bg-gradient-to-t from-white via-[#F4F9ED]/40 to-[#F4F9ED] rounded-xl border border-gray-100 p-5 md:p-6 max-h-[450px] o"
+    >
       <div
-        class="bg-gradient-to-t from-white via-[#F4F9ED]/40 to-[#F4F9ED] rounded-xl border border-gray-100 p-5 md:p-6 max-h-[450px] overflow-y-auto scrollbar-thin">
+        class="bg-gradient-to-t from-white via-[#F4F9ED]/40 to-[#F4F9ED] rounded-xl border border-gray-100 p-5 md:p-6 max-h-[450px] overflow-y-auto scrollbar-thin"
+      >
         <h3 class="text-[#2E7D32] font-bold text-lg md:text-xl mb-3">
           Delivery guarantee
         </h3>
@@ -291,7 +429,9 @@
 
         <div class="space-y-6 text-sm text-gray-700 leading-relaxed">
           <div class="flex items-start gap-2">
-            <span class="text-lg font-bold text-gray-900 select-none mt-0.5">•</span>
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
             <div>
               <h4 class="font-bold text-gray-900 mb-1">
                 10 DH Credit for delay
@@ -306,17 +446,23 @@
                 disasters and other unforeseeable circumstances, you may not be
                 able to receive compensation for late delivery.
               </p>
-              <a href="#"
-                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors">
-                <span>For more exceptions and details about the policy, please
-                  refer to our policy page</span>
+              <a
+                href="#"
+                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors"
+              >
+                <span
+                  >For more exceptions and details about the policy, please
+                  refer to our policy page</span
+                >
                 <i class="bi bi-chevron-right text-[10px]"></i>
               </a>
             </div>
           </div>
 
           <div class="flex items-start gap-2">
-            <span class="text-lg font-bold text-gray-900 select-none mt-0.5">•</span>
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
             <div>
               <h4 class="font-bold text-gray-900 mb-1">
                 Return if item damaged
@@ -330,7 +476,9 @@
           </div>
 
           <div class="flex items-start gap-2">
-            <span class="text-lg font-bold text-gray-900 select-none mt-0.5">•</span>
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
             <div>
               <h4 class="font-bold text-gray-900 mb-1">
                 15-day no update refund
@@ -346,17 +494,23 @@
                 majeure circumstances, you may not be able to receive
                 compensation or request a refund if there have not been updates.
               </p>
-              <a href="#"
-                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors">
-                <span>For more exceptions and details about the policy, please
-                  refer to our policy page</span>
+              <a
+                href="#"
+                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors"
+              >
+                <span
+                  >For more exceptions and details about the policy, please
+                  refer to our policy page</span
+                >
                 <i class="bi bi-chevron-right text-[10px]"></i>
               </a>
             </div>
           </div>
 
           <div class="flex items-start gap-2">
-            <span class="text-lg font-bold text-gray-900 select-none mt-0.5">•</span>
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
             <div>
               <h4 class="font-bold text-gray-900 mb-1">
                 42-day no delivery refund
@@ -372,17 +526,23 @@
                 majeure circumstances, you may not be able to request a free
                 reshipment or a refund if your order wasn't delivered.
               </p>
-              <a href="#"
-                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors">
-                <span>For more exceptions and details about the policy, please
-                  refer to our policy page</span>
+              <a
+                href="#"
+                class="inline-flex items-center gap-0.5 text-gray-400 font-medium mt-1.5 hover:text-gray-600 transition-colors"
+              >
+                <span
+                  >For more exceptions and details about the policy, please
+                  refer to our policy page</span
+                >
                 <i class="bi bi-chevron-right text-[10px]"></i>
               </a>
             </div>
           </div>
 
           <div class="flex items-start gap-2">
-            <span class="text-lg font-bold text-gray-900 select-none mt-0.5">•</span>
+            <span class="text-lg font-bold text-gray-900 select-none mt-0.5"
+              >•</span
+            >
             <div>
               <h4 class="font-bold text-gray-900 mb-1">Price adjustment</h4>
               <p class="mb-2">
@@ -412,8 +572,10 @@
     </div>
 
     <div class="flex justify-center mt-6">
-      <button (click)="showFreeShippingModalv2 = false"
-        class="w-full sm:w-80 bg-[#FF7300] hover:bg-[#E06500] text-white font-bold py-3 px-6 rounded-full">
+      <button
+        (click)="showFreeShippingModalv2 = false"
+        class="w-full sm:w-80 bg-[#FF7300] hover:bg-[#E06500] text-white font-bold py-3 px-6 rounded-full"
+      >
         OK
       </button>
     </div>

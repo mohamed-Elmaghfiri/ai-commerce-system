@@ -24,6 +24,10 @@
       </p>
 
       <form class="space-y-8" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <p *ngIf="errorMessage" class="text-red-500 text-sm">
+          {{ errorMessage }}
+        </p>
+
         <input
           type="text"
           placeholder="Username"
@@ -54,6 +58,17 @@
           </a>
         </div>
       </form>
+
+      <!-- Register Link -->
+      <p class="text-center mt-8 text-gray-500">
+        Don't have an account?
+        <a
+          routerLink="/signup"
+          class="text-[#DB4444] font-medium hover:underline ml-2"
+        >
+          Register
+        </a>
+      </p>
     </div>
   </div>
 </div>

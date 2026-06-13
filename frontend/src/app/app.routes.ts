@@ -22,6 +22,7 @@ import { OrderDetailComponent } from './pages/order-detail/order-detail.componen
 import { MyReviewsComponent } from './pages/account/my-reviews/my-reviews.component';
 import { AdminOrdersComponent } from './pages/admin-orders/admin-orders.component';
 import { AdminDashboardComponent } from './pages/admin-dashboard/admin-dashboard.component';
+import { UsersComponent } from './pages/users/users.component';
 
 export const routes: Routes = [
   { path: 'login', component: LoginComponent },
@@ -52,6 +53,7 @@ export const routes: Routes = [
   { path: 'admin/categories', component: AdminCategoriesComponent },
   { path: 'admin/orders', component: AdminOrdersComponent },
   { path : 'admin/dashboard', component : AdminDashboardComponent},
+  { path: 'users', component: UsersComponent },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'cart', component: CartComponent },
   { path: 'checkout', component: CheckoutComponent },
