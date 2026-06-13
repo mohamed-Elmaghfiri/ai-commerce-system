@@ -139,7 +139,7 @@ export class NavbarComponent implements OnInit {
   }
 
   getCartCount() {
-    this.cartService.getCartCount().subscribe((data: number) => {
+    this.cartService.getCartCount().subscribe((data) => {
       this.cartCount = data;
       console.log('Cart count updated:', this.cartCount);
     });

@@ -31,6 +31,10 @@ export class AdminOrdersComponent implements OnInit {
   updating = false;
   updateError = '';
 
+  // delete modal
+  showDeleteModal = false;
+  orderToDelete: Order | null = null;
+
   // counts
   counts: any = {
     all: 0,
@@ -139,21 +143,34 @@ export class AdminOrdersComponent implements OnInit {
       });
   }
 
-  deleteOrder(order: Order): void {
-    if (!confirm(`Delete order #ORD-${order.id}?`)) return;
+  triggerDeleteConfirm(order: Order): void {
+    this.orderToDelete = order;
+    this.showDeleteModal = true;
+  }
+
+  cancelDelete(): void {
+    this.orderToDelete = null;
+    this.showDeleteModal = false;
+  }
+
+  confirmDeleteOrder(): void {
+    if (!this.orderToDelete) return;
+    const orderId = this.orderToDelete.id;
     this.http
-      .delete(`${this.API}/orders/${order.id}/`, { headers: this.headers })
+      .delete(`${this.API}/orders/${orderId}/`, { headers: this.headers })
       .subscribe({
         next: () => {
-          this.orders = this.orders.filter(o => o.id !== order.id);
+          this.orders = this.orders.filter(o => o.id !== orderId);
           this.calculateCounts();
           this.applyFilter();
           this.showNotification('Order deleted successfully!', 'success');
+          this.cancelDelete();
         },
         error: (err) => {
           console.error(err);
           const errMsg = err.error?.error || err.error?.detail || 'Could not delete order.';
           this.showNotification(errMsg, 'error');
+          this.cancelDelete();
         },
       });
   }

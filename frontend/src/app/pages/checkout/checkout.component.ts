@@ -35,6 +35,9 @@ export class CheckoutComponent implements OnInit {
   placing = false;
   error = '';
 
+  showSuccessModal = false;
+  placedOrderId: number | null = null;
+
   couponCode = '';
   couponMessage = '';
   couponSuccess = false;
@@ -129,8 +132,8 @@ export class CheckoutComponent implements OnInit {
       .subscribe({
         next: (order: any) => {
           this.placing = false;
-          confirm('Order placed successfully! View or' + order.id)
-          this.router.navigate(['/orders', order.id]);
+          this.placedOrderId = order.id;
+          this.showSuccessModal = true;
         },
         error: (err) => {
           this.placing = false;

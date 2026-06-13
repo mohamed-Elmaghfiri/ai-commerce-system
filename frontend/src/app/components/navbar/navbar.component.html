@@ -149,13 +149,16 @@
         </a>
       </li>
       <li class="relative" *ngIf="!isLoggedIn()">
-        <!-- <
+        <!-- 
+        <a
           routerLink="/signup"
           routerLinkActive="text-[#FF7300]"
           class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
         >
-          <!-- <i class="bi bi-person-plus-fill text-[15px]"></i> -->
-        <!-- <span>Sign Up</span> -->
+          <i class="bi bi-person-plus-fill text-[15px]"></i>
+          <span>Sign Up</span>
+        </a>
+        -->
       </li>
     </ul>
 
@@ -407,9 +410,6 @@
     </h2>
 
     <!-- CONTENT (your big block stays same) -->
-    <div
-      class="bg-gradient-to-t from-white via-[#F4F9ED]/40 to-[#F4F9ED] rounded-xl border border-gray-100 p-5 md:p-6 max-h-[450px] o"
-    >
       <div
         class="bg-gradient-to-t from-white via-[#F4F9ED]/40 to-[#F4F9ED] rounded-xl border border-gray-100 p-5 md:p-6 max-h-[450px] overflow-y-auto scrollbar-thin"
       >
@@ -568,8 +568,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </div>
 
     <div class="flex justify-center mt-6">
       <button

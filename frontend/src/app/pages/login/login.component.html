@@ -1,71 +1,67 @@
-<div class="flex flex-col md:flex-row items-center min-h-screen">
+<div class="auth-wrapper">
   <!-- Left Side Image -->
-  <div
-    class="w-full md:w-7/12 bg-[#CBE4E8] flex justify-center items-center py-10 md:py-0"
-  >
+  <div class="auth-side-image-container">
     <img
       src="/images/auth-side.jpg"
       alt="Shopping"
-      class="max-w-full h-auto object-contain"
     />
+    <div class="auth-side-overlay">
+      <h3 class="auth-side-overlay-title">Discover the Best Deals</h3>
+      <p class="auth-side-overlay-text">Explore a curated selection of premium electronics, fashion, home essentials and more with fast and free shipping.</p>
+    </div>
   </div>
 
   <!-- Right Side Form -->
-  <div class="w-full md:w-5/12 flex justify-center items-center py-10">
-    <div class="w-full max-w-md px-6">
-      <h2
-        class="font-[Inter] font-medium text-[36px] leading-[40px] tracking-[4%] mb-4"
-      >
-        Log in to Exclusive
-      </h2>
+  <div class="auth-form-container">
+    <div class="auth-form-card">
+      <h2 class="auth-title">Log in to Exclusive</h2>
+      <p class="auth-subtitle">Enter your details below to access your account</p>
 
-      <p class="font-[Poppins] text-[16px] leading-[24px] text-gray-600 mb-10">
-        Enter your details below
-      </p>
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <!-- Error Alert -->
+        <div *ngIf="errorMessage" class="auth-error-alert">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span>{{ errorMessage }}</span>
+        </div>
 
-      <form class="space-y-8" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
-        <p *ngIf="errorMessage" class="text-red-500 text-sm">
-          {{ errorMessage }}
-        </p>
+        <!-- Username Input -->
+        <div class="auth-input-group">
+          <input
+            type="text"
+            placeholder="Username"
+            class="auth-input"
+            formControlName="username"
+          />
+          <i class="bi bi-person auth-input-icon"></i>
+        </div>
 
-        <input
-          type="text"
-          placeholder="Username"
-          class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
-          formControlName="username"
-        />
+        <!-- Password Input -->
+        <div class="auth-input-group">
+          <input
+            type="password"
+            placeholder="Password"
+            class="auth-input"
+            formControlName="password"
+          />
+          <i class="bi bi-lock auth-input-icon"></i>
+        </div>
 
-        <input
-          type="password"
-          placeholder="Password"
-          class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
-          formControlName="password"
-        />
-
-        <div class="flex items-center justify-between gap-4 pt-4">
-          <button
-            type="submit"
-            class="h-[56px] rounded-[4px] px-[48px] bg-[#DB4444] text-white cursor-pointer transition-all duration-300 hover:bg-[#c93a3a] hover:scale-105 hover:shadow-lg active:scale-95"
-          >
+        <!-- Actions -->
+        <div class="auth-actions">
+          <button type="submit" class="auth-btn-submit">
             Log In
           </button>
 
-          <a
-            href="#"
-            class="font-[Poppins] text-[16px] leading-[24px] text-[#DB4444] hover:underline"
-          >
+          <a href="#" class="auth-forgot-link">
             Forgot Password?
           </a>
         </div>
       </form>
 
       <!-- Register Link -->
-      <p class="text-center mt-8 text-gray-500">
+      <p class="auth-switch-prompt">
         Don't have an account?
-        <a
-          routerLink="/signup"
-          class="text-[#DB4444] font-medium hover:underline ml-2"
-        >
+        <a routerLink="/signup" class="auth-switch-link">
           Register
         </a>
       </p>

@@ -1,161 +1,126 @@
-<div class="flex flex-col md:flex-row items-center min-h-screen">
+<div class="auth-wrapper">
   <!-- Left Side Image -->
-  <div
-    class="w-full md:w-7/12 bg-[#CBE4E8] flex justify-center items-center py-10 md:py-0"
-  >
+  <div class="auth-side-image-container">
     <img
       src="/images/auth-side.jpg"
       alt="Shopping"
-      class="max-w-full h-auto object-contain"
     />
+    <div class="auth-side-overlay">
+      <h3 class="auth-side-overlay-title">Join Exclusive Today</h3>
+      <p class="auth-side-overlay-text">Create an account to start wishlist tracking, manage order deliveries, checkout faster, and get personalized recommendations.</p>
+    </div>
   </div>
 
   <!-- Right Side Form -->
-  <div class="w-full md:w-5/12 flex justify-center items-center py-10">
-    <div class="w-full max-w-md px-6">
-      <!-- Title -->
-      <h2
-        class="font-[Inter] font-medium text-[36px] leading-[40px] tracking-[4%] mb-4"
-      >
-        Create an account
-      </h2>
+  <div class="auth-form-container">
+    <div class="auth-form-card">
+      <h2 class="auth-title">Create an account</h2>
+      <p class="auth-subtitle">Enter your details below to sign up</p>
 
-      <!-- Subtitle -->
-      <p class="font-[Poppins] text-[16px] leading-[24px] text-gray-600 mb-10">
-        Enter your details below
-      </p>
-
-      <!-- Form -->
-      <form class="space-y-8" [formGroup]="signupForm" (ngSubmit)="onSubmit()">
-        <p *ngIf="errorMessage" class="text-red-500 text-sm">
-          {{ errorMessage }}
-        </p>
-
-        <!-- First Name + Last Name -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <input
-            type="text"
-            placeholder="First Name"
-            class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
-            formControlName="first_name"
-          />
-
-          <input
-            type="text"
-            placeholder="Last Name"
-            class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
-            formControlName="last_name"
-          />
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <!-- Error Alert -->
+        <div *ngIf="errorMessage" class="auth-error-alert">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          <span>{{ errorMessage }}</span>
         </div>
 
-        <!-- Username -->
-        <input
-          type="text"
-          placeholder="Username"
-          class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
-          formControlName="username"
-        />
+        <!-- First Name + Last Name Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <!-- First Name -->
+          <div class="auth-input-group !mb-0">
+            <input
+              type="text"
+              placeholder="First Name"
+              class="auth-input"
+              formControlName="first_name"
+            />
+            <i class="bi bi-person auth-input-icon"></i>
+          </div>
 
-        <!-- Email -->
-        <input
-          type="email"
-          placeholder="Email Address"
-          class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
-          formControlName="email"
-        />
+          <!-- Last Name -->
+          <div class="auth-input-group !mb-0">
+            <input
+              type="text"
+              placeholder="Last Name"
+              class="auth-input"
+              formControlName="last_name"
+            />
+            <i class="bi bi-person auth-input-icon"></i>
+          </div>
+        </div>
 
-        <!-- Password -->
-        <div>
+        <!-- Username Input -->
+        <div class="auth-input-group">
+          <input
+            type="text"
+            placeholder="Username"
+            class="auth-input"
+            formControlName="username"
+          />
+          <i class="bi bi-person-badge auth-input-icon"></i>
+        </div>
+
+        <!-- Email Input -->
+        <div class="auth-input-group">
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="auth-input"
+            formControlName="email"
+          />
+          <i class="bi bi-envelope auth-input-icon"></i>
+        </div>
+
+        <!-- Password Input -->
+        <div class="auth-input-group">
           <input
             type="password"
             placeholder="Password"
-            class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
+            class="auth-input"
             formControlName="password1"
           />
+          <i class="bi bi-lock auth-input-icon"></i>
 
-          <!-- Password validation -->
-          <div class="mt-2 text-sm text-red-500 space-y-1">
-            <p
-              *ngIf="
-                signupForm.get('password1')?.errors?.['required'] &&
-                signupForm.get('password1')?.touched
-              "
-            >
+          <!-- Password validation messages -->
+          <div class="mt-2 text-xs text-red-500 space-y-0.5">
+            <p *ngIf="signupForm.get('password1')?.errors?.['required'] && signupForm.get('password1')?.touched">
               Password is required
             </p>
-
-            <p
-              *ngIf="
-                signupForm.get('password1')?.value?.length < 8 &&
-                signupForm.get('password1')?.touched
-              "
-            >
+            <p *ngIf="signupForm.get('password1')?.value && signupForm.get('password1')?.value.length < 8 && signupForm.get('password1')?.touched">
               Password must be at least 8 characters
             </p>
           </div>
         </div>
 
-        <!-- Confirm Password -->
-        <div>
+        <!-- Confirm Password Input -->
+        <div class="auth-input-group">
           <input
             type="password"
             placeholder="Confirm Password"
-            class="w-full border-b border-gray-300 pb-3 focus:outline-none focus:border-black transition-colors"
+            class="auth-input"
             formControlName="password2"
           />
+          <i class="bi bi-shield-lock auth-input-icon"></i>
 
-          <!-- Match validation -->
-          <p
-            *ngIf="
-              signupForm.value.password1 !== signupForm.value.password2 &&
-              signupForm.get('password2')?.touched
-            "
-            class="mt-2 text-sm text-red-500"
-          >
+          <!-- Match validation messages -->
+          <p *ngIf="signupForm.value.password1 !== signupForm.value.password2 && signupForm.get('password2')?.touched" class="mt-2 text-xs text-red-500">
             Passwords do not match
           </p>
-
-          <!-- Success -->
-          <p
-            *ngIf="
-              signupForm.value.password1 === signupForm.value.password2 &&
-              signupForm.get('password2')?.value
-            "
-            class="mt-2 text-sm text-green-600"
-          >
+          <p *ngIf="signupForm.value.password1 === signupForm.value.password2 && signupForm.get('password2')?.value" class="mt-2 text-xs text-green-600">
             Passwords match ✓
           </p>
         </div>
 
-        <!-- Button -->
-        <button
-          type="submit"
-          class="w-full h-[56px] rounded-[4px] bg-[#DB4444] text-white cursor-pointer transition-all duration-300 hover:bg-[#c93a3a] hover:scale-105 hover:shadow-lg active:scale-95"
-        >
+        <!-- Submit Button -->
+        <button type="submit" class="auth-btn-submit">
           Create Account
         </button>
-
-        <!-- Google Button -->
-        <!-- <button
-          type="button"
-          class="w-full h-[56px] border border-gray-300 rounded-[4px] flex items-center justify-center gap-4 hover:bg-gray-50 transition-colors"
-        >
-          <img
-            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-            class="w-5 h-5"
-            alt="Google"
-          />
-          Sign up with Google
-        </button> -->
       </form>
 
       <!-- Login Link -->
-      <p class="text-center mt-8 text-gray-500">
-        Already have account?
-        <a
-          routerLink="/login"
-          class="text-[#DB4444] font-medium hover:underline ml-2"
-        >
+      <p class="auth-switch-prompt">
+        Already have an account?
+        <a routerLink="/login" class="auth-switch-link">
           Log in
         </a>
       </p>

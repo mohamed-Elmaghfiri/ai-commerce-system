@@ -71,12 +71,21 @@ class OrderListGetAllOrdersView(generics.ListAPIView):
         return Order.objects.all().prefetch_related('items')
 
 
-class OrderDetailView(generics.RetrieveAPIView):
+class OrderDetailView(generics.RetrieveDestroyAPIView):
     serializer_class = OrderSerializer
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        return Order.objects.filter(user=self.request.user).prefetch_related('items')
+        user = self.request.user
+        if user.is_staff or user.is_superuser:
+            return Order.objects.all().prefetch_related('items')
+        return Order.objects.filter(user=user).prefetch_related('items')
+
+    def perform_destroy(self, instance):
+        if not (self.request.user.is_staff or self.request.user.is_superuser):
+            from rest_framework.exceptions import PermissionDenied
+            raise PermissionDenied("You do not have permission to delete this order.")
+        instance.delete()
 
 
 class CancelOrderView(APIView):

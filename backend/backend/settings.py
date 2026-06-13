@@ -152,13 +152,19 @@ STATIC_URL = 'static/'
 
 from datetime import timedelta
 
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+ACCOUNT_EMAIL_VERIFICATION = 'none'
+ACCOUNT_EMAIL_REQUIRED = True
+
 REST_AUTH = {
     'USE_JWT': True,
     'JWT_AUTH_COOKIE': 'my-app-auth',
     'JWT_AUTH_REFRESH_COOKIE': 'my-refresh-token',
     'JWT_AUTH_HTTPONLY': False,  
     'USER_DETAILS_SERIALIZER': 'backend.serializers.CustomUserDetailsSerializer',
+    'REGISTER_SERIALIZER': 'backend.account.serializers.CustomRegisterSerializer',
 }
+
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(days=1),

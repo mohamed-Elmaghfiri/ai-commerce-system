@@ -208,4 +208,43 @@
       </div>
     </div>
   </div>
+
+  <!-- SUCCESS CONFIRMATION MODAL -->
+  <div
+    *ngIf="showSuccessModal"
+    class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+  >
+    <div
+      class="relative bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 text-center border border-gray-100 transform scale-100 transition-all duration-300 animate-in fade-in zoom-in-95"
+    >
+      <!-- Success Icon Circle -->
+      <div class="mx-auto w-16 h-16 bg-green-50 rounded-full flex items-center justify-center text-green-500 mb-6 border border-green-100">
+        <i class="bi bi-patch-check-fill text-4xl animate-bounce"></i>
+      </div>
+
+      <!-- Title -->
+      <h2 class="text-2xl font-bold text-gray-900 mb-2">Order Confirmed!</h2>
+      
+      <!-- Description -->
+      <p class="text-sm text-gray-500 mb-6 leading-relaxed">
+        Thank you for your purchase. Your order <span class="font-mono font-bold text-gray-800">#ORD-{{ placedOrderId }}</span> has been successfully placed.
+      </p>
+
+      <!-- Buttons -->
+      <div class="flex flex-col gap-3">
+        <a
+          [routerLink]="['/orders', placedOrderId]"
+          class="bg-[#DB4444] text-white font-semibold text-sm py-3 px-6 rounded-lg hover:bg-red-700 hover:scale-[1.02] transition-all duration-200 decoration-none"
+        >
+          View Order Details
+        </a>
+        <a
+          routerLink="/"
+          class="border border-gray-300 text-gray-700 font-semibold text-sm py-3 px-6 rounded-lg hover:bg-gray-50 transition-all duration-200 decoration-none"
+        >
+          Continue Shopping
+        </a>
+      </div>
+    </div>
+  </div>
 </main>
