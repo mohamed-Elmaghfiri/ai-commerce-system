@@ -1,6 +1,6 @@
 <aside class="sidebar">
   <div class="sidebar-brand" style="display: flex; flex-direction: column;">
-    <span class="brand-name">Exclusive</span>
+    <a routerLink="/" class="brand-name" style="text-decoration: none; cursor: pointer; color: inherit;">Exclusive</a>
     <span style="font-size: 11px; font-weight: 600; color: #db4444; margin-top: 4px;">
       Admin: {{ username }}
     </span>
@@ -92,7 +92,7 @@
     <button
       class="nav-item"
       (click)="logout()"
-      style="margin-top: auto; border: none; background: transparent; cursor: pointer; color: #ef4444; width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; transition: all 0.18s ease;"
+      style="border: none; background: transparent; cursor: pointer; color: #ef4444; width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 14px; transition: all 0.18s ease;"
       onmouseover="this.style.backgroundColor='#fef2f2'"
       onmouseout="this.style.backgroundColor='transparent'"
     >

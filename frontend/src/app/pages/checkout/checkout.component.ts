@@ -24,6 +24,7 @@ interface Cart {
   standalone: true,
   imports: [CommonModule, FormsModule,RouterLink],
   templateUrl: './checkout.component.html',
+  styleUrl: './checkout.component.css',
 })
 export class CheckoutComponent implements OnInit {
   private readonly API = 'http://127.0.0.1:8000/api';
