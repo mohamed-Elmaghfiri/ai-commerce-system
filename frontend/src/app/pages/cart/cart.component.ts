@@ -6,6 +6,7 @@ import { HttpClientModule } from '@angular/common/http';
 import CartItem from '../../interfaces/CartItem';
 import Cart from '../../interfaces/Cart';
 import { RouterLink } from '@angular/router';
+import { CartService } from '../../services/cart.service';
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -31,7 +32,7 @@ export class CartComponent implements OnInit {
   toast: { msg: string; ok: boolean } | null = null;
   private _toastTimer: any;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private cartService: CartService) {}
 
   ngOnInit(): void {
     this.loadCart();
@@ -56,6 +57,7 @@ export class CartComponent implements OnInit {
           });
           this.cart = data;
           this.loading = false;
+          this.cartService.cartCount.next(data.total_items);
         },
         error: () => {
           this.error = 'Could not load cart. Is the server running?';

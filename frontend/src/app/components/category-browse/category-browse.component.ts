@@ -15,6 +15,7 @@ interface Category {
   standalone: true,
   imports: [CommonModule],
   templateUrl: './category-browse.component.html',
+  styleUrl: './category-browse.component.css',
 })
 export class CategoryBrowseComponent implements OnInit {
   categories: Category[] = [];
@@ -95,7 +96,7 @@ export class CategoryBrowseComponent implements OnInit {
   }
   currentTranslate = 0;
 
-  slideWidth = 202; // card width + gap
+  slideWidth = 140; // pill width + gap
 
   nextSlide(): void {
     const maxTranslate = (this.categories.length - 6) * this.slideWidth;

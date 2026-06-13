@@ -1,135 +1,136 @@
 <section class="max-w-7xl mx-auto px-4 mt-20 pb-20">
+
   <!-- Section Header -->
   <div class="flex items-center gap-4 mb-5">
     <div class="w-[20px] h-[40px] bg-[#DB4444] rounded-[4px]"></div>
-    <span
-      class="font-poppins font-semibold text-[16px] leading-[20px] tracking-normal text-[#DB4444]"
-      >Our Products</span
-    >
+    <span class="font-poppins font-semibold text-[16px] leading-[20px] tracking-normal text-[#DB4444]">
+      Our Products
+    </span>
   </div>
 
   <div class="flex justify-between items-center mb-10">
-    <h2
-      class="font-inter font-semibold text-[36px] leading-[48px] tracking-[0.04em]"
-    >
+    <h2 class="font-inter font-semibold text-[36px] leading-[48px] tracking-[0.04em]">
       Explore Our Products
     </h2>
   </div>
-  <!-- Loading -->
+
+  <!-- Loading State -->
   <app-loading *ngIf="loading"></app-loading>
 
-  <!-- Error -->
-  <div
-    *ngIf="!loading && error"
-    class="text-center py-20 text-red-500 text-2xl font-semibold"
-  >
+  <!-- Error State -->
+  <div *ngIf="!loading && error" class="text-center py-20 text-red-500 text-2xl font-semibold">
     Server unavailable
   </div>
 
-  <!-- Empty Products -->
-  <div
-    *ngIf="!loading && !error && products.length === 0"
-    class="text-center py-20 text-gray-500 text-2xl"
-  >
+  <!-- Empty State -->
+  <div *ngIf="!loading && !error && products.length === 0" class="text-center py-20 text-gray-400 text-xl">
     No products available
   </div>
-  <!-- 8 Product Grid (2 Rows) -->
+
+  <!-- Product Grid -->
   <div
     *ngIf="!loading && !error && products.length > 0"
-    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12"
+    class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-3"
   >
     <div
-      *ngFor="let prod of isExpanded ? products : (products | slice: 0 : 8)"
-      class="group"
+      *ngFor="let prod of isExpanded ? products : (products | slice: 0 : 10)"
+      class="group bg-white rounded-md overflow-hidden border border-gray-100 hover:shadow-md transition-shadow duration-200 flex flex-col"
     >
-      <!-- Image Container -->
-      <div
-        class="relative bg-[#F5F5F5] rounded p-10 flex items-center justify-center h-[250px] overflow-hidden"
-      >
-        <!-- "New" Badge - logic based on your API or hardcoded for now -->
-        <!-- <span
-          *ngIf="prod.id > 3"
-          class="absolute top-3 left-3 bg-[#00FF66] text-white text-[12px] px-3 py-1 rounded"
-          >NEW</span
-        > -->
-
+      <!-- Image Area -->
+      <div class="relative overflow-hidden bg-gray-50">
         <img
           [src]="prod.image"
+          [alt]="prod.name"
           [routerLink]="['/product', prod.slug]"
-          class="max-h-full object-contain group-hover:scale-110 transition-transform duration-300 cursor-pointer"
+          class="w-full h-[200px] object-cover group-hover:scale-105 transition-transform duration-300 cursor-pointer"
         />
 
-        <!-- Action Buttons -->
-        <div class="absolute top-3 right-3 flex flex-col gap-2">
-          <!-- <button
-            [routerLink]="['/wishlist']"
-            class="bg-white p-2 rounded-full shadow-sm hover:bg-exclusive-red transition-colors cursor-pointer"
-          >
-            <i class="bi bi-heart"></i>
-          </button> -->
+
+        <div class="absolute top-2 right-2 flex flex-col gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
           <button
-            (click)="toggleWishlist(prod.id)"
-            class="bg-white p-2 rounded-full shadow-sm transition-colors cursor-pointer"
+            (click)="toggleWishlist(prod.id); $event.stopPropagation()"
+            class="bg-white w-8 h-8 rounded-full shadow flex items-center justify-center hover:bg-red-50 transition-colors cursor-pointer"
           >
             <i
-              class="bi"
-              [ngClass]="
-                wishlistService.isInWishlist(prod.id)
-                  ? 'bi-heart-fill text-red-500'
-                  : 'bi-heart'
-              "
+              class="bi text-sm"
+              [ngClass]="wishlistService.isInWishlist(prod.id) ? 'bi-heart-fill text-red-500' : 'bi-heart text-gray-600'"
             ></i>
           </button>
           <button
             [routerLink]="['/product', prod.slug]"
-            class="bg-white p-2 rounded-full shadow-sm hover:bg-exclusive-red transition-colors cursor-pointer"
+            class="bg-white w-8 h-8 rounded-full shadow flex items-center justify-center hover:bg-gray-100 transition-colors cursor-pointer"
           >
-            <i class="bi bi-eye"></i>
+            <i class="bi bi-eye text-sm text-gray-600"></i>
           </button>
         </div>
 
-        <!-- Add to Cart (Appears on hover) -->
-        <button
-          (click)="openModal(prod)"
-          class="absolute bottom-0 left-0 w-full bg-black text-white py-2 translate-y-full group-hover:translate-y-0 transition-transform duration-300 cursor-pointer"
-        >
-          Add To Cart
-        </button>
+        <!-- Add to Cart slide-up overlay -->
+        <div class="absolute bottom-0 left-0 w-full translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+          <button
+            (click)="openModal(prod)"
+            class="w-full bg-black text-white text-sm py-2 hover:bg-gray-900 transition-colors cursor-pointer"
+          >
+            Add To Cart
+          </button>
+        </div>
       </div>
 
-      <!-- Content -->
-      <div class="mt-4 space-y-2">
-        <h3 class="font-medium text-base">{{ prod.name }}</h3>
-        <div class="flex gap-3 items-center">
-          <span class="text-exclusive-red font-medium">{{ prod.price }}DH</span>
-          <!-- Rating -->
-          <div class="flex items-center gap-1 text-[#FFAD33] text-sm">
-            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
-            ><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
-            ><i class="bi bi-star-half"></i>
-            <span class="text-gray-400 font-semibold ml-1">(35)</span>
-          </div>
+      <!-- Product Info -->
+      <div class="p-3 flex flex-col gap-1.5 flex-1">
+
+        <!-- Name -->
+        <p class="text-[13px] font-medium text-gray-800 leading-snug line-clamp-2">
+          {{ prod.name }}
+        </p>
+
+        <!-- Price row -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-[#DB4444] font-bold text-[14px]">
+            {{ prod.discount_price || prod.price }} DH
+          </span>
+          <span *ngIf="prod.discount_price && prod.price > prod.discount_price" class="text-gray-400 line-through text-[12px]">
+            {{ prod.price }} DH
+          </span>
         </div>
 
-        <!-- Color Swatches (As seen in image_1d9f71.png) -->
-        <div class="flex gap-2 mt-2">
-          <div
-            class="w-5 h-5 rounded-full bg-exclusive-red cursor-pointer"
-          ></div>
+        <!-- Savings badge -->
+        <div *ngIf="prod.discount_price && prod.price > prod.discount_price" class="flex items-center gap-1">
+          <span class="bg-orange-100 text-orange-600 text-[11px] font-semibold px-2 py-0.5 rounded">
+            Save {{ prod.price - prod.discount_price | number:'1.0-0' }} DH
+          </span>
         </div>
+
+        <!-- Category -->
+        <p *ngIf="prod.category?.name" class="text-[11px] text-orange-500 font-medium truncate">
+          Best in {{ prod.category.name }}
+        </p>
+
+        <!-- Stars + count -->
+        <div class="flex items-center gap-1 mt-auto pt-1">
+          <div class="flex text-[#FFAD33] text-xs">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-half"></i>
+          </div>
+          <span class="text-gray-400 text-[11px] ml-1">(35)</span>
+        </div>
+
       </div>
     </div>
   </div>
 
-  <!-- Bottom Button -->
-  <div class="flex justify-center mt-16">
+  <!-- Show More / Less Button -->
+  <div *ngIf="!loading && !error && products.length > 0" class="flex justify-center mt-12">
     <button
-      class="bg-red-600 text-white px-10 py-4 rounded cursor-pointer hover:bg-red-700 hover:scale-105 transition-all duration-300"
+      class="bg-[#DB4444] text-white px-10 py-4 rounded cursor-pointer hover:bg-red-700 hover:scale-105 transition-all duration-300"
       (click)="toggleProducts()"
     >
-      {{ isExpanded ? "Show Less" : "View All Products" }}
+      {{ isExpanded ? 'Show Less' : 'View All Products' }}
     </button>
   </div>
+
   <!-- Cart Modal -->
   <app-cart-modal
     *ngIf="showCartModal && selectedProduct"
@@ -141,4 +142,5 @@
     (addedToCart)="closeModal()"
   >
   </app-cart-modal>
+
 </section>

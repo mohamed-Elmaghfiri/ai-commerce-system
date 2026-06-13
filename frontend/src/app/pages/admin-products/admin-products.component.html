@@ -830,54 +830,94 @@
       background: #fff;
       border-radius: 1rem;
       box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-      width: 50%;
+      width: 55%;
+      max-width: 700px;
       display: flex;
       flex-direction: column;
-      max-height: 100vh;
-      padding: 15px;
+      max-height: 90vh;
+      padding: 24px;
     "
     (click)="$event.stopPropagation()"
   >
-    <!-- Scrollable form -->
-    <div
-      style="
-        overflow-y: auto;
-        flex: 1;
-        scrollbar-width: thin;
-        scrollbar-color: #e5e7eb transparent;
-      "
-    >
-      <!-- Sentiment Analysis -->
-      <div *ngIf="productAnalytic?.sentiment_summary">
-        <div
-          style="
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 24px;
-            border: 1px solid #f3f4f6;
-            display: flex;
-            gap: 24px;
-            align-items: center;
-            padding: 30px;
-          "
+    <!-- Loading State -->
+    <div *ngIf="!productAnalytic" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 0;">
+      <div style="width: 48px; height: 48px; border: 4px solid #f3f4f6; border-top-color: #DB4444; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+      <p style="margin-top: 16px; color: #6b7280; font-weight: 500; font-family: 'Poppins', sans-serif;">Loading product analytics...</p>
+    </div>
+
+    <!-- Loaded State -->
+    <div *ngIf="productAnalytic" style="display: flex; flex-direction: column; height: 100%; overflow: hidden;">
+      <!-- Header -->
+      <div style="display: flex; items-start: flex-start; justify-content: space-between; border-bottom: 1px solid #f3f4f6; padding-bottom: 16px; margin-bottom: 20px;">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <img
+            [src]="productAnalytic.image || '/images/placeholder.jpg'"
+            alt="Product Image"
+            style="width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid #e5e7eb;"
+          />
+          <div>
+            <h3 style="font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 700; color: #111827; margin: 0;">
+              {{ productAnalytic.name }}
+            </h3>
+            <p style="font-family: 'Poppins', sans-serif; font-size: 13px; color: #6b7280; margin: 4px 0 0 0;">
+              Category: <span style="font-weight: 600; color: #374151;">{{ productAnalytic.category_name || 'General' }}</span>
+            </p>
+          </div>
+        </div>
+        <button
+          (click)="closeAnalyticsModal()"
+          style="background: none; border: none; cursor: pointer; color: #9ca3af; padding: 6px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s;"
+          onmouseover="this.style.backgroundColor='#f3f4f6'; this.style.color='#4b5563'"
+          onmouseout="this.style.backgroundColor='transparent'; this.style.color='#9ca3af'"
         >
+          <svg xmlns="http://www.w3.org/2000/svg" style="width: 20px; height: 20px;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable content -->
+      <div style="overflow-y: auto; flex: 1; padding-right: 4px;">
+        <!-- Quick Stats Grid -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px;">
+          <!-- Stock Level -->
+          <div style="background: #f9fafb; border-radius: 12px; padding: 16px; border: 1px solid #f3f4f6; text-align: center;">
+            <p style="font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; tracking-wider; margin: 0 0 6px 0;">Stock Level</p>
+            <p style="font-size: 20px; font-weight: 700; color: #1f2937; margin: 0;">{{ productAnalytic.stock }} units</p>
+          </div>
+          <!-- Wishlist -->
+          <div style="background: #f9fafb; border-radius: 12px; padding: 16px; border: 1px solid #f3f4f6; text-align: center;">
+            <p style="font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; tracking-wider; margin: 0 0 6px 0;">Wishlisted</p>
+            <p style="font-size: 20px; font-weight: 700; color: #1f2937; margin: 0;">
+              {{ count.wishlist_count !== null ? count.wishlist_count : '0' }} times
+            </p>
+          </div>
+          <!-- Total Orders -->
+          <div style="background: #f9fafb; border-radius: 12px; padding: 16px; border: 1px solid #f3f4f6; text-align: center;">
+            <p style="font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; tracking-wider; margin: 0 0 6px 0;">Total Orders</p>
+            <p style="font-size: 20px; font-weight: 700; color: #1f2937; margin: 0;">
+              {{ count.order_count !== null ? count.order_count : '0' }} orders
+            </p>
+          </div>
+        </div>
+
+        <!-- Sentiment Analysis Header -->
+        <h4 style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700; color: #1f2937; margin: 0 0 14px 0;">
+          Customer Sentiment
+        </h4>
+
+        <!-- Sentiment Analysis Content (Has reviews) -->
+        <div *ngIf="productAnalytic.sentiment_summary" style="background: #ffffff; border-radius: 12px; padding: 20px; border: 1px solid #f3f4f6; display: flex; gap: 24px; align-items: center;">
           <!-- Donut Chart -->
-          <div
-            style="
-              position: relative;
-              width: 160px;
-              height: 160px;
-              flex-shrink: 0;
-            "
-          >
-            <svg viewBox="0 0 160 160" width="160" height="160">
+          <div style="position: relative; width: 140px; height: 140px; flex-shrink: 0;">
+            <svg viewBox="0 0 160 160" width="140" height="140">
               <!-- Background track -->
               <circle
                 cx="80"
                 cy="80"
                 r="60"
                 fill="none"
-                stroke="#e5e7eb"
+                stroke="#f3f4f6"
                 stroke-width="18"
               />
 
@@ -889,7 +929,9 @@
                 fill="none"
                 stroke="#ef4444"
                 stroke-width="18"
-                stroke-dasharray="377"
+                [attr.stroke-dasharray]="
+                  getArcLength(productAnalytic.sentiment_summary.negative_pct) + ' 377'
+                "
                 stroke-dashoffset="0"
                 stroke-linecap="round"
                 transform="rotate(-90 80 80)"
@@ -903,11 +945,11 @@
                 fill="none"
                 stroke="#eab308"
                 stroke-width="18"
-                [attr.stroke-dasharray]="377"
+                [attr.stroke-dasharray]="
+                  getArcLength(productAnalytic.sentiment_summary.neutral_pct) + ' 377'
+                "
                 [attr.stroke-dashoffset]="
-                  -getCircumference(
-                    productAnalytic!.sentiment_summary.negative_pct
-                  )
+                  -getCircumference(productAnalytic.sentiment_summary.negative_pct)
                 "
                 stroke-linecap="round"
                 transform="rotate(-90 80 80)"
@@ -922,12 +964,12 @@
                 stroke="#22c55e"
                 stroke-width="18"
                 [attr.stroke-dasharray]="
-                  getArcLength(productAnalytic!.sentiment_summary.positive_pct)
+                  getArcLength(productAnalytic.sentiment_summary.positive_pct) + ' 377'
                 "
                 [attr.stroke-dashoffset]="
                   -getCircumference(
-                    productAnalytic!.sentiment_summary.negative_pct +
-                      productAnalytic!.sentiment_summary.neutral_pct
+                    productAnalytic.sentiment_summary.negative_pct +
+                      productAnalytic.sentiment_summary.neutral_pct
                   )
                 "
                 stroke-linecap="round"
@@ -936,101 +978,72 @@
             </svg>
 
             <!-- Center label -->
-            <div
-              style="
-                position: absolute;
-                inset: 0;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-              "
-            >
-              <span style="font-size: 22px; font-weight: 600">
-                {{ productAnalytic?.sentiment_summary.positive_pct }}%
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+              <span style="font-size: 20px; font-weight: 700; color: #1f2937;">
+                {{ productAnalytic.sentiment_summary.positive_pct }}%
               </span>
-              <span style="font-size: 12px; color: #6b7280">positive</span>
+              <span style="font-size: 10px; color: #9ca3af; text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em; margin-top: 2px;">positive</span>
             </div>
           </div>
 
           <!-- Legend & Info -->
-          <div style="flex: 1">
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                margin-bottom: 4px;
-              "
-            >
-              <h3 style="font-size: 16px; font-weight: 600; margin: 0">
-                Customer Sentiment
-              </h3>
+          <div style="flex: 1;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
               <span
-                style="
-                  padding: 4px 10px;
-                  border-radius: 9999px;
-                  font-size: 13px;
-                  font-weight: 500;
-                "
+                style="padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600;"
                 [style.backgroundColor]="
-                  productAnalytic?.sentiment_summary.positive_pct >= 60
-                    ? '#DCFCE7'
-                    : productAnalytic?.sentiment_summary.positive_pct >= 40
-                      ? '#FEF3C7'
-                      : '#FEE2E2'
+                  productAnalytic.sentiment_summary.positive_pct >= 60
+                    ? '#dcfce7'
+                    : productAnalytic.sentiment_summary.positive_pct >= 40
+                      ? '#fef3c7'
+                      : '#fee2e2'
                 "
                 [style.color]="
-                  productAnalytic?.sentiment_summary.positive_pct >= 60
-                    ? '#15803D'
-                    : productAnalytic?.sentiment_summary.positive_pct >= 40
-                      ? '#A16207'
-                      : '#B91C1C'
+                  productAnalytic.sentiment_summary.positive_pct >= 60
+                    ? '#166534'
+                    : productAnalytic.sentiment_summary.positive_pct >= 40
+                      ? '#854d0e'
+                      : '#991b1b'
                 "
               >
                 {{
-                  productAnalytic?.sentiment_summary.positive_pct >= 60
-                    ? "Positive"
-                    : productAnalytic?.sentiment_summary.positive_pct >= 40
-                      ? "Mixed"
-                      : "Negative"
+                  productAnalytic.sentiment_summary.positive_pct >= 60
+                    ? "Positive Sentiment"
+                    : productAnalytic.sentiment_summary.positive_pct >= 40
+                      ? "Mixed Sentiment"
+                      : "Negative Sentiment"
                 }}
+              </span>
+              <span style="font-size: 12px; color: #9ca3af;">
+                Based on {{ productAnalytic.sentiment_summary.total }} reviews
               </span>
             </div>
 
-            <p style="font-size: 13px; color: #6b7280; margin-bottom: 16px">
-              Based on {{ productAnalytic?.sentiment_summary.total }} reviews
-            </p>
-
             <!-- Legend rows -->
-            <div style="display: flex; flex-direction: column; gap: 10px">
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 12px;">
               @for (item of sentimentItems; track item.label) {
-                <div style="display: flex; align-items: center; gap: 8px">
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
                   <span
-                    style="
-                      width: 10px;
-                      height: 10px;
-                      border-radius: 50%;
-                      flex-shrink: 0;
-                    "
+                    style="width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;"
                     [style.background]="item.color"
                   ></span>
-                  <span style="font-size: 13px; color: #6b7280; flex: 1">{{
-                    item.label
-                  }}</span>
-                  <span style="font-size: 13px; font-weight: 500"
-                    >{{ item.value }}%</span
-                  >
+                  <span style="color: #6b7280; flex: 1;">{{ item.label }}</span>
+                  <span style="font-weight: 600; color: #374151;">{{ item.value }}%</span>
                 </div>
               }
             </div>
-
-            <!-- Counts -->
-            <div style="margin-top: 12px; font-size: 16px; color: #9ca3af">
-              {{ count.wishlist_count }} wishlisted ·
-              {{ count.order_count }} orders
-            </div>
           </div>
+        </div>
+
+        <!-- No reviews fallback -->
+        <div *ngIf="!productAnalytic.sentiment_summary" style="background: #f9fafb; border-radius: 12px; padding: 32px; text-align: center; border: 1px dashed #e5e7eb;">
+          <svg xmlns="http://www.w3.org/2000/svg" style="width: 40px; height: 40px; color: #d1d5db; margin: 0 auto 12px auto;" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+          </svg>
+          <p style="font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: #4b5563; margin: 0 0 4px 0;">No Customer Reviews Yet</p>
+          <p style="font-family: 'Poppins', sans-serif; font-size: 12px; color: #9ca3af; margin: 0;">
+            Sentiment analytics will be generated automatically once customers leave reviews for this product.
+          </p>
         </div>
       </div>
     </div>

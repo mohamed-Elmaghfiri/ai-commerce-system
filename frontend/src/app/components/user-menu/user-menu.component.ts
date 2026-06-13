@@ -10,6 +10,7 @@ import { Router, RouterLink } from '@angular/router';
 })
 export class UserMenuComponent {
   isOpen = false;
+  username = sessionStorage.getItem('username') || 'User';
 
   constructor(
     private router: Router,

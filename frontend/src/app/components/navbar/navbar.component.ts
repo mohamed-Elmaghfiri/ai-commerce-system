@@ -27,6 +27,7 @@ export class NavbarComponent implements OnInit {
   // STATE
   // ========================
   wishlistCount = 0;
+  cartCount = 0;
 
   filteredProducts: any[] = [];
   allProducts: any[] = [];
@@ -50,7 +51,11 @@ export class NavbarComponent implements OnInit {
     private searchService: SearchService,
     private productService: ProductService,
     private imageSearchService: ImageSearchService,
+<<<<<<< HEAD
     private cartService: CartService
+=======
+    private cartService: CartService,
+>>>>>>> fix_ui
   ) {}
 
   // ========================
@@ -120,11 +125,16 @@ export class NavbarComponent implements OnInit {
       this.wishlistCount = count;
     });
 
+    this.cartService.cartCount.subscribe((count) => {
+      this.cartCount = count;
+    });
+
     this.productService.getProducts().subscribe((res: any[]) => {
       this.allProducts = res;
     });
 
     this.wishlistService.loadWishlist();
+    this.cartService.loadCart();
 
     this.getCartCount();
 

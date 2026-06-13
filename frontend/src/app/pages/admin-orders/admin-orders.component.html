@@ -1,5 +1,17 @@
 <div class="flex bg-gray-50">
-      <!-- ── Sidebar ── -->
+  <!-- Toast Notification -->
+  <div
+    *ngIf="notification"
+    style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-radius: 12px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);"
+    [ngClass]="notification.type === 'success'
+      ? 'bg-green-50 border border-green-200 text-green-800'
+      : 'bg-red-50 border border-red-200 text-red-800'"
+  >
+    <i class="bi" style="font-size: 16px;" [ngClass]="notification.type === 'success' ? 'bi-check-circle-fill text-green-500' : 'bi-exclamation-triangle-fill text-red-500'"></i>
+    <span style="font-size: 14px; font-weight: 600; font-family: 'Poppins', sans-serif;">{{ notification.message }}</span>
+  </div>
+
+  <!-- ── Sidebar ── -->
   <app-aside></app-aside>
 
   <!-- ── Main ───────────────────────────────────── -->
@@ -107,12 +119,18 @@
 
             <!-- Status -->
             <td class="px-4 py-4">
-              <span
-                class="px-3 py-1 rounded-full text-xs font-semibold"
+              <select
+                [ngModel]="order.status"
+                (change)="onStatusChange(order, $event)"
+                class="px-3 py-1.5 rounded-full text-xs font-bold outline-none border cursor-pointer transition-colors"
                 [ngClass]="getStatusStyle(order.status)"
+                style="appearance: none; -webkit-appearance: none; text-align-last: center; padding-right: 20px; background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23777777%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 8px center; background-size: 8px auto;"
               >
-                {{ order.status_display }}
-              </span>
+                <option value="pending" class="bg-white text-yellow-700">Pending</option>
+                <option value="shipped" class="bg-white text-blue-700">Shipped</option>
+                <option value="delivered" class="bg-white text-green-700">Delivered</option>
+                <option value="cancelled" class="bg-white text-red-500">Cancelled</option>
+              </select>
             </td>
 
             <!-- Total -->
@@ -138,14 +156,6 @@
             <!-- Actions -->
             <td class="px-4 py-4">
               <div class="flex items-center gap-3">
-                <!-- Edit -->
-                <button
-                  (click)="openModal(order)"
-                  class="text-gray-400 hover:text-blue-600 transition-colors"
-                  title="Edit"
-                >
-                  <i class="bi bi-pencil-square text-base"></i>
-                </button>
                 <!-- Delete -->
                 <button
                   (click)="deleteOrder(order)"
@@ -167,77 +177,4 @@
     </div>
   </main>
 </div>
-
-<!-- ════════════════════════════════════════════
-     Update Status Modal
-════════════════════════════════════════════ -->
-<div
-  *ngIf="showModal && selectedOrder"
-  class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center"
-  (click)="closeModal()"
->
-  <div
-    class="bg-white rounded-xl w-full max-w-md mx-4 p-8 relative shadow-xl"
-    (click)="$event.stopPropagation()"
-  >
-    <!-- Close -->
-    <button
-      (click)="closeModal()"
-      class="absolute top-4 right-4 text-gray-400 hover:text-black transition-colors"
-    >
-      <i class="bi bi-x-lg text-lg"></i>
-    </button>
-
-    <!-- Title -->
-    <h2 class="text-lg font-bold text-gray-900 mb-1">Update Order Status</h2>
-    <p class="text-sm text-gray-400 mb-6">
-      Order <span class="font-mono font-semibold text-gray-700">#ORD-{{ selectedOrder.id }}</span>
-      — {{ selectedOrder.full_name }}
-    </p>
-
-    <!-- Current status -->
-    <div class="flex items-center gap-3 mb-6 p-3 bg-gray-50 rounded-lg">
-      <span class="text-sm text-gray-500">Current status:</span>
-      <span
-        class="px-3 py-1 rounded-full text-xs font-semibold"
-        [ngClass]="getStatusStyle(selectedOrder.status)"
-      >
-        {{ selectedOrder.status_display }}
-      </span>
-    </div>
-
-    <!-- New status select -->
-    <div class="flex flex-col gap-2 mb-6">
-      <label class="text-sm font-medium text-gray-700">New Status</label>
-      <select
-        [(ngModel)]="newStatus"
-        class="border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:border-[#DB4444] transition-colors bg-white"
-      >
-        <option value="pending">Pending</option>
-        <option value="shipped">Shipped</option>
-        <option value="delivered">Delivered</option>
-        <option value="cancelled">Cancelled</option>
-      </select>
-    </div>
-
-    <!-- Error -->
-    <p *ngIf="updateError" class="text-sm text-red-500 mb-4">{{ updateError }}</p>
-
-    <!-- Actions -->
-    <div class="flex gap-3">
-      <button
-        (click)="updateOrder()"
-        [disabled]="updating || newStatus === selectedOrder.status"
-        class="flex-1 bg-[#DB4444] text-white font-semibold text-sm py-3 rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        {{ updating ? 'Updating...' : 'Update Status' }}
-      </button>
-      <button
-        (click)="closeModal()"
-        class="flex-1 border border-gray-300 text-gray-700 font-semibold text-sm py-3 rounded-lg hover:bg-gray-100 transition-colors"
-      >
-        Cancel
-      </button>
-    </div>
-  </div>
-</div>
+

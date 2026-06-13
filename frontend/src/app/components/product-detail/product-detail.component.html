@@ -1,140 +1,261 @@
-<div class="max-w-7xl mx-auto px-4 py-20" *ngIf="product">
+<div class="max-w-7xl mx-auto px-4 py-12" *ngIf="product">
+
   <!-- Breadcrumb -->
-  <nav class="text-sm text-gray-500 mb-20">
-    Account / {{ product.category_name ?? "Unknown Category" }} /
-    <span class="text-black font-medium">{{ product.name }}</span>
+  <nav class="text-sm text-gray-400 mb-10 flex items-center gap-1.5">
+    <span class="hover:text-gray-600 cursor-pointer">Home</span>
+    <span>/</span>
+    <span class="hover:text-gray-600 cursor-pointer">{{ product.category_name ?? 'Products' }}</span>
+    <span>/</span>
+    <span class="text-gray-800 font-medium truncate max-w-[260px]">{{ product.name }}</span>
   </nav>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-    <!-- Left: Small Images Gallery (Simulated) -->
-    <div class="lg:col-span-2 flex flex-col gap-4">
+  <!-- Main Layout -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+    <!-- Col 1: Thumbnail Gallery -->
+    <div class="lg:col-span-1 flex flex-col gap-3">
       <div
         *ngFor="let image of product.images"
-        class="bg-[#F5F5F5] rounded p-4 h-[138px] flex items-center justify-center cursor-pointer"
+        (click)="selectImage(image.image)"
+        class="bg-gray-100 rounded-lg overflow-hidden h-[80px] flex items-center justify-center cursor-pointer border-2 transition-all duration-200"
+        [ngClass]="selectedImage === image.image ? 'border-[#DB4444]' : 'border-transparent hover:border-gray-300'"
       >
-        <img
-          [src]="this.isClicked ? product.image : image.image"
-          (click)="selectImage(image.image)"
-          class="max-h-full object-contain opacity-50 hover:opacity-100"
-        />
+        <img [src]="image.image" class="h-full w-full object-cover" />
       </div>
     </div>
 
-    <!-- Center: Main Image -->
-    <div
-      class="lg:col-span-5 bg-[#F5F5F5] rounded flex items-center justify-center p-10 h-[600px] border-2 border-blue-400"
-    >
-      <img [src]="this.isClicked ? selectedImage : product.image" class="max-h-full object-contain" />
+    <!-- Col 2: Main Image -->
+    <div class="lg:col-span-6 bg-gray-100 rounded-2xl overflow-hidden flex items-center justify-center relative" style="min-height: 520px;">
+      <img
+        [src]="isClicked ? selectedImage : product.image"
+        [alt]="product.name"
+        class="w-full h-full object-contain max-h-[520px] p-6 transition-all duration-300"
+      />
+      <!-- Stock badge on image -->
+      <div class="absolute top-4 left-4">
+        <span
+          class="text-xs font-semibold px-3 py-1 rounded-full"
+          [ngClass]="product.is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-600'"
+        >
+          {{ product.is_active ? 'In Stock' : 'Out of Stock' }}
+        </span>
+      </div>
     </div>
 
-    <!-- Right: Product Info -->
-    <div class="lg:col-span-5 flex flex-col gap-6 pl-0 lg:pl-10">
-      <h1 class="text-2xl font-semibold tracking-wide">{{ product.name }}</h1>
+    <!-- Col 3: Product Info -->
+    <div class="lg:col-span-5 flex flex-col gap-5">
 
-      <div class="flex items-center gap-4 text-sm">
-        <span class="text-[#00FF66]">{{
-          product.is_active ? "In Stock" : "Out of Stock"
-        }}</span>
+      <!-- Arrives Badge, Name & Share Button -->
+      <div class="flex items-start justify-between gap-4 relative">
+        <div class="flex flex-col gap-2">
+          <!-- Arrival Time Badge -->
+          <div class="flex items-center gap-1.5 text-xs font-semibold text-gray-800">
+            <i class="bi bi-truck text-green-600 text-sm"></i>
+            <span>Arrives in MA in as little as</span>
+            <span class="bg-green-700 text-white px-1.5 py-0.5 rounded font-bold">6 days</span>
+          </div>
+          <!-- Name -->
+          <h1 class="text-xl font-bold text-gray-900 leading-snug">{{ product.name }}</h1>
+        </div>
+
+        <!-- Share Icon & Popover Menu -->
+        <div class="relative flex-shrink-0">
+          <button
+            (click)="toggleSharePopover()"
+            class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-50 hover:text-black transition-all cursor-pointer shadow-sm"
+          >
+            <i class="bi bi-box-arrow-up text-lg"></i>
+          </button>
+
+          <!-- Share Popover -->
+          <div
+            *ngIf="showSharePopover"
+            class="absolute right-0 top-full mt-2 w-72 bg-white border border-gray-900/10 rounded-2xl shadow-xl p-5 z-40 animate-in fade-in slide-in-from-top-1 duration-150"
+          >
+            <div class="text-center text-sm font-bold text-gray-900 mb-3">Share to</div>
+            <div class="flex items-center justify-between bg-[#F8F9FA] rounded-xl px-4 py-2.5 mb-4 text-xs text-gray-600">
+              <span class="font-medium truncate max-w-[190px]" [title]="getProductShareUrl()">
+                {{ getProductShareUrl() }}
+              </span>
+              <button
+                (click)="copyLink()"
+                class="text-[#DB4444] font-bold hover:underline cursor-pointer flex-shrink-0 ml-2"
+              >
+                {{ copySuccess ? 'Copied' : 'Copy' }}
+              </button>
+            </div>
+            <div class="flex items-center justify-center gap-3">
+              <a
+                [href]="getShareUrlFor('email')"
+                class="w-10 h-10 rounded-full bg-[#EEF2FC] text-[#0B57D0] flex items-center justify-center hover:bg-blue-100 hover:scale-105 transition-all text-sm"
+                title="Share via Email"
+              >
+                <i class="bi bi-envelope-fill"></i>
+              </a>
+              <a
+                [href]="getShareUrlFor('twitter')"
+                target="_blank"
+                class="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center hover:bg-gray-850 hover:scale-105 transition-all text-sm"
+                title="Share on X"
+              >
+                <i class="bi bi-twitter-x"></i>
+              </a>
+              <a
+                [href]="getShareUrlFor('facebook')"
+                target="_blank"
+                class="w-10 h-10 rounded-full bg-[#1877F2] text-white flex items-center justify-center hover:bg-blue-700 hover:scale-105 transition-all text-sm"
+                title="Share on Facebook"
+              >
+                <i class="bi bi-facebook"></i>
+              </a>
+              <a
+                [href]="getShareUrlFor('pinterest')"
+                target="_blank"
+                class="w-10 h-10 rounded-full bg-[#E60023] text-white flex items-center justify-center hover:bg-red-700 hover:scale-105 transition-all text-sm"
+                title="Share on Pinterest"
+              >
+                <i class="bi bi-pinterest"></i>
+              </a>
+              <button
+                (click)="copyLink()"
+                class="w-10 h-10 rounded-full bg-[#F1F3F4] text-[#5F6368] flex items-center justify-center hover:bg-gray-200 hover:scale-105 transition-all text-sm cursor-pointer"
+                title="Copy Product Link"
+              >
+                <i class="bi bi-link-45deg text-lg"></i>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <p class="text-2xl font-normal">{{ product.price }} DH</p>
-      <p class="text-sm leading-relaxed border-b border-gray-300 pb-6">
+      <!-- Rating row -->
+      <div class="flex items-center gap-3">
+        <button (click)="scrollToReviews()" class="flex items-center gap-1.5 hover:opacity-80 transition-opacity focus:outline-none cursor-pointer">
+          <div class="flex text-[#FFAD33] text-sm">
+            <ng-container *ngFor="let star of getStars(averageProductRating)">
+              <i class="bi bi-star-fill" *ngIf="star === 'full'"></i>
+              <i class="bi bi-star-half" *ngIf="star === 'half'"></i>
+              <i class="bi bi-star text-gray-300" *ngIf="star === 'empty'"></i>
+            </ng-container>
+          </div>
+          <span class="text-gray-400 text-sm hover:underline">({{ totalReviewsCount }} Reviews)</span>
+        </button>
+        <span class="text-gray-200">|</span>
+        <span class="text-sm font-semibold" [ngClass]="product.is_active ? 'text-green-600' : 'text-red-500'">
+          {{ product.is_active ? 'In Stock' : 'Out of Stock' }}
+        </span>
+      </div>
+
+      <!-- Price -->
+      <div class="flex items-baseline gap-3">
+        <span class="text-3xl font-bold text-[#DB4444]">
+          {{ product.discount_price || product.price }} DH
+        </span>
+        <span *ngIf="product.discount_price && product.price > product.discount_price" class="text-lg text-gray-400 line-through">
+          {{ product.price }} DH
+        </span>
+        <span *ngIf="product.discount_price && product.price > product.discount_price" class="text-sm bg-orange-100 text-orange-600 font-semibold px-2 py-0.5 rounded">
+          Save {{ product.price - product.discount_price | number:'1.0-0' }} DH
+        </span>
+      </div>
+
+      <!-- Description -->
+      <p class="text-sm text-gray-500 leading-relaxed border-b border-gray-200 pb-5">
         {{ product.description }}
       </p>
 
-      <!-- Options -->
-      <div class="flex flex-col gap-6">
-        <div class="flex items-center gap-6">
-          <span class="text-xl">Colours:</span>
-          <div class="flex gap-2">
-            <div
-              class="w-5 h-5 rounded-full bg-[#A0BCE0] border-2 border-black ring-1 ring-white"
-            ></div>
-            <div class="w-5 h-5 rounded-full bg-[#E07575]"></div>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-6">
-          <span class="text-xl">Size:</span>
-          <div class="flex gap-4">
-            <button
-              *ngFor="let s of ['XS', 'S', 'M', 'L', 'XL']"
-              (click)="selectedSize = s"
-              [ngClass]="
-                selectedSize === s
-                  ? 'bg-[#DB4444] text-white border-none'
-                  : 'border border-gray-300 text-black'
-              "
-              class="w-10 h-8 rounded text-sm font-medium flex items-center justify-center transition-all duration-200 cursor-pointer"
-            >
-              {{ s }}
-            </button>
-          </div>
+      <!-- Colours -->
+      <div class="flex items-center gap-5">
+        <span class="text-sm font-semibold text-gray-700 w-14">Colours:</span>
+        <div class="flex gap-2">
+          <div class="w-6 h-6 rounded-full bg-[#A0BCE0] border-2 border-[#DB4444] ring-2 ring-white cursor-pointer"></div>
+          <div class="w-6 h-6 rounded-full bg-[#E07575] cursor-pointer hover:ring-2 hover:ring-gray-400 transition-all"></div>
+          <div class="w-6 h-6 rounded-full bg-gray-800 cursor-pointer hover:ring-2 hover:ring-gray-400 transition-all"></div>
         </div>
       </div>
 
-      <!-- Action Row -->
-      <div class="flex gap-4 items-center mt-4">
-        <div class="flex border border-gray-300 rounded h-11 overflow-hidden">
+      <!-- Size -->
+      <div class="flex items-center gap-5">
+        <span class="text-sm font-semibold text-gray-700 w-14">Size:</span>
+        <div class="flex gap-2">
+          <button
+            *ngFor="let s of ['XS', 'S', 'M', 'L', 'XL']"
+            (click)="selectedSize = s"
+            class="w-10 h-9 rounded text-sm font-medium border transition-all duration-200 cursor-pointer"
+            [ngClass]="selectedSize === s
+              ? 'bg-[#DB4444] text-white border-[#DB4444]'
+              : 'bg-white text-gray-700 border-gray-300 hover:border-[#DB4444] hover:text-[#DB4444]'"
+          >
+            {{ s }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Quantity + Buy Now + Wishlist -->
+      <div class="flex items-center gap-3 mt-2">
+
+        <!-- Quantity -->
+        <div class="flex items-center border border-gray-300 rounded-lg overflow-hidden h-12">
           <button
             (click)="updateQty(-1)"
-            class="px-4 border-r border-gray-300 hover:bg-exclusive-red hover:text-black transition-colors cursor-pointer"
-          >
-            -
-          </button>
-          <span class="px-8 flex items-center font-bold text-xl">{{
-            quantity
-          }}</span>
+            class="px-4 h-full text-lg font-bold hover:bg-[#DB4444] hover:text-white transition-colors cursor-pointer"
+          >−</button>
+          <span class="px-5 font-semibold text-base min-w-[40px] text-center">{{ quantity }}</span>
           <button
             (click)="updateQty(1)"
-            class="px-4 border-r border-gray-300 hover:bg-exclusive-red hover:text-black transition-colors cursor-pointer"
-          >
-            +
-          </button>
+            class="px-4 h-full text-lg font-bold hover:bg-[#DB4444] hover:text-white transition-colors cursor-pointer"
+          >+</button>
         </div>
-        <button
-          class="bg-red-600 text-white px-10 py-4 rounded cursor-pointer hover:bg-red-700 hover:scale-105 transition-all duration-300"
-        >
+
+        <!-- Buy Now -->
+        <button (click)="buyNow()" class="flex-1 bg-[#DB4444] text-white h-12 rounded-lg font-semibold hover:bg-red-700 hover:scale-[1.02] transition-all duration-200 cursor-pointer">
           Buy Now
         </button>
-        <button
-          class="w-11 h-11 border border-gray-300 rounded flex items-center justify-center hover:bg-exclusive-red hover:text-white transition-colors"
-        >
-          <i class="bi bi-heart"></i>
+
+        <!-- Wishlist -->
+        <button class="w-12 h-12 border border-gray-300 rounded-lg flex items-center justify-center hover:bg-red-50 hover:border-[#DB4444] transition-colors cursor-pointer">
+          <i class="bi bi-heart text-gray-600 text-lg"></i>
         </button>
       </div>
 
-      <!-- Service Box -->
-      <div class="border border-gray-300 rounded mt-4">
-        <div class="flex items-center gap-4 p-4 border-b border-gray-300">
-          <i class="bi bi-truck text-3xl"></i>
+      <!-- Delivery Info Box -->
+      <div class="border border-gray-200 rounded-xl overflow-hidden mt-2">
+        <div class="flex items-center gap-4 p-4 border-b border-gray-200 hover:bg-gray-50 transition-colors">
+          <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
+            <i class="bi bi-truck text-xl text-gray-700"></i>
+          </div>
           <div>
-            <p class="font-medium">Free Delivery</p>
-            <p class="text-[12px] underline cursor-pointer">
+            <p class="font-semibold text-sm text-gray-800">Free Delivery</p>
+            <p class="text-xs text-gray-400 underline cursor-pointer mt-0.5">
               Enter your postal code for Delivery Availability
             </p>
           </div>
         </div>
-        <div class="flex items-center gap-4 p-4">
-          <i class="bi bi-arrow-repeat text-3xl"></i>
+        <div class="flex items-center gap-4 p-4 hover:bg-gray-50 transition-colors">
+          <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
+            <i class="bi bi-arrow-repeat text-xl text-gray-700"></i>
+          </div>
           <div>
-            <p class="font-medium">Return Delivery</p>
-            <p class="text-[12px]">
+            <p class="font-semibold text-sm text-gray-800">Return Delivery</p>
+            <p class="text-xs text-gray-400 mt-0.5">
               Free 30 Days Delivery Returns.
-              <span class="underline cursor-pointer">Details</span>
+              <span class="underline cursor-pointer text-gray-600">Details</span>
             </p>
           </div>
         </div>
       </div>
+
     </div>
   </div>
 
-  <!-- Related Items (Reuse your ExploreProducts logic here) -->
-  <div class="mt-32">
-    <app-related-items> </app-related-items>
+  <!-- Related Items -->
+  <div class="mt-24">
+    <app-related-items></app-related-items>
   </div>
 
-  <!-- Sentiment Analysis -->
+  <!-- Reviews -->
+  <div id="reviews-anchor" class="scroll-mt-6">
+    <app-reviews [productId]="product.id" (reviewsStats)="onReviewsLoaded($event)"></app-reviews>
+  </div>
 
-  <app-reviews [productId]="product.id"></app-reviews>
 </div>

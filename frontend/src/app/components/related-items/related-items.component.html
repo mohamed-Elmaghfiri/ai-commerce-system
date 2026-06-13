@@ -11,9 +11,9 @@
       >
         <!-- Badge logic -->
         <span
-          *ngIf="prod.discount_price"
+          *ngIf="prod.discount_price && prod.price > prod.discount_price"
           class="absolute top-3 left-3 bg-[#DB4444] text-white text-[12px] px-3 py-1 rounded"
-          >-40%</span
+          >-{{ ((prod.price - prod.discount_price) / prod.price * 100) | number:'1.0-0' }}%</span
         >
 
         <!-- Clickable Image using Slug -->

@@ -130,6 +130,16 @@ class ImageSearchView(APIView):
                 ).data
                 product_data["similarity_score"] = round(result["score"], 4)
                 output.append(product_data)
+            print("\n===== IMAGE SEARCH RESULTS =====")
+
+            for result in results:
+                print(
+                    f"{result['product'].name} -> "
+                    f"Similarity score: {result['score']:.4f}"
+                )
+
+            print("===============================\n")
+                            
 
             return Response({"results": output}, status=status.HTTP_200_OK)
 
@@ -184,6 +194,9 @@ class SmartSearchView(APIView):
             if score < 0.35:
                 continue
 
+            # Print similarity score in terminal
+            print(f"{query} -> {product.name} : {score:.3f}")
+
             results.append({
                 "id": product.id,
                 "name": product.name,
@@ -196,4 +209,25 @@ class SmartSearchView(APIView):
         results = sorted(results, key=lambda x: x["score"], reverse=True)
 
         return Response(results)
-    
+
+
+class ProductWishlistCountView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, product_id):
+        try:
+            from wishlist.models import Wishlist
+            from orders.models import OrderItem
+            from django.db.models import Sum
+
+            wishlist_count = Wishlist.objects.filter(product_id=product_id).count()
+            
+            order_sum = OrderItem.objects.filter(product_id=product_id).aggregate(total=Sum('quantity'))['total']
+            order_count = order_sum if order_sum is not None else 0
+
+            return Response({
+                'wishlist_count': wishlist_count,
+                'order_count': order_count
+            }, status=status.HTTP_200_OK)
+        except Exception as e:
+            return Response({'error': str(e)}, status=status.HTTP_400_BAD_REQUEST)

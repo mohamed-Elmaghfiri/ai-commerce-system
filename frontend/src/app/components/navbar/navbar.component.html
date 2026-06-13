@@ -82,95 +82,158 @@
     </div>
   </div>
 </div>
-<nav class="border-b border-gray-200 bg-white sticky top-0 z-50">
-  <div class="max-w-7xl mx-auto flex items-center justify-between py-6 px-4">
-    <h1 class="text-2xl font-bold tracking-wider">Shoplytix</h1>
+<nav class="border-b border-gray-200 bg-white sticky top-0 z-50 shadow-sm">
+  <div
+    class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6 gap-4"
+  >
+    <!-- LOGO AREA (Temu style) -->
+    <a
+      routerLink="/"
+      class="px-4 py-2.5 rounded-[12px] flex flex-col justify-center items-center shadow-sm select-none shrink-0 hover:bg-[#E06500] transition-colors cursor-pointer decoration-none"
+    >
+      <!-- <div class="flex justify-between items-center gap-1.5 px-0.5">
+        <i class="bi bi-tag-fill text-[9px] text-white"></i>
+        <i class="bi bi-heart-fill text-[9px] text-white"></i>
+        <i class="bi bi-gift-fill text-[9px] text-white"></i>
+        <i class="bi bi-bag-check-fill text-[9px] text-white"></i>
+      </div> -->
+      <div
+        class="text-[12px] font-black tracking-[0.08em] text-black mt-0.5 leading-none"
+      >
+        <span class="bg-[#FF7300] px-2 py-1 rounded text-white">SHOP</span>
+        LYTIX
+      </div>
+    </a>
 
-    <ul class="hidden md:flex items-center gap-12">
-      <li>
+    <!-- NAVIGATION LINKS -->
+    <ul class="hidden xl:flex items-center gap-6 shrink-0">
+      <li class="relative">
         <a
           routerLink="/"
-          routerLinkActive="border-b-2 border-gray-400"
+          routerLinkActive="text-[#FF7300]"
           [routerLinkActiveOptions]="{ exact: true }"
-          class="hover:text-gray-600 transition-colors"
-          >Home</a
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
         >
+          <i class="bi bi-hand-thumbs-up-fill text-[15px]"></i>
+          <span>Home</span>
+        </a>
       </li>
-      <li>
+      <li class="relative">
         <a
           routerLink="/cart"
-          routerLinkActive="border-b-2 border-gray-400"
-          class="hover:text-gray-600 transition-colors"
-          >Cart</a
+          routerLinkActive="text-[#FF7300]"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
         >
+          <i class="bi bi-cart-fill text-[15px]"></i>
+          <span>Cart</span>
+        </a>
       </li>
-      <li>
+      <li class="relative">
         <a
           routerLink="/contact"
-          routerLinkActive="border-b-2 border-gray-400"
-          class="hover:text-gray-600 transition-colors"
-          >Contact</a
+          routerLinkActive="text-[#FF7300]"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
         >
+          <i class="bi bi-chat-left-text-fill text-[14px]"></i>
+          <span>Contact</span>
+        </a>
       </li>
-      <li>
+      <li class="relative">
         <a
           routerLink="/about"
-          routerLinkActive="border-b-2 border-gray-400"
-          class="hover:text-gray-600 transition-colors"
-          >About</a
+          routerLinkActive="text-[#FF7300]"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
         >
+          <i class="bi bi-patch-check-fill text-[15px] text-yellow-500"></i>
+          <span>About</span>
+        </a>
       </li>
-      <li>
-        <a
+      <li class="relative" *ngIf="!isLoggedIn()">
+        <!-- <
           routerLink="/signup"
-          routerLinkActive="border-b-2 border-gray-400"
-          class="hover:text-gray-600 transition-colors"
-          >Sign Up</a
+          routerLinkActive="text-[#FF7300]"
+          class="flex items-center gap-1.5 font-bold text-[13px] text-gray-800 hover:text-[#FF7300] transition-colors py-2"
         >
+          <!-- <i class="bi bi-person-plus-fill text-[15px]"></i> -->
+        <!-- <span>Sign Up</span> -->
       </li>
     </ul>
 
-    <div class="flex items-center gap-6">
-      <!-- SEARCH BAR (always visible) -->
-      <div class="relative hidden lg:block">
-        <!-- Input -->
+    <!-- SEARCH BAR -->
+    <div class="relative flex-grow max-w-xl hidden md:block">
+      <div
+        class="relative flex items-center border-2 border-black rounded-full overflow-hidden bg-white hover:border-gray-800 transition-colors h-[40px] px-1"
+      >
         <input
           type="text"
           [(ngModel)]="searchText"
           (input)="onSearch()"
           placeholder="What are you looking for?"
-          class="w-[300px] bg-[#F5F5F5] rounded-md py-2 pl-4 pr-20 outline-none text-sm"
+          class="w-full bg-transparent pl-4 pr-16 outline-none text-sm text-gray-800 placeholder-gray-400 font-medium"
         />
-        <!-- SEARCH RESULTS -->
-        <div
-          *ngIf="filteredProducts.length > 0"
-          class="absolute top-14 left-0 w-full bg-white shadow-lg rounded-xl border border-gray-200 z-50 max-h-96 overflow-y-auto"
-        >
-          <a
-            *ngFor="let product of filteredProducts"
-            (click)="goToProduct(product.slug)"
-            class="flex items-center gap-3 p-3 hover:bg-gray-100 transition cursor-pointer"
-          >
-            <img [src]="product.image" class="w-12 h-12 object-cover rounded" />
 
-            <div>
-              <h3 class="text-sm font-medium">{{ product.name }}</h3>
-              <p class="text-xs text-gray-500">{{ product.price }} MAD</p>
-            </div>
-          </a>
-        </div>
-        <!-- Icons -->
-        <div
-          class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-3"
+        <!-- Image Search camera icon -->
+        <label
+          class="cursor-pointer flex items-center justify-center p-1.5 hover:bg-gray-100 rounded-full transition-colors mr-1 shrink-0 relative"
         >
-          <!-- Search Icon -->
+          <input
+            type="file"
+            accept="image/*"
+            class="hidden"
+            (change)="onImageSelected($event)"
+          />
+          <!-- Spinner when loading -->
           <svg
+            *ngIf="isImageSearchLoading"
+            class="w-5 h-5 text-gray-500 animate-spin"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              class="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              stroke-width="4"
+            />
+            <path
+              class="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8v8z"
+            />
+          </svg>
+          <!-- Camera icon when idle -->
+          <svg
+            *ngIf="!isImageSearchLoading"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"
             stroke-width="1.8"
             stroke="currentColor"
-            class="w-5 h-5 text-gray-500 cursor-pointer"
+            class="w-5 h-5 text-gray-500 hover:text-black transition-colors"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M6.75 7.5 8.25 5.25h7.5L17.25 7.5h2.25A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5h2.25ZM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+            />
+          </svg>
+        </label>
+
+        <!-- Search button -->
+        <button
+          (click)="onSearch()"
+          class="bg-black hover:bg-gray-800 text-white rounded-full w-8 h-8 flex items-center justify-center cursor-pointer transition-colors shrink-0"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="2.5"
+            stroke="currentColor"
+            class="w-4 h-4"
           >
             <path
               stroke-linecap="round"
@@ -178,116 +241,103 @@
               d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
             />
           </svg>
-
-          <!-- Image Search -->
-          <!-- Image Search -->
-          <label class="cursor-pointer relative">
-            <input
-              type="file"
-              accept="image/*"
-              class="hidden"
-              (change)="onImageSelected($event)"
-            />
-
-            <!-- Spinner when loading -->
-            <svg
-              *ngIf="isImageSearchLoading"
-              class="w-5 h-5 text-gray-400 animate-spin"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <circle
-                class="opacity-25"
-                cx="12"
-                cy="12"
-                r="10"
-                stroke="currentColor"
-                stroke-width="4"
-              />
-              <path
-                class="opacity-75"
-                fill="currentColor"
-                d="M4 12a8 8 0 018-8v8z"
-              />
-            </svg>
-
-            <!-- Camera icon when idle -->
-            <svg
-              *ngIf="!isImageSearchLoading"
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="1.8"
-              stroke="currentColor"
-              class="w-5 h-5 text-gray-500 hover:text-black transition-colors"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M6.75 7.5 8.25 5.25h7.5L17.25 7.5h2.25A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18V9a1.5 1.5 0 0 1 1.5-1.5h2.25ZM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
-              />
-            </svg>
-          </label>
-        </div>
+        </button>
       </div>
 
-      <!--  ONLY ICONS (hidden on login/signup) -->
+      <!-- SEARCH RESULTS -->
       <div
-        class="flex items-center gap-4"
-        *ngIf="!hideAuthUI() && isLoggedIn()"
+        *ngIf="filteredProducts.length > 0"
+        class="absolute top-12 left-0 w-full bg-white shadow-xl rounded-xl border border-gray-200 z-50 max-h-96 overflow-y-auto"
       >
-        <button
-          class="hover:scale-110 transition-transform relative"
-          routerLink="/wishlist"
+        <a
+          *ngFor="let product of filteredProducts"
+          (click)="goToProduct(product.slug)"
+          class="flex items-center gap-3 p-3 hover:bg-gray-100 transition cursor-pointer"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="w-7 h-7"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
-            />
-          </svg>
-
-          <span
-            *ngIf="wishlistCount > 0"
-            class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full"
-          >
-            {{ wishlistCount }}
-          </span>
-        </button>
-
-        <button class="hover:scale-110 transition-transform relative">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke-width="1.5"
-            stroke="currentColor"
-            class="w-7 h-7"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z"
-            />
-          </svg>
-
-          <span
-            class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full"
-          >
-            {{ cartCount.total_items }}
-          </span>
-        </button>
-        <app-user-menu></app-user-menu>
+          <img [src]="product.image" class="w-12 h-12 object-cover rounded" />
+          <div>
+            <h3 class="text-sm font-medium text-gray-900">
+              {{ product.name }}
+            </h3>
+            <p class="text-xs text-gray-500">{{ product.price }} MAD</p>
+          </div>
+        </a>
       </div>
+    </div>
+
+    <!-- RIGHT SIDE ELEMENTS -->
+    <div class="flex items-center gap-6 shrink-0" *ngIf="!hideAuthUI()">
+      <!-- Account / User Menu -->
+      <app-user-menu *ngIf="isLoggedIn()"></app-user-menu>
+      <a
+        *ngIf="!isLoggedIn()"
+        routerLink="/login"
+        class="flex items-center gap-2 text-left hover:text-[#FF7300] transition select-none cursor-pointer"
+      >
+        <div
+          class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 shrink-0"
+        >
+          <i class="bi bi-person text-lg"></i>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="text-[11px] font-medium text-gray-500">Login /</span>
+          <span class="text-[12px] font-bold text-gray-900">Register</span>
+        </div>
+      </a>
+
+      <!-- Support -->
+      <a
+        routerLink="/contact"
+        class="flex items-center gap-2 hover:text-[#FF7300] transition cursor-pointer select-none text-gray-800"
+      >
+        <i class="bi bi-chat-left-dots text-[20px] text-gray-700"></i>
+        <span class="text-[12px] font-bold text-gray-900 leading-none"
+          >Support</span
+        >
+      </a>
+
+      <!-- Language indicator -->
+      <div
+        class="flex items-center gap-2 select-none cursor-pointer hover:text-[#FF7300] transition"
+      >
+        <div
+          class="w-5 h-5 rounded-full bg-[#C8102E] flex items-center justify-center text-white text-[10px] overflow-hidden shrink-0"
+        >
+          <i class="bi bi-star-fill text-[8px]"></i>
+        </div>
+        <span class="text-[12px] font-bold text-gray-900 leading-none"
+          >English</span
+        >
+      </div>
+
+      <!-- Wishlist (if logged in) -->
+      <a
+        *ngIf="isLoggedIn()"
+        routerLink="/wishlist"
+        class="relative hover:scale-105 transition-transform flex items-center gap-1.5 select-none text-gray-800 hover:text-[#FF7300] py-1"
+      >
+        <i class="bi bi-heart text-2xl"></i>
+        <span
+          *ngIf="wishlistCount > 0"
+          class="absolute -top-1 -right-2 bg-red-600 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full border border-white"
+        >
+          {{ wishlistCount }}
+        </span>
+      </a>
+
+      <!-- Cart -->
+      <a
+        routerLink="/cart"
+        class="relative hover:scale-105 transition-transform flex items-center gap-1.5 select-none text-gray-800 hover:text-[#FF7300] py-1"
+      >
+        <i class="bi bi-cart3 text-2xl"></i>
+        <span
+          *ngIf="cartCount > 0"
+          class="absolute -top-1 -right-2.5 bg-[#FF7300] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border border-white"
+        >
+          {{ cartCount }}
+        </span>
+      </a>
     </div>
   </div>
 </nav>

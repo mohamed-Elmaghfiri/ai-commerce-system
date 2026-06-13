@@ -150,6 +150,8 @@ export class AdminProductsComponent {
   productSlug: string | null = null;
 
   showAnalyticsModal(product: any) {
+    this.productAnalytic = null;
+    this.count = { wishlist_count: null, order_count: null };
     this.productSlug = product.slug;
     this.isShowingAnalyticsModal = true;
     this.loadProduct(product.slug);
@@ -159,6 +161,7 @@ export class AdminProductsComponent {
   closeAnalyticsModal() {
     this.isShowingAnalyticsModal = false;
     this.productSlug = null;
+    this.productAnalytic = null;
   }
 
   loadProduct(slug: any) {
@@ -178,22 +181,25 @@ export class AdminProductsComponent {
 
   readonly circumference = 2 * Math.PI * 60; // r = 60
 
-get sentimentItems() {
-  const s = this.productAnalytic!.sentiment_summary;
-  return [
-    { label: 'Positive', value: s.positive_pct, color: '#22c55e' },
-    { label: 'Neutral',  value: s.neutral_pct,  color: '#eab308' },
-    { label: 'Negative', value: s.negative_pct, color: '#ef4444' },
-  ];
-}
+  get sentimentItems() {
+    if (!this.productAnalytic || !this.productAnalytic.sentiment_summary) {
+      return [];
+    }
+    const s = this.productAnalytic.sentiment_summary;
+    return [
+      { label: 'Positive', value: s.positive_pct, color: '#22c55e' },
+      { label: 'Neutral',  value: s.neutral_pct,  color: '#eab308' },
+      { label: 'Negative', value: s.negative_pct, color: '#ef4444' },
+    ];
+  }
 
-getCircumference(pct: number): number {
-  return (pct / 100) * this.circumference;
-}
+  getCircumference(pct: number): number {
+    return (pct / 100) * this.circumference;
+  }
 
-getArcLength(pct: number): number {
-  return this.circumference;
-}
+  getArcLength(pct: number): number {
+    return (pct / 100) * this.circumference;
+  }
 
   getWishlistCount(productId: number) {
     this.wishlistCountService.getWishlistCount(productId).subscribe({
