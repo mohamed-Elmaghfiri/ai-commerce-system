@@ -105,28 +105,21 @@ export class AdminOrdersComponent implements OnInit {
     this.applyFilter();
   }
 
-  openModal(order: Order): void {
-    this.selectedOrder = order;
-    this.newStatus = order.status;
-    this.updateError = '';
-    this.showModal = true;
+  notification: { message: string; type: 'success' | 'error' } | null = null;
+
+  showNotification(message: string, type: 'success' | 'error' = 'success'): void {
+    this.notification = { message, type };
+    setTimeout(() => {
+      this.notification = null;
+    }, 4000);
   }
 
-  closeModal(): void {
-    this.showModal = false;
-    this.selectedOrder = null;
-    this.updateError = '';
-  }
-
-  updateOrder(): void {
-    if (!this.selectedOrder) return;
-    this.updating = true;
-    this.updateError = '';
-
+  onStatusChange(order: Order, event: any): void {
+    const newStatus = event.target.value;
     this.http
       .patch(
-        `${this.API}/orders/${this.selectedOrder.id}/update/`,
-        { status: this.newStatus },
+        `${this.API}/orders/${order.id}/update/`,
+        { status: newStatus },
         { headers: this.headers }
       )
       .subscribe({
@@ -135,12 +128,13 @@ export class AdminOrdersComponent implements OnInit {
           if (index !== -1) this.orders[index] = updated;
           this.calculateCounts();
           this.applyFilter();
-          this.updating = false;
-          this.closeModal();
+          this.showNotification('Order status updated successfully!', 'success');
         },
         error: (err) => {
-          this.updating = false;
-          window.location.reload();
+          console.error(err);
+          const errMsg = err.error?.error || err.error?.detail || 'Could not update order status.';
+          this.showNotification(errMsg, 'error');
+          this.applyFilter();
         },
       });
   }
@@ -154,8 +148,13 @@ export class AdminOrdersComponent implements OnInit {
           this.orders = this.orders.filter(o => o.id !== order.id);
           this.calculateCounts();
           this.applyFilter();
+          this.showNotification('Order deleted successfully!', 'success');
         },
-        error: () => alert('Could not delete order.'),
+        error: (err) => {
+          console.error(err);
+          const errMsg = err.error?.error || err.error?.detail || 'Could not delete order.';
+          this.showNotification(errMsg, 'error');
+        },
       });
   }
 

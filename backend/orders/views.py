@@ -53,7 +53,7 @@ class PlaceOrderView(APIView):
         # clear cart
         cart.items.all().delete()
 
-        return Response(OrderSerializer(order).data, status=status.HTTP_201_CREATED)
+        return Response(OrderSerializer(order, context={'request': request}).data, status=status.HTTP_201_CREATED)
 
 
 class OrderListView(generics.ListAPIView):
@@ -91,15 +91,16 @@ class CancelOrderView(APIView):
             )
         order.status = 'cancelled'
         order.save()
-        return Response(OrderSerializer(order).data)
+        return Response(OrderSerializer(order, context={'request': request}).data)
     
 class UpdateOrderView(APIView):
     permission_classes = [permissions.IsAdminUser]
 
     def patch(self, request, pk):
         order = get_object_or_404(Order, pk=pk)
-        serializer = OrderSerializer(order, data=request.data, partial=True)
+        serializer = OrderSerializer(order, data=request.data, partial=True, context={'request': request})
         
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_200_OK)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
