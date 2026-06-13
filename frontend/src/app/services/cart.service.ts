@@ -1,20 +1,3 @@
-<<<<<<< HEAD
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-
-@Injectable({
-  providedIn: 'root'
-})
-export class CartService {
-
-  constructor(private http: HttpClient) { }
-  apiUrl = 'http://127.0.0.1:8000/api/cart/';
-
-  private getAuthHeaders() {
-    const token = sessionStorage.getItem('token');
-
-=======
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
@@ -32,19 +15,11 @@ export class CartService {
 
   private getAuthHeaders() {
     const token = sessionStorage.getItem('token');
->>>>>>> fix_ui
     return {
       headers: new HttpHeaders({
         Authorization: `Bearer ${token}`,
       }),
     };
-<<<<<<< HEAD
-
-  }
-
-  getCartCount(): Observable<number> {
-    return this.http.get<number>(`${this.apiUrl}`, this.getAuthHeaders());
-=======
   }
 
   loadCart() {
@@ -70,6 +45,10 @@ export class CartService {
         this.cartCount.next(0);
       },
     });
->>>>>>> fix_ui
+  }
+
+  getCartCount() {
+    return this.cartCount.asObservable();
   }
 }
+

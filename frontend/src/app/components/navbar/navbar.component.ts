@@ -33,8 +33,6 @@ export class NavbarComponent implements OnInit {
   allProducts: any[] = [];
   searchText = '';
 
-  cartCount : any;
-
   isImageSearchLoading = false;
   imageSearchError = '';
 
@@ -51,11 +49,7 @@ export class NavbarComponent implements OnInit {
     private searchService: SearchService,
     private productService: ProductService,
     private imageSearchService: ImageSearchService,
-<<<<<<< HEAD
-    private cartService: CartService
-=======
     private cartService: CartService,
->>>>>>> fix_ui
   ) {}
 
   // ========================
@@ -145,7 +139,7 @@ export class NavbarComponent implements OnInit {
   }
 
   getCartCount() {
-    this.cartService.getCartCount().subscribe((data) => {
+    this.cartService.getCartCount().subscribe((data: number) => {
       this.cartCount = data;
       console.log('Cart count updated:', this.cartCount);
     });
