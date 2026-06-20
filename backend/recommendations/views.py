@@ -16,6 +16,8 @@ from .services import get_recommended_product_ids
 def recommended_products(request):
     product_ids = get_recommended_product_ids(request.user.id)
 
+    print(f"Recommended product IDs for user {request.user.id}: {product_ids}")
+
     products = Product.objects.filter(
         id__in=product_ids
     )

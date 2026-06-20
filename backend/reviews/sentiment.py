@@ -20,6 +20,8 @@ def analyze_sentiment(text: str) -> str:
         label = result['label'].lower()
         score = result['score']
 
+        print(result)
+
         if label == 'positive' and score >= 0.6:
             return 'positive'
         elif label == 'negative' and score >= 0.6:

@@ -20,6 +20,9 @@ def get_recommended_product_ids(user_id, top_n=5):
         df["product_id"]
     )
 
+    print("User-product matrix:")
+    print(matrix)
+
     if user_id not in matrix.index:
         return []
 
@@ -30,6 +33,9 @@ def get_recommended_product_ids(user_id, top_n=5):
         index=matrix.index,
         columns=matrix.index
     )
+
+    print("Similarity matrix:")
+    print(similarity_df)
 
     similar_users = similarity_df[user_id] \
         .sort_values(ascending=False)
